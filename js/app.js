@@ -190,7 +190,7 @@ function renderCols(){
 function paintArt(){
   $('#routeArt').innerHTML=coverInner(Photo.hero,true);
   $('#suggestArt').innerHTML=coverInner(Photo.city);
-  $('#rtCover').innerHTML='<button class="dlg-x" data-close type="button" aria-label="Закрыть">✕</button>'+coverInner(Photo.hero,true);
+  $('#rtCover').innerHTML=coverInner(Photo.hero,true);
 }
 function renderSources(){
   const shot=PLACES.filter(p=>p.photo).length;
@@ -262,7 +262,7 @@ function pdSave(){const on=S.saved.has(currentId);$('#pdSave').textContent=on?'�
 function showDialog(d){if(!d.open)d.showModal();document.body.classList.add('lock')}
 function openPlace(id){
   const p=PLACES.find(x=>x.id===id);if(!p)return;currentId=id;
-  $('#pdCover').innerHTML='<button class="dlg-x" data-close type="button" aria-label="Закрыть">✕</button>'+coverInner(p,true);
+  $('#pdCover').innerHTML=coverInner(p,true);
   $('#pdCat').textContent=p.cat+' · '+p.area+' район';
   $('#pdName').textContent=p.name;$('#pdAddr').textContent=p.addr;$('#pdDesc').textContent=p.desc;
   $('#pdMinus').innerHTML='<b>Минус</b> '+p.minus;
