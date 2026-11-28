@@ -145,7 +145,7 @@ function drawStamp(x,y,T,p,align){
  var st=stampText(p),sc=1;
  font('800',26,'sans');var w1=c.measureText(st[0]).width;
  font('700',22,'sans');var w2=c.measureText(st[1]).width;
- var dt=shortDate(p);
+ var dt='';
  font('600',18,'sans');var w3=dt?c.measureText(dt).width:0;
  var bw=Math.max(w1,w2,w3)+44,bh=dt?128:104;
  var bx=align==='right'?x-bw:x;
@@ -551,7 +551,7 @@ function addPlanBtn(){
  b.addEventListener('click',function(){open('plan')});
  head.appendChild(b);
 }
-addShareBtn();addPlanBtn();
+window.__m4ShareOpen=open;addShareBtn();addPlanBtn();
 if(typeof openPlace==='function'){
  var _op=openPlace;
  openPlace=function(id){_op(id);addShareBtn();

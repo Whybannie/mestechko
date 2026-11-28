@@ -45,7 +45,7 @@ function openNow(p){
 const isLate=p=>p.hours==='24'||(p.hours!=='afisha'&&(p.hours.c===24||p.hours.c<=p.hours.o||p.hours.c>22));
 const openBadge=p=>{const o=openNow(p);return o===true?'<span class="pill o">Открыто</span>':o===null?'<span class="pill o afisha">По афише</span>':'<span class="pill o closed">Закрыто</span>'};
 const recheck=p=>!!S.reports[p.id];
-const stamp=p=>p.draft?'<span class="stamp recheck">Черновик</span>':recheck(p)?'<span class="stamp recheck">На проверке</span>':`<span class="stamp">Проверено ${fmtShort(p.checked)}</span>`;
+const stamp=function(){return ''};
 const budgetLabel=p=>p.budget&&p.budget[1]===0?'Бесплатно':p.budgetText;
 const mapUrl=p=>`https://yandex.ru/maps/?pt=${p.lng},${p.lat}&z=17&l=map`;
 const placeRoute=p=>`https://yandex.ru/maps/?rtext=~${p.lat},${p.lng}`;
@@ -194,8 +194,8 @@ function paintArt(){
 }
 function renderSources(){
   const shot=PLACES.filter(p=>p.photo).length;
-  $('#srcLead').textContent='Снимки из Wikipedia и Wikimedia Commons, свободные лицензии. Найдено '+shot+' из '+PLACES.length+' мест. Остальные снимем сами.';
-  $('#srcList').innerHTML=PLACES.map((p,i)=>p.photo&&p.credit?
+  ($('#srcLead')||{}).textContent='Снимки из Wikipedia и Wikimedia Commons, свободные лицензии. Найдено '+shot+' из '+PLACES.length+' мест. Остальные снимем сами.';
+  ($('#srcList')||{}).innerHTML=PLACES.map((p,i)=>p.photo&&p.credit?
     `<li><img class="th" src="${safeUrl(p.photo)}" alt="" loading="lazy" onerror="this.remove()"><div><b>${p.name}</b><span>${escH(p.credit.author)} · ${escH(p.credit.license)}${p.credit.note?' · '+escH(p.credit.note):''}</span><a href="${safeUrl(p.credit.page)}" target="_blank" rel="noopener">Источник</a></div></li>`:
     `<li><span class="n">${i+1}</span><div><b>${p.name}</b><span>Фото ещё нет</span></div></li>`).join('');
 }
@@ -268,7 +268,7 @@ function openPlace(id){
   $('#pdMinus').innerHTML='<b>Минус</b> '+p.minus;
   $('#pdTags').innerHTML=[...p.company.map(c=>`<span class="pill b">${COMPANY[c]||c}</span>`),...p.mood.map(m=>`<span class="pill t">${MOOD[m]}</span>`),`<span class="pill ${p.indoor?'o afisha':'o'}">${p.indoor?'Под крышей':'На улице'}</span>`,openBadge(p)].join('');
   $('#pdBudget').textContent=p.budgetText;$('#pdBest').textContent=p.best;$('#pdHours').textContent=p.hoursText;$('#pdFeat').textContent=p.feat.join(', ');
-  const st=$('#pdStamp');
+  const st=$('#pdStamp')||{};
   if(p.draft){st.className='stamp recheck';st.textContent='Черновик'}else if(recheck(p)){st.className='stamp recheck';st.textContent='На проверке'}else{st.className='stamp';st.textContent='Проверено '+fmtDate(p.checked)}
   $('#pdSrc').innerHTML=p.src+(p.credit?` · <a href="${safeUrl(p.credit.page)}" target="_blank" rel="noopener">фото: ${escH(p.credit.license)}${p.credit.note?' · '+escH(p.credit.note):''}</a>`:'');
   var _pr=document.getElementById('pdRoute');if(_pr)_pr.href=placeRoute(p);var _pm=document.getElementById('pdMap');if(_pm)_pm.href=mapUrl(p);pdSave();showDialog($('#placeDlg'));
@@ -374,7 +374,7 @@ const cached=store.get(CK+'.ph.v2',null);
 if(cached&&cached.at&&Date.now()-cached.at<6048e5){applyPhotos(cached.data);Photo.pending=false}
 renderChips();renderCols();paintArt();saveState();render();observeRv();initMap();
 if(Photo.pending){
-  resolvePhotos().then(async d=>{try{if(window.__m4Fill)await window.__m4Fill(d)}catch(e){}applyPhotos(d);Photo.pending=false;store.set(CK+'.ph.v2',{at:Date.now(),data});renderCols();paintArt();render();if($('#sourcesDlg').open)renderSources()})
+  resolvePhotos().then(async d=>{try{if(window.__m4Fill)await window.__m4Fill(d)}catch(e){}applyPhotos(d);Photo.pending=false;store.set(CK+'.ph.v2',{at:Date.now(),data});renderCols();paintArt();render();if(($('#sourcesDlg')||{}).open)renderSources()})
   .catch(()=>{Photo.pending=false;renderCols();paintArt();render()});
 }
 
