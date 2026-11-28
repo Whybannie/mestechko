@@ -142,7 +142,7 @@
           <p class="fnote"><b>Цены без дороги и доплат.</b></p>
         </aside>
         <div>
-          <div class="results-head"><span class="rcount" id="countLine" aria-live="polite"></span><span class="rhint" id="activeHint"></span><button class="btn-plan" id="planShare" type="button"><span aria-hidden="true">🖼</span>Сохранить план</button></div>
+          <div class="results-head"><span class="rcount" id="countLine" aria-live="polite"></span><span class="rhint" id="activeHint"></span></div>
           <div class="banner" id="banner"><b id="bannerName"></b><span id="bannerMeta"></span><button id="bannerClear" type="button">Показать все ✕</button></div>
           <div class="grid" id="grid"></div>
         </div>
@@ -221,7 +221,8 @@
       <button class="linklike" id="footReport" type="button">Нашли ошибку?</button>
       <a href="../policy.html">Политика конфиденциальности</a>
       <a href="../policy.html#cookies">Куки</a>
-      </div>
+      <button class="linklike" id="footSources" type="button">Источники фото</button>
+    </div>
   </div>
 </footer>
 
@@ -236,7 +237,7 @@
       <div class="dlg-cell"><div class="l">График</div><div class="v" id="pdHours"></div></div>
       <div class="dlg-cell"><div class="l">Особенности</div><div class="v" id="pdFeat"></div></div>
     </div>
-    <div class="dlg-verify"><button class="linklike" id="pdReport" type="button">Нашли ошибку?</button></div>
+    <div class="dlg-verify"><span class="stamp" id="pdStamp"></span><span class="src" id="pdSrc"></span><button class="linklike" id="pdReport" type="button">Нашли ошибку?</button></div>
     <div class="dlg-go">
       <span class="dlg-go-l">Как добираться</span>
       <div class="rt-modes" id="rtModes">
@@ -254,7 +255,6 @@
         <span class="fav-emoji" aria-hidden="true">🤍</span>
         <span class="fav-label">Запомнить место</span>
       </button>
-      <button class="btn btn-share" id="pdShare" type="button"><span class="bs-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v11"/><path d="M8 7l4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></span><span>Поделиться</span></button>
     </div>
   </div>
 </dialog>
@@ -314,6 +314,15 @@
     <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="form-row"><button class="btn btn-line" type="button" data-close>Отмена</button><button class="btn btn-red" type="submit">Отправить</button></div>
   </form>
+</dialog>
+
+<dialog id="sourcesDlg" aria-labelledby="srcTitle">
+  <div class="dlg-form">
+    <h3 id="srcTitle">Источники фото</h3>
+    <p class="lead" id="srcLead"></p>
+    <ul class="src-list" id="srcList"></ul>
+    <div class="form-row" style="margin-top:16px"><button class="btn btn-line" data-close type="button">Закрыть</button></div>
+  </div>
 </dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite" popover="manual"><span id="toastText"></span><button id="toastAct" type="button" hidden></button></div>
