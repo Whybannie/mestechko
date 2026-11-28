@@ -805,3 +805,10 @@ dialog>.dlg-x{position:absolute;top:14px;right:14px;z-index:30;box-shadow:0 6px 
 :root[data-m4phase="night"] .sh-controls::-webkit-scrollbar-track{background:#0F1A2E}
 :root[data-m4phase="night"] .sh-controls::-webkit-scrollbar-thumb{border-color:#0F1A2E}
 @media (prefers-reduced-motion:reduce){.btn-share::after{animation:none}}
+
+/* ===== Довесок: поделиться + эмодзи подборок ===== */
+.btn-sharebtn{background:linear-gradient(135deg,#19B7A5,#2F6BD8);color:#fff;border:none;box-shadow:0 8px 22px rgba(25,140,190,.3)}
+.btn-sharebtn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(25,140,190,.42)}
+.btn-sharebtn svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.col .ic,.col-feat .ic{display:grid;place-items:center}
+.col .ic .colej,.col-feat .ic .colej{font-size:19px;line-height:1;display:block}
