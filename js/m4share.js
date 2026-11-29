@@ -109,7 +109,13 @@ function share(p,btn){
 }
 var SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11"/><path d="M8 7l4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
 function own(){
- var act=document.querySelector('#placeDlg .dlg-actions');if(!act)return;
+ var dlg=document.getElementById('placeDlg');if(!dlg)return;
+ var act=dlg.querySelector('.dlg-actions');
+ if(!act){var host=dlg.querySelector('.dlg-b')||dlg;act=document.createElement('div');act.className='dlg-actions';host.appendChild(act)}
+ var foreign=dlg.querySelectorAll('button,a');
+ for(var z=0;z<foreign.length;z++){var fz=foreign[z];if(fz.id==='m4ShareOne')continue;
+  var ft=(fz.textContent||'')+' '+(fz.id||'')+' '+(fz.className||'');
+  if(/подел|ссылк|share/i.test(ft)&&!fz.closest('.dlg-actions'))fz.parentNode.removeChild(fz)}
  var kids=act.querySelectorAll('button,a');
  for(var i=0;i<kids.length;i++){
   var el=kids[i];if(el.id==='m4ShareOne')continue;
@@ -119,7 +125,10 @@ function own(){
  var head=document.querySelector('.results-head');
  if(head){var pb=head.querySelectorAll('button,a');
   for(var j=0;j<pb.length;j++){var e2=pb[j];if(/план|share/i.test((e2.textContent||'')+' '+(e2.id||'')))e2.parentNode.removeChild(e2)}}
- ['shareDlg','m4Studio','m4Card'].forEach(function(id){var d=document.getElementById(id);if(d&&d.parentNode)d.parentNode.removeChild(d)});
+ ['shareDlg','m4Studio','m4Card','m4Place'].forEach(function(id){var d=document.getElementById(id);if(d&&d.parentNode)d.parentNode.removeChild(d)});
+ var ds=document.querySelectorAll('dialog');
+ for(var k=0;k<ds.length;k++){var dd=ds[k];if(dd.id==='placeDlg')continue;
+  if(/студия открытки/i.test(dd.textContent||'')){if(dd.open){try{dd.close()}catch(e){}}dd.parentNode.removeChild(dd)}}
  if(act.querySelector('#m4ShareOne'))return;
  var b=document.createElement('button');b.type='button';b.id='m4ShareOne';b.className='btn btn-sharebtn';
  b.innerHTML=SVG+'<span>Поделиться</span>';
