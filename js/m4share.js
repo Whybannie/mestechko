@@ -20,6 +20,20 @@ function photoOf(p){if(!p)return null;if(p.photo)return p.photo;
  try{var k=JSON.parse(localStorage.getItem('m4.ph.lazy')||'{}');if(k[p.id]&&k[p.id].photo)return k[p.id].photo}catch(e){}
  try{var v=JSON.parse(localStorage.getItem('m4.ph.v4')||'{}');var pl=v&&v.data&&v.data.places;if(pl&&pl[p.id]&&pl[p.id].photo)return pl[p.id].photo}catch(e){}
  return null}
+function ensurePhoto(p){
+ var u=photoOf(p);
+ if(u)return Promise.resolve(u);
+ try{if(typeof PHOTO_PIN!=='undefined'&&PHOTO_PIN[p.id]&&PHOTO_PIN[p.id].photo){p.photo=PHOTO_PIN[p.id].photo;p.credit=PHOTO_PIN[p.id].credit;return Promise.resolve(p.photo)}}catch(e){}
+ if(!window.__m4One)return Promise.resolve(null);
+ var out={};
+ return Promise.resolve(window.__m4One(p,out)).then(function(){
+  var h=out[p.id];
+  if(h&&h.photo){p.photo=h.photo;p.credit=h.credit;
+   try{var k=JSON.parse(localStorage.getItem('m4.ph.lazy')||'{}');k[p.id]=h;localStorage.setItem('m4.ph.lazy',JSON.stringify(k))}catch(e){}
+   return h.photo}
+  return null;
+ }).catch(function(){return null});
+}
 function viaImg(u){return new Promise(function(res){var im=new Image();im.crossOrigin='anonymous';
  var t=setTimeout(function(){res(null)},10000);
  im.onload=function(){clearTimeout(t);res(im)};im.onerror=function(){clearTimeout(t);res(null)};
@@ -95,8 +109,11 @@ function share(p,btn){
  if(busy)return;busy=true;
  var sp=btn.querySelector('span'),old=sp?sp.textContent:'';
  btn.disabled=true;if(sp)sp.textContent='Готовлю карточку…';
- var u=photoOf(p);
- photo(u).then(function(im){if(im||!u)return im;return new Promise(function(r){setTimeout(r,1500)}).then(function(){PC.delete(u);return photo(u)})})
+ ensurePhoto(p).then(function(u){
+  if(!u)throw new Error('фото ещё не найдено — нажми ещё раз через секунду');
+  return photo(u).then(function(im){if(im)return im;PC.delete(u);return photo(u)})
+   .then(function(im){if(!im)throw new Error('фото не загрузилось — карточка не отправлена');return im});
+ })
  .then(function(im){var cv=document.createElement('canvas');cv.width=W;cv.height=H;drawCard(cv.getContext('2d'),p,im);
   return new Promise(function(res,rej){cv.toBlob(function(b){b?res(b):rej(new Error('не собралась'))},'image/png')})})
  .then(function(b){
@@ -145,9 +162,9 @@ document.addEventListener('click',function(ev){
  var id=(typeof currentId!=='undefined')?currentId:null;var p=find(id);
  if(p)share(p,document.getElementById('m4ShareOne')||el);
 },true);
-if(typeof openPlace==='function'){var _o=openPlace;openPlace=function(id){_o(id);purge()}}
+if(typeof openPlace==='function'){var _o=openPlace;openPlace=function(id){_o(id);purge();var pp=find(id);if(pp)ensurePhoto(pp).then(function(u){if(u)photo(u)})}}
 if(typeof render==='function'){var _r=render;render=function(){var v=_r.apply(this,arguments);purge();return v}}
 try{var u2=new URL(location.href);var pid=u2.searchParams.get('place')||(u2.hash?u2.hash.slice(1):'');
  if(pid&&find(pid))setTimeout(function(){if(typeof openPlace==='function')openPlace(pid)},800)}catch(e){}
 })();
-/* M4TAIL_V8 */
+/* M4TAIL_V9 */
