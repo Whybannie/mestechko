@@ -1,6 +1,6 @@
-/* Месте4ко · значки подборок в том же стиле, что и существующие */
+/* M4ICONS_V2 · значки подборок в стиле существующих иконок */
 (function(){
-if(window.__m4icons)return;window.__m4icons=1;
+if(window.__m4icons2)return;window.__m4icons2=1;
 var LINE={
  night:'M13.9 12.7A6.4 6.4 0 0 1 7.3 3.1a6.9 6.9 0 1 0 6.6 9.6Z|M15.7 4v2.2M14.6 5.1h2.2',
  date:'M10 16.4S3.9 12.6 3.9 8.5a3.2 3.2 0 0 1 6.1-1.5 3.2 3.2 0 0 1 6.1 1.5c0 4.1-6.1 7.9-6.1 7.9Z',
@@ -27,42 +27,43 @@ var TINT={night:'#E4E6F5',date:'#FBE1EC',winter:'#DDEBF7',kids:'#FFE7D2',eat:'#D
 function keyFor(t){
  t=(t||'').toLowerCase();
  if(/зим|снег|мороз|новогод/.test(t))return 'winter';
- if(/свидан|роман|вдвоём|вдвоем/.test(t))return 'date';
+ if(/свидан|роман|вдво/.test(t))return 'date';
  if(/ноч|поздн/.test(t))return 'night';
- if(/дет|ребён|ребен|малыш/.test(t))return 'kids';
+ if(/дет|реб[её]н|малыш/.test(t))return 'kids';
  if(/кофе|поесть|еда|голод|перекус/.test(t))return 'eat';
- if(/дешев|бюджет|до \d|2000|1000|500/.test(t))return 'cheap';
- if(/работ|ноутбук|учёб|учеб|тих/.test(t))return 'work';
+ if(/деш[её]в|бюджет|2000|1000|500/.test(t))return 'cheap';
+ if(/работ|ноутбук|уч[её]б|тих/.test(t))return 'work';
  if(/необыч|вау|стран|удив/.test(t))return 'unusual';
  return 'pin';
 }
-function sample(){
+function style(){
  var svgs=document.querySelectorAll('.col .ic svg,.col-feat .ic svg');
  for(var i=0;i<svgs.length;i++){
-  var s=svgs[i];
-  if(!s.innerHTML.trim())continue;
-  var probe=s.querySelector('path,circle,rect,line')||s;
+  if(!svgs[i].innerHTML.trim())continue;
+  var probe=svgs[i].querySelector('path,circle,rect,line')||svgs[i];
   var cs=getComputedStyle(probe);
   var noFill=(cs.fill==='none'||cs.fill==='rgba(0, 0, 0, 0)');
   var noStroke=(cs.stroke==='none'||cs.stroke==='rgba(0, 0, 0, 0)');
-  return{mode:(!noStroke&&noFill)?'line':'solid',fill:cs.fill,stroke:cs.stroke,
-   w:cs.strokeWidth||'1.8',cap:cs.strokeLinecap||'round',join:cs.strokeLinejoin||'round'};
+  return{mode:(!noStroke&&noFill)?'line':'solid',fill:cs.fill,stroke:cs.stroke,w:cs.strokeWidth||'1.8',cap:cs.strokeLinecap||'round',join:cs.strokeLinejoin||'round'};
  }
  return{mode:'line',fill:'none',stroke:'#193F3A',w:'1.8',cap:'round',join:'round'};
 }
 function fix(){
- var st=sample(),set=st.mode==='line'?LINE:SOLID;
+ var st=style(),set=st.mode==='line'?LINE:SOLID;
  var cards=document.querySelectorAll('.col,.col-feat');
  for(var i=0;i<cards.length;i++){
   var ic=cards[i].querySelector('.ic');if(!ic)continue;
   var svg=ic.querySelector('svg');
-  if(svg&&svg.innerHTML.trim())continue;
+  var emoji=ic.querySelector('.colej');
+  if(svg&&svg.innerHTML.trim()&&!emoji)continue;
   var h=cards[i].querySelector('h3');
   var k=keyFor(h?h.textContent:'');
   var bg=ic.style.background||'';
-  if(!bg||/undefined/.test(bg))ic.style.background=TINT[k]||TINT.pin;
-  if(!svg){svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 20 20');ic.appendChild(svg)}
+  if(!bg||/undefined/.test(bg))ic.style.background=TINT[k];
+  if(emoji&&emoji.parentNode)emoji.parentNode.removeChild(emoji);
+  if(!svg){svg=document.createElementNS('http://www.w3.org/2000/svg','svg');ic.appendChild(svg)}
   svg.setAttribute('viewBox','0 0 20 20');
+  svg.setAttribute('data-m4ico',k);
   var parts=(set[k]||set.pin).split('|'),out='';
   for(var j=0;j<parts.length;j++){
    out+='<path d="'+parts[j]+'" fill="'+(st.mode==='line'?'none':st.fill)+'" stroke="'+(st.mode==='line'?st.stroke:'none')+'" stroke-width="'+st.w+'" stroke-linecap="'+st.cap+'" stroke-linejoin="'+st.join+'" fill-rule="evenodd"/>';
@@ -70,11 +71,8 @@ function fix(){
   svg.innerHTML=out;
  }
 }
-if(typeof renderCols==='function'){
- var _rc=renderCols;
- renderCols=function(){var r=_rc.apply(this,arguments);fix();return r};
-}
-fix();
+if(typeof renderCols==='function'){var _rc=renderCols;renderCols=function(){var r=_rc.apply(this,arguments);fix();return r}}
+fix();setTimeout(fix,300);setTimeout(fix,1200);
 if('MutationObserver'in window){
  var cg=document.getElementById('colGrid')||document.getElementById('colFeatured');
  if(cg)new MutationObserver(fix).observe(cg,{childList:true,subtree:true});
