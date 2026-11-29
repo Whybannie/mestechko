@@ -1038,3 +1038,12 @@ dialog>.dlg-x{position:absolute;top:14px;right:14px;z-index:30;box-shadow:0 6px 
 #m4ShareOne:disabled{opacity:.75;transform:none}
 #m4ShareOne svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 @media (max-width:520px){#m4ShareOne{width:100%;flex:1 1 100%}}
+
+#placeDlg .dlg-actions{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px;align-items:stretch;padding:14px 0 18px;margin:0}
+#placeDlg .dlg-actions>*{width:100%;min-width:0;margin:0;box-sizing:border-box;min-height:58px;display:flex;align-items:center;justify-content:center;gap:9px;padding:12px 14px;border-radius:13px;font-size:14px;font-weight:800;line-height:1.2}
+#placeDlg .dlg-actions #pdRoute{justify-content:flex-start;text-align:left}
+#m4ShareOne{border:none;background:linear-gradient(135deg,#19B7A5,#2F6BD8);color:#fff;box-shadow:0 8px 22px rgba(25,140,190,.32)}
+#m4ShareOne:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(25,140,190,.44)}
+#m4ShareOne:disabled{opacity:.7;transform:none}
+#m4ShareOne svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (max-width:600px){#placeDlg .dlg-actions{grid-template-columns:1fr}#placeDlg .dlg-actions>*{min-height:54px}}
