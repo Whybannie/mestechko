@@ -126,6 +126,12 @@ function drawCard(c,p,im){
 }
 function dl(b,n){var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},5000)}
 function link(p){try{var u=new URL(location.href);u.search='';u.hash=p.id;return u.toString()}catch(e){return location.href}}
+function sendLink(p,finish){
+ var url=link(p),txt=p.name+' — куда сходить, цены и честный минус · Месте4ко';
+ if(navigator.share){navigator.share({title:'Месте4ко',text:txt,url:url}).then(function(){finish('Фото у места пока нет — отправили ссылку')},function(){finish()});return}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){finish('Фото нет — ссылка скопирована')},function(){finish(url)});return}
+ finish(url);
+}
 function share(p,btn){
  if(busy)return;busy=true;
  var sp=btn.querySelector('span'),old=sp?sp.textContent:'Поделиться',done=false;
@@ -143,12 +149,11 @@ function share(p,btn){
   var cv=document.createElement('canvas');cv.width=W;cv.height=H;drawCard(cv.getContext('2d'),p,im);
   return new Promise(function(res,rej){cv.toBlob(function(b){b?res(b):rej(new Error('не собралась'))},'image/png')});
  }).then(function(b){
-  var f=new File([b],'meste4ko-'+p.id+'.png',{type:'image/png'}),url=link(p);
-  if(navigator.canShare&&navigator.canShare({files:[f],url:url}))return navigator.share({files:[f],url:url}).then(function(){finish()},function(){finish()});
+  var f=new File([b],'meste4ko-'+p.id+'.png',{type:'image/png'});
   if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f]}).then(function(){finish()},function(){finish()});
   if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write)return navigator.clipboard.write([new ClipboardItem({'image/png':b})]).then(function(){finish('Карточка скопирована — вставляй в чат')},function(){dl(b,'meste4ko-'+p.id+'.png');finish('Карточка сохранена')});
   dl(b,'meste4ko-'+p.id+'.png');finish('Карточка сохранена');
- }).catch(function(){finish('Не вышло с первого раза — нажми ещё раз, попробуем снова')});
+ }).catch(function(){sendLink(p,finish)});
 }
 var SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11"/><path d="M8 7l4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
 function hideVerify(){
@@ -189,4 +194,4 @@ if(typeof render==='function'){var _r=render;render=function(){var v=_r.apply(th
 try{var u2=new URL(location.href);var pid=u2.searchParams.get('place')||(u2.hash?u2.hash.slice(1):'');
  if(pid&&find(pid))setTimeout(function(){if(typeof openPlace==='function')openPlace(pid)},800)}catch(e){}
 })();
-/* M4TAIL_V10 */
+/* M4TAIL_V11 */
