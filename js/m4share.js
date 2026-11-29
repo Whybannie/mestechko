@@ -108,37 +108,37 @@ function share(p,btn){
  .then(function(){busy=false;btn.disabled=false;if(sp)sp.textContent=old});
 }
 var SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11"/><path d="M8 7l4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
-function own(){
+function hideVerify(){
+ var sels=['#placeDlg .dlg-verify','#pdStamp','#pdSrc','#placeDlg .src','#placeDlg .stamp','#footSources'];
+ for(var i=0;i<sels.length;i++){var ns=document.querySelectorAll(sels[i]);
+  for(var j=0;j<ns.length;j++){ns[j].style.display='none';ns[j].setAttribute('aria-hidden','true')}}
+}
+function purge(){
+ hideVerify();
+ var all=document.querySelectorAll('button,a');
+ for(var i=0;i<all.length;i++){var el=all[i];
+  if(el.id==='m4ShareOne')continue;
+  var t=(el.textContent||'')+' '+(el.id||'')+' '+(el.className||'');
+  if(/подел|share|сохранить план/i.test(t)&&el.parentNode)el.parentNode.removeChild(el);
+ }
+ var ds=document.querySelectorAll('dialog');
+ for(var k=0;k<ds.length;k++){var dd=ds[k];
+  if(dd.id==='placeDlg'||dd.id==='sourcesDlg')continue;
+  if(/студия открытки|поделиться ссылкой/i.test(dd.textContent||'')){if(dd.open){try{dd.close()}catch(e){}}if(dd.parentNode)dd.parentNode.removeChild(dd)}}
  var dlg=document.getElementById('placeDlg');if(!dlg)return;
  var act=dlg.querySelector('.dlg-actions');
  if(!act){var host=dlg.querySelector('.dlg-b')||dlg;act=document.createElement('div');act.className='dlg-actions';host.appendChild(act)}
- var foreign=dlg.querySelectorAll('button,a');
- for(var z=0;z<foreign.length;z++){var fz=foreign[z];if(fz.id==='m4ShareOne')continue;
-  var ft=(fz.textContent||'')+' '+(fz.id||'')+' '+(fz.className||'');
-  if(/подел|ссылк|share/i.test(ft)&&!fz.closest('.dlg-actions'))fz.parentNode.removeChild(fz)}
- var kids=act.querySelectorAll('button,a');
- for(var i=0;i<kids.length;i++){
-  var el=kids[i];if(el.id==='m4ShareOne')continue;
-  var t=(el.textContent||'')+' '+(el.id||'')+' '+(el.className||'');
-  if(/подел|ссылк|share/i.test(t))el.parentNode.removeChild(el);
- }
- var head=document.querySelector('.results-head');
- if(head){var pb=head.querySelectorAll('button,a');
-  for(var j=0;j<pb.length;j++){var e2=pb[j];if(/план|share/i.test((e2.textContent||'')+' '+(e2.id||'')))e2.parentNode.removeChild(e2)}}
- ['shareDlg','m4Studio','m4Card','m4Place'].forEach(function(id){var d=document.getElementById(id);if(d&&d.parentNode)d.parentNode.removeChild(d)});
- var ds=document.querySelectorAll('dialog');
- for(var k=0;k<ds.length;k++){var dd=ds[k];if(dd.id==='placeDlg')continue;
-  if(/студия открытки/i.test(dd.textContent||'')){if(dd.open){try{dd.close()}catch(e){}}dd.parentNode.removeChild(dd)}}
  if(act.querySelector('#m4ShareOne'))return;
- var b=document.createElement('button');b.type='button';b.id='m4ShareOne';b.className='btn btn-sharebtn';
+ var b=document.createElement('button');b.type='button';b.id='m4ShareOne';b.className='btn m4share';
  b.innerHTML=SVG+'<span>Поделиться</span>';
  b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();
   var id=(typeof currentId!=='undefined')?currentId:null;var p=find(id);if(p)share(p,b)});
  act.appendChild(b);
 }
-own();setInterval(own,700);setInterval(warm,1500);warm();
-if(typeof openPlace==='function'){var _o=openPlace;openPlace=function(id){_o(id);own()}}
+purge();setInterval(purge,500);setInterval(warm,1500);warm();
+if(typeof openPlace==='function'){var _o=openPlace;openPlace=function(id){_o(id);purge()}}
+if(typeof render==='function'){var _r=render;render=function(){var v=_r.apply(this,arguments);purge();return v}}
 try{var u2=new URL(location.href);var pid=u2.searchParams.get('place')||(u2.hash?u2.hash.slice(1):'');
  if(pid&&find(pid))setTimeout(function(){if(typeof openPlace==='function')openPlace(pid)},800)}catch(e){}
 })();
-/* A2-END */
+/* M4TAIL_V7 */

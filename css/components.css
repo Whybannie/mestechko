@@ -1031,3 +1031,10 @@ dialog>.dlg-x{position:absolute;top:14px;right:14px;z-index:30;box-shadow:0 6px 
 #m4ShareOne:disabled{opacity:.75;transform:none}
 #m4ShareOne svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 @media (max-width:520px){#m4ShareOne{width:100%;flex:1 1 100%}}
+
+#placeDlg .dlg-verify,#pdStamp,#pdSrc,#placeDlg .src,#placeDlg .stamp,#footSources{display:none!important}
+#m4ShareOne{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border-radius:13px;border:none;font-weight:800;font-size:14px;background:linear-gradient(135deg,#19B7A5,#2F6BD8);color:#fff;box-shadow:0 8px 22px rgba(25,140,190,.32);flex:0 0 auto}
+#m4ShareOne:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(25,140,190,.44)}
+#m4ShareOne:disabled{opacity:.75;transform:none}
+#m4ShareOne svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (max-width:520px){#m4ShareOne{width:100%;flex:1 1 100%}}
