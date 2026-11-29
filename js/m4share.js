@@ -1,7 +1,7 @@
-/* M4SHARE_V5 · одна кнопка, карточка с фото, короткая ссылка, одно сообщение */
+/* M4SHARE_V6 · монопольная кнопка «Поделиться»: готовая карточка, одно сообщение */
 (function(){
-if(window.__m4share5||typeof PLACES==='undefined')return;window.__m4share5=1;
-var W=1080,H=1350,busy=false,PIN=null,FOUR=null,noise=null;
+if(window.__m4share6||typeof PLACES==='undefined')return;window.__m4share6=1;
+var W=1080,H=1350,busy=false,noise=null,PIN=null,FOUR=null,PC=new Map();
 try{PIN=new Path2D('M42 5C20 5 3 22 3 44c0 31 39 102 39 102s39-71 39-102C81 22 64 5 42 5Z');FOUR=new Path2D('M46 23 23 49v8h21v15h10V57h7V48h-7V23Z M44 38v10H35Z')}catch(e){}
 var T={b1:'#FFF6E9',b2:'#FFE7CB',ink:'#193F3A',ink2:'#4C6660',mut:'#7E9089',acc:'#F26B4F',acc2:'#19B7A5',sf:'#FFFFFF',ln:'rgba(25,63,58,.18)',st:'#0E8577'};
 function ha(h,a){var s=String(h).replace('#','');if(s.length===3)s=s[0]+s[0]+s[1]+s[1]+s[2]+s[2];var n=parseInt(s,16);return'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+','+a+')'}
@@ -15,16 +15,34 @@ function wrap(c,t,mw,ml){var ws=String(t||'').split(/\s+/).filter(Boolean),ls=[]
 function grain(){if(noise)return noise;var n=document.createElement('canvas');n.width=n.height=140;var q=n.getContext('2d'),d=q.createImageData(140,140);
  for(var i=0;i<d.data.length;i+=4){var v=200+Math.random()*55;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}
  q.putImageData(d,0,0);noise=n;return n}
+function find(id){for(var i=0;i<PLACES.length;i++)if(PLACES[i].id===id)return PLACES[i];return null}
 function photoOf(p){if(!p)return null;if(p.photo)return p.photo;
- try{var k=JSON.parse(localStorage.getItem('m4.ph.lazy')||'{}');if(k[p.id]&&k[p.id].photo)return k[p.id].photo}catch(e){}return null}
-function getPhoto(p){var u=photoOf(p);if(!u)return Promise.resolve(null);
- return window.__m4Photo?window.__m4Photo(u):Promise.resolve(null)}
+ try{var k=JSON.parse(localStorage.getItem('m4.ph.lazy')||'{}');if(k[p.id]&&k[p.id].photo)return k[p.id].photo}catch(e){}
+ try{var v=JSON.parse(localStorage.getItem('m4.ph.v4')||'{}');var pl=v&&v.data&&v.data.places;if(pl&&pl[p.id]&&pl[p.id].photo)return pl[p.id].photo}catch(e){}
+ return null}
+function viaImg(u){return new Promise(function(res){var im=new Image();im.crossOrigin='anonymous';
+ var t=setTimeout(function(){res(null)},10000);
+ im.onload=function(){clearTimeout(t);res(im)};im.onerror=function(){clearTimeout(t);res(null)};
+ im.src=u+(u.indexOf('?')>=0?'&':'?')+'m4c=1'})}
+function photo(u){
+ if(!u)return Promise.resolve(null);
+ if(PC.has(u))return Promise.resolve(PC.get(u));
+ var pr;
+ if(window.fetch&&window.createImageBitmap){
+  pr=fetch(u,{mode:'cors',cache:'force-cache'}).then(function(r){if(!r.ok)throw 0;return r.blob()})
+    .then(function(b){return createImageBitmap(b)}).catch(function(){return viaImg(u)});
+ }else pr=viaImg(u);
+ pr=pr.then(function(v){PC.set(u,v);return v});
+ return pr;
+}
+function warm(){var cs=document.querySelectorAll('.card[data-id]'),n=0;
+ for(var i=0;i<cs.length&&n<5;i++){var p=find(cs[i].getAttribute('data-id'));var u=photoOf(p);
+  if(u&&!PC.has(u)){photo(u);n++}}}
 function cityName(){var n=(typeof CITY!=='undefined'&&CITY.name)||'',l=window.M4_CITIES||[];for(var i=0;i<l.length;i++)if(l[i].name===n)return l[i].prep||n;return n}
 function isOpen(p){if(typeof openNow==='function'){try{return openNow(p)}catch(e){}}return p.hours==='24'?true:null}
 function brief(p){var b=[p.cat];
  if(typeof budgetLabel==='function'){try{b.push(budgetLabel(p))}catch(e){}}else if(p.budgetText)b.push(p.budgetText);
  if(p.best)b.push(p.best);return b.filter(Boolean).join(' · ')}
-function find(id){for(var i=0;i<PLACES.length;i++)if(PLACES[i].id===id)return PLACES[i];return null}
 function pill(c,x,y,t,bg,fg,s){fo(c,'800',s,'s');var w=c.measureText(t).width+34,h=s*1.85;c.fillStyle=bg;rr(c,x,y,w,h,h/2);c.fill();c.fillStyle=fg;c.textBaseline='middle';c.fillText(t,x+17,y+h/2+1);c.textBaseline='alphabetic';return w}
 function mark(c,x,y,s){var ph=s*1.16,pw=ph*(84/150);
  c.save();c.translate(x,y-ph*.6);c.scale(ph/150,ph/150);
@@ -40,6 +58,7 @@ function stamp(c,x,y,p){var a=p.draft?'ЧЕРНОВИК':'ПРОВЕРЕНО',b=
  c.fillStyle=T.st;fo(c,'800',26,'s');c.fillText(a,bw/2,34);
  c.fillStyle=T.ink;fo(c,'700',22,'s');c.fillText(b,bw/2,68);
  c.restore();c.textAlign='left';c.textBaseline='alphabetic'}
+/* A1-END */
 function drawCard(c,p,im){
  c.textAlign='left';c.textBaseline='alphabetic';
  var g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,T.b1);g.addColorStop(1,T.b2);c.fillStyle=g;c.fillRect(0,0,W,H);
@@ -63,53 +82,54 @@ function drawCard(c,p,im){
  c.fillStyle=T.ink;var ls,s=76;for(s=76;s>44;s-=4){fo(c,'700',s,'d');ls=wrap(c,p.name,W-144,2);if(ls.length<=2)break}
  var y=856;ls.forEach(function(l){c.fillText(l,72,y+Math.round(s*.8));y+=Math.round(s*1.05)});
  y+=16;c.fillStyle=T.ink2;fo(c,'500',32,'s');c.fillText(wrap(c,brief(p),W-144,1)[0]||'',72,y+30);y+=64;
- var url='месте4ко.рф/#'+p.id;
  c.fillStyle=ha(T.sf,.95);rr(c,72,y,520,84,20);c.fill();c.strokeStyle=T.ln;c.lineWidth=2;rr(c,72,y,520,84,20);c.stroke();
  c.fillStyle=T.acc2;fo(c,'800',30,'s');c.fillText('↗',100,y+54);
- c.fillStyle=T.ink;fo(c,'700',30,'s');c.fillText(url,146,y+54);
+ c.fillStyle=T.ink;fo(c,'700',30,'s');c.fillText('месте4ко.рф/#'+p.id,146,y+54);
  c.fillStyle=T.ink;fo(c,'800',30,'s');c.fillText('месте4ко.рф',72,H-64);
  c.fillStyle=T.mut;fo(c,'600',24,'s');c.textAlign='right';c.fillText('карточка места',W-72,H-64);c.textAlign='left';
  c.save();c.globalAlpha=.05;c.globalCompositeOperation='overlay';c.fillStyle=c.createPattern(grain(),'repeat');c.fillRect(0,0,W,H);c.restore();
 }
-function makeCard(p){
- return getPhoto(p).then(function(im){
-  if(im)return im;
-  return new Promise(function(r){setTimeout(r,1200)}).then(function(){return getPhoto(p)});
- }).then(function(im){var cv=document.createElement('canvas');cv.width=W;cv.height=H;drawCard(cv.getContext('2d'),p,im);return cv});
-}
 function say(m){if(typeof toast==='function')toast(m)}
-function dl(b){var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='meste4ko-card.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},5000)}
-function realUrl(p){try{var u=new URL(location.href);u.search='';u.hash=p.id;return u.toString()}catch(e){return location.href}}
+function dl(b,n){var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},5000)}
 function share(p,btn){
  if(busy)return;busy=true;
- var sp=btn?btn.querySelector('span'):null,old=sp?sp.textContent:'';
- if(btn){btn.disabled=true;if(sp)sp.textContent='Готовлю карточку…'}
- makeCard(p).then(function(cv){return new Promise(function(res,rej){cv.toBlob(function(b){b?res(b):rej(new Error('пусто'))},'image/png')})})
+ var sp=btn.querySelector('span'),old=sp?sp.textContent:'';
+ btn.disabled=true;if(sp)sp.textContent='Готовлю карточку…';
+ var u=photoOf(p);
+ photo(u).then(function(im){if(im||!u)return im;return new Promise(function(r){setTimeout(r,1500)}).then(function(){PC.delete(u);return photo(u)})})
+ .then(function(im){var cv=document.createElement('canvas');cv.width=W;cv.height=H;drawCard(cv.getContext('2d'),p,im);
+  return new Promise(function(res,rej){cv.toBlob(function(b){b?res(b):rej(new Error('не собралась'))},'image/png')})})
  .then(function(b){
   var f=new File([b],'meste4ko-'+p.id+'.png',{type:'image/png'});
-  if(navigator.canShare&&navigator.canShare({files:[f],url:realUrl(p)}))return navigator.share({files:[f],url:realUrl(p),title:'Месте4ко'}).catch(function(){});
-  if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write)return navigator.clipboard.write([new ClipboardItem({'image/png':b})]).then(function(){say('Карточка скопирована — вставляй в чат')},function(){dl(b);say('Карточка сохранена')});
-  dl(b);say('Карточка сохранена — ссылка внутри неё');
- }).catch(function(e){say('Не получилось: '+(e&&e.message?e.message:'ошибка'))})
- .then(function(){busy=false;if(btn){btn.disabled=false;if(sp)sp.textContent=old}});
+  if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f]}).catch(function(){});
+  if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write)return navigator.clipboard.write([new ClipboardItem({'image/png':b})]).then(function(){say('Карточка скопирована — вставляй в чат')},function(){dl(b,'meste4ko-'+p.id+'.png');say('Карточка сохранена')});
+  dl(b,'meste4ko-'+p.id+'.png');say('Карточка сохранена');
+ }).catch(function(e){say('Карточка не собралась: '+(e&&e.message?e.message:'ошибка'))})
+ .then(function(){busy=false;btn.disabled=false;if(sp)sp.textContent=old});
 }
 var SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11"/><path d="M8 7l4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
-function mount(){
+function own(){
  var act=document.querySelector('#placeDlg .dlg-actions');if(!act)return;
- var str=act.querySelectorAll('#pdShare,#m4ShareBtn,.btn-sharebtn:not(#m4ShareOne),.btn-share');
- for(var i=0;i<str.length;i++)str[i].parentNode.removeChild(str[i]);
- var all=act.querySelectorAll('button,a');
- for(var w=0;w<all.length;w++){if(all[w].id==='m4ShareOne')continue;if(/подел|ссылк/i.test(all[w].textContent||''))all[w].parentNode.removeChild(all[w])}
+ var kids=act.querySelectorAll('button,a');
+ for(var i=0;i<kids.length;i++){
+  var el=kids[i];if(el.id==='m4ShareOne')continue;
+  var t=(el.textContent||'')+' '+(el.id||'')+' '+(el.className||'');
+  if(/подел|ссылк|share/i.test(t))el.parentNode.removeChild(el);
+ }
  var head=document.querySelector('.results-head');
- if(head){var pb=head.querySelectorAll('#planShare,#m4PlanBtn');for(var j=0;j<pb.length;j++)pb[j].parentNode.removeChild(pb[j])}
+ if(head){var pb=head.querySelectorAll('button,a');
+  for(var j=0;j<pb.length;j++){var e2=pb[j];if(/план|share/i.test((e2.textContent||'')+' '+(e2.id||'')))e2.parentNode.removeChild(e2)}}
+ ['shareDlg','m4Studio','m4Card'].forEach(function(id){var d=document.getElementById(id);if(d&&d.parentNode)d.parentNode.removeChild(d)});
  if(act.querySelector('#m4ShareOne'))return;
  var b=document.createElement('button');b.type='button';b.id='m4ShareOne';b.className='btn btn-sharebtn';
  b.innerHTML=SVG+'<span>Поделиться</span>';
- b.addEventListener('click',function(){var id=(typeof currentId!=='undefined')?currentId:null;var p=find(id);if(p)share(p,b)});
+ b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();
+  var id=(typeof currentId!=='undefined')?currentId:null;var p=find(id);if(p)share(p,b)});
  act.appendChild(b);
 }
-mount();setTimeout(mount,400);setTimeout(mount,1400);
-if(typeof openPlace==='function'){var _o=openPlace;openPlace=function(id){_o(id);mount()}}
-if(typeof render==='function'){var _r=render;render=function(){var v=_r.apply(this,arguments);mount();return v}}
-try{var u2=new URL(location.href);var pid=u2.searchParams.get('place')||(u2.hash?u2.hash.slice(1):'');if(pid&&find(pid))setTimeout(function(){if(typeof openPlace==='function')openPlace(pid)},800)}catch(e){}
+own();setInterval(own,700);setInterval(warm,1500);warm();
+if(typeof openPlace==='function'){var _o=openPlace;openPlace=function(id){_o(id);own()}}
+try{var u2=new URL(location.href);var pid=u2.searchParams.get('place')||(u2.hash?u2.hash.slice(1):'');
+ if(pid&&find(pid))setTimeout(function(){if(typeof openPlace==='function')openPlace(pid)},800)}catch(e){}
 })();
+/* A2-END */
