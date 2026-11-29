@@ -1019,3 +1019,9 @@ dialog>.dlg-x{position:absolute;top:14px;right:14px;z-index:30;box-shadow:0 6px 
  .c3-act{padding:12px 18px calc(14px + env(safe-area-inset-bottom))}
 }
 @media (prefers-reduced-motion:reduce){.c3[open]{animation:none}}
+
+.btn-sharebtn{background:linear-gradient(135deg,#19B7A5,#2F6BD8);color:#fff;border:none;box-shadow:0 8px 22px rgba(25,140,190,.3)}
+.btn-sharebtn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(25,140,190,.42)}
+.btn-sharebtn:disabled{opacity:.7;transform:none}
+.btn-sharebtn svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.col .ic svg[data-m4ico]{width:20px;height:20px;display:block}
