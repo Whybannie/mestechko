@@ -52,6 +52,28 @@ h1{font-family:var(--disp);font-size:clamp(34px,5.6vw,58px);line-height:1.08;let
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta property="og:image" content="https://xn--4-itbavgqri.xn--p1ai/apple-touch-icon.png">
+<style>
+.own-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 14px}
+.own-card{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 2px 10px rgba(23,43,77,.05)}
+.own-ava{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-family:var(--disp);font-weight:700;font-size:19px;color:#fff;background:linear-gradient(135deg,#F26B4F,#C9463B);box-shadow:0 8px 18px -6px rgba(242,107,79,.5)}
+.own-card:last-child .own-ava{background:linear-gradient(135deg,#19B7A5,#0E8577);box-shadow:0 8px 18px -6px rgba(25,183,165,.5)}
+.own-card b{display:block;font-size:16.5px;color:var(--ink);line-height:1.3}
+.own-role{display:block;font-size:12.5px;color:var(--mut);margin:3px 0 8px}
+.own-share{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;color:#C9463B;background:rgba(242,107,79,.1);border:1px solid rgba(242,107,79,.3);border-radius:999px;padding:4px 10px}
+.own-card:last-child .own-share{color:#0E8577;background:rgba(25,183,165,.1);border-color:rgba(25,183,165,.3)}
+.own-bar{margin-top:10px;height:8px;border-radius:999px;background:rgba(23,43,77,.08);overflow:hidden}
+.own-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#F26B4F,#FF9A7A)}
+.own-card:last-child .own-bar i{background:linear-gradient(90deg,#19B7A5,#5FE0CB)}
+.own-total{display:flex;height:14px;border-radius:999px;overflow:hidden;border:1px solid var(--line);margin:14px 0 8px}
+.own-total .a{background:linear-gradient(90deg,#F26B4F,#FF9A7A)}
+.own-total .b{background:linear-gradient(90deg,#19B7A5,#5FE0CB)}
+.own-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2);margin-bottom:4px}
+.own-legend .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.own-legend .dot.a{background:#F26B4F}
+.own-legend .dot.b{background:#19B7A5}
+.own-note{font-size:13.5px;color:var(--ink2)}
+@media (max-width:640px){.own-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header class="hd"><div class="wrap hd-in">
@@ -114,6 +136,38 @@ h1{font-family:var(--disp);font-size:clamp(34px,5.6vw,58px);line-height:1.08;let
 <section>
 <h2>Возраст</h2>
 <p>Сайт не предназначен для сбора данных у детей младше 13 лет. Мы не ведём целенаправленный сбор информации о несовершеннолетних.</p>
+</section>
+<section id="owners">
+<h2>Владельцы сайта</h2>
+<p>В соответствии с Федеральным законом от 27.07.2006 № 149-ФЗ «Об информации, информационных технологиях и о защите информации» (статья 10) публикуем сведения, позволяющие установить владельцев сайта. Проект не является юридическим лицом и акционерным обществом: под долями ниже понимается распределение прав, ответственности и вкладов соучредителей, в сумме — 100% проекта.</p>
+<div class="own-total" role="img" aria-label="Распределение долей: 51 и 49 процентов">
+  <i class="a" style="width:51%"></i><i class="b" style="width:49%"></i>
+</div>
+<div class="own-legend">
+  <span><i class="dot a"></i>Маслаков А. Е. — 51%</span>
+  <span><i class="dot b"></i>Микеда О. В. — 49%</span>
+</div>
+<div class="own-grid">
+  <article class="own-card">
+    <span class="own-ava" aria-hidden="true">МА</span>
+    <div>
+      <b>Маслаков Антон Евгеньевич</b>
+      <span class="own-role">Соучредитель проекта</span>
+      <span class="own-share">51% проекта</span>
+      <div class="own-bar"><i style="width:51%"></i></div>
+    </div>
+  </article>
+  <article class="own-card">
+    <span class="own-ava" aria-hidden="true">МО</span>
+    <div>
+      <b>Микеда Олег Владимирович</b>
+      <span class="own-role">Соучредитель проекта</span>
+      <span class="own-share">49% проекта</span>
+      <div class="own-bar"><i style="width:49%"></i></div>
+    </div>
+  </article>
+</div>
+<p class="own-note">Владельцы осуществляют администрирование сайта, определяют состав редакции и отвечают за публикуемые материалы. Юридически значимые сообщения, запросы на удаление данных и вопросы по авторским правам принимаются на общий адрес редакции: <a href="mailto:meste4ko.support@gmail.com">meste4ko.support@gmail.com</a> — он действителен для обращения к любому из владельцев.</p>
 </section>
 <section>
 <h2>Изменения политики</h2>
