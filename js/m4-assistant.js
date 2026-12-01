@@ -160,7 +160,7 @@
   const send=Object.assign(btn('','m4a-send'),{type:'submit'}); send.innerHTML=SEND; send.setAttribute('aria-label','Отправить');
   form.append(input,send);
   panel.append(header,title,log,chips,form);
-  dlg.append(panel); document.body.append(dlg);
+  dlg.append(panel); document.body.append(dlg); dlg.removeAttribute('open');
 
   let filters={}, offset=0, busy=false;
   const scrollDown=()=>{log.scrollTop=log.scrollHeight};

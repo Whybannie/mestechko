@@ -117,3 +117,5 @@ html[data-m4phase="night"]{background:#0a1220}
   #m4a-dialog.m4a-dialog{height:100dvh;max-height:100dvh;width:100%;max-width:100%;border-radius:0;margin:0}
   .m4a-header{padding-top:calc(14px + env(safe-area-inset-top))}
 }
+
+#m4a-dialog:not([open]){display:none!important}
