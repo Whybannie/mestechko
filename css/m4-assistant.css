@@ -1,0 +1,40 @@
+body.m4a-open { overflow: hidden }
+.m4a-launch, .m4a-outline, .m4a-primary, .m4a-reset, .m4a-close { font: inherit; cursor: pointer; min-height: 44px; line-height: 1.25; }
+.m4a-launch { margin-top: 10px; padding: 8px 14px; border: 1px solid #0e6b60; border-radius: 12px; color: #0e695e; background: #e3f4f1; font-weight: 700; }
+.m4a-launch:hover, .m4a-outline:hover { background: #d3eee9 }
+#m4a-dialog.m4a-dialog { color: #172b4d; background: #fff9f0; border: 1px solid #d3dbdc; border-radius: 22px; padding: 0; width: min(568px, calc(100% - 24px)); max-width: none; max-height: calc(100dvh - 24px); margin: auto; overflow: auto; overscroll-behavior: contain; box-shadow: 0 20px 70px #172b4d55; font: 16px/1.48 var(--sans, system-ui, sans-serif); text-align: left; overflow-wrap: anywhere; }
+#m4a-dialog::backdrop { background: #111a38a8 }
+#m4a-dialog .m4a-panel { padding: clamp(14px, 4vw, 26px) }
+.m4a-header, .m4a-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px }
+.m4a-brand { font-size: 15px; font-weight: 700; color: #334864 }
+.m4a-brand b { color: #b03e33 }
+.m4a-close { flex: 0 0 44px; width: 44px; border: 1px solid #b7c5c7; border-radius: 10px; font-size: 27px; background: #fff }
+.m4a-close:hover { background: #e3f4f1 }
+#m4a-title { margin: 4px 0 5px; font: 700 clamp(26px, 7vw, 34px)/1.16 var(--disp, Georgia, serif); letter-spacing: -.025em }
+.m4a-note { color: #455670; font-size: 14px }
+.m4a-chips, .m4a-actions { display: flex; flex-wrap: wrap; gap: 7px }
+.m4a-chips { margin: 14px 0 }
+.m4a-outline { display: inline-flex; align-items: center; justify-content: center; padding: 7px 11px; border: 1px solid #9dbbb4; color: #0c6559; border-radius: 12px; background: #edf8f5; text-decoration: none; font-size: 14px; font-weight: 650 }
+.m4a-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px }
+.m4a-input { width: 100%; min-width: 0; min-height: 46px; border: 1px solid #8a9aab; border-radius: 10px; padding: 8px 11px; color: #172b4d; background: #fff; font: inherit; }
+.m4a-primary { border-radius: 10px; border: 1px solid #a93c35; padding: 7px 12px; background: #af4137; color: #fff; font-weight: 700 }
+.m4a-primary:hover:not(:disabled) { background: #96352c }
+.m4a-primary:disabled, .m4a-outline:disabled { opacity: .65; cursor: wait }
+.m4a-tools { align-items: flex-start; margin-top: 8px }
+.m4a-tools .m4a-note { padding-top: 6px }
+.m4a-reset { flex: 0 0 auto; padding: 4px; color: #0c6559; text-decoration: underline; font-size: 13px }
+#m4a-dialog [hidden] { display: none }
+.m4a-status:not(:empty) { margin-top: 9px; font-weight: 700 }
+.m4a-status + .m4a-note:not(:empty) { margin-top: 3px }
+.m4a-cards { list-style: none; display: grid; gap: 10px; padding: 0; margin: 0 }
+.m4a-cards:not(:empty) { margin: 12px 0 0 }
+.m4a-card { padding: 13px; border: 1px solid #cddbdb; border-radius: 13px; background: #fff }
+.m4a-card h3 { font: 700 20px/1.25 var(--disp, Georgia, serif); margin: 0 0 4px }
+.m4a-card p { margin: 0 0 5px }
+.m4a-price { font-weight: 700 }
+.m4a-actions { margin-top: 9px }
+.m4a-train { margin-top: 14px; border-top: 1px dashed #cddbdb; padding-top: 10px }
+.m4a-train summary { cursor: pointer; font-weight: 700; color: #0c6559 }
+.m4a-tform { display: grid; gap: 8px; margin: 10px 0 }
+.m4a-launch:focus-visible, #m4a-dialog :focus-visible { outline: 3px solid #0c7267; outline-offset: 2px }
+@media (min-width: 480px) { .m4a-form { grid-template-columns: minmax(0, 1fr) auto } .m4a-tform { grid-template-columns: minmax(0,1fr) auto auto } }
