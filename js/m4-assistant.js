@@ -545,8 +545,7 @@
     }
     const kb=knowledge(t);
     if (kb){ renderKnow(kb); return }
-    const ch=window.M4Chat&&window.M4Chat.reply(t,chatCtx());
-    if (ch){ renderChat(ch); return }
+    const tail=()=>{
     const st=smalltalk(t);
     if (st){ finish(withName(st.say),st.chips,st.places); return }
     const patch=parse(t);
@@ -556,6 +555,22 @@
       return;
     }
     search(patch,false);
+    };
+    const viaChat=()=>{
+      const ch=window.M4Chat&&window.M4Chat.reply(t,chatCtx());
+      if (ch){ renderChat(ch); return }
+      tail();
+    };
+    if (window.M4Talk){
+      busy=true;
+      window.M4Talk.reply(t,chatCtx()).then(r=>{
+        busy=false;
+        if (r){ renderChat(r); return }
+        viaChat();
+      },()=>{ busy=false; viaChat() });
+      return;
+    }
+    viaChat();
   }
   function detail(p){
     const st=isOpen(p);
@@ -614,6 +629,7 @@
     filters={}; offset=0; shown=[]; pending=null; busy=false;
     mem={name:'',likes:{},dislikes:[],mood:'',last:[]};
     if(window.M4Chat)window.M4Chat.reset();
+    if(window.M4Talk)window.M4Talk.reset();
     clearTimeout(idleT); dlg.removeAttribute('data-mood');
     jump.hidden=true; rest();
   }
