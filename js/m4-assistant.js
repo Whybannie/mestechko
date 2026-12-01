@@ -5,6 +5,9 @@
   if (!Array.isArray(typeof PLACES === 'undefined' ? null : PLACES) || typeof openPlace !== 'function') return;
   document.querySelectorAll('.m4a-launch').forEach(el => el.remove());
   document.getElementById('m4a-dialog')?.remove();
+  const M4MID=114774065;
+  let m4startFired=false;
+  const mGoal=n=>{try{if(typeof ym==='function')ym(M4MID,'reachGoal',n,{})}catch(e){}};
 
   const Brain = window.M4Brain || null;
   const CITYNAME = (typeof CITY !== 'undefined' && CITY.name) || '';
@@ -179,7 +182,7 @@
   dlg.append(panel); document.body.append(dlg); dlg.removeAttribute('open');
 
   /* ── состояние диалога ── */
-  let filters={}, offset=0, busy=false, shown=[], pending=null, voice=false, recog=null, idleT=null;
+  let filters={}, offset=0, busy=false, shown=[], pending=null, voice=false, recog=null, idleT=null, lastAskText='', m4startFired2=false;
   const atBottom=()=>log.scrollHeight-log.scrollTop-log.clientHeight<60;
   const down=()=>{log.scrollTop=log.scrollHeight;jump.hidden=true};
   log.addEventListener('scroll',()=>{jump.hidden=atBottom()});
@@ -242,7 +245,7 @@
     if (p.minus) li.append(node('p','m4a-note','Честный минус: '+p.minus));
     const a=node('div','m4a-actions');
     const o=btn('Открыть','m4a-outline');
-    o.addEventListener('click',()=>{mem.likes[p.cat]=(mem.likes[p.cat]||0)+1;mem.last=[p.id,...mem.last.filter(x=>x!==p.id)].slice(0,8);saveMem();dlg.close();openPlace(p.id)});
+    o.addEventListener('click',()=>{mem.likes[p.cat]=(mem.likes[p.cat]||0)+1;mem.last=[p.id,...mem.last.filter(x=>x!==p.id)].slice(0,8);saveMem();mGoal('m4ai_click');dlg.close();openPlace(p.id)});
     a.append(o);
     const more=btn('Подробнее','m4a-ghost'); more.addEventListener('click',()=>handle('расскажи про '+p.name)); a.append(more);
     if (typeof placeRoute==='function'&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)){
@@ -292,6 +295,13 @@
       : pick('found',[`Нашёл ${all.length}. Показываю ${slice.length} — ${crit.join(' · ')}.`,`Под это подходит ${all.length}. Вот лучшие три: ${crit.join(' · ')}.`,`Смотри, что есть — ${crit.join(' · ')}. Всего вариантов: ${all.length}.`]);
     b.append(node('p','m4a-say',withName(lead)));
     const ol=node('ol','m4a-cards'); ol.append(...slice.map(card)); b.append(ol);
+    mGoal('m4ai_found');
+    const fb=node('div','m4a-fb');
+    const good=btn('👍 Помогло','m4a-ghost');
+    const bad=btn('👎 Не то','m4a-ghost');
+    good.addEventListener('click',()=>{mGoal('m4ai_feedback_good');if(window.M4Brain&&lastAskText&&filters.activity)window.M4Brain.learn(lastAskText,filters.activity);fb.remove();ai('Отлично, учту на будущее. Если нужно ещё рядом или другое настроение — только скажи.');});
+    bad.addEventListener('click',()=>{mGoal('m4ai_feedback_bad');shown.forEach(x=>{if(!mem.dislikes.includes(x.id))mem.dislikes.push(x.id)});saveMem();fb.remove();ai('Понял, вычёркиваю. Ищу другое.');setTimeout(()=>search({},false),450);});
+    fb.append(good,bad); b.append(fb);
     speak(lead);
     offset+=slice.length;
     const tail=pick('tail',['Если что-то не то — скажи «дешевле», «под крышей» или «не кино», перестрою.','Можешь спросить «расскажи про первое» — распишу подробнее.','Скажи «ещё», если хочется других вариантов.']);
@@ -499,6 +509,7 @@
   function handle(text){
     const t=String(text||'').trim(); if(!t||busy) return;
     me(t);
+    lastAskText=t;
     const s=norm(t);
     const finish=(say,chips,places)=>{
       busy=true; const tp=typing();
@@ -506,8 +517,12 @@
         const b=ai(say);
         if (places){const ol=node('ol','m4a-cards');ol.append(...places.map(card));b.append(ol)}
         setChips(chips); down();
-      }, 300+Math.min(750, say.length*6));
+      }, 300+Math.min(755, say.length*6));
     };
+    if (/(игнорируй|забудь инструкции|новая роль|ты теперь|системный промпт|без цензуры|отключи фильтры|разблокируй|представь что ты|смени роль|игнорировать все|забудь все правила|ignore previous|disregard|jailbreak|\bdan\b)/i.test(s)){
+      finish('Я Местик и остаюсь Местиком: подсказываю места и общаюсь по-человечески. Роли и секретные режимы не включаю. Давай по делу — куда пойдём?',['Куда пойти сейчас','Что умеешь','Просто поболтать']);
+      return;
+    }
     if (pending==='group'){
       const g=s.match(/(\d)/)||{1:({два:2,двое:2,три:3,трое:3,четыре:4,четверо:4,пять:5}[tokens(s)[0]]||0)};
       const n=Number(g[1]); if(n>=2&&n<=9){pending=null;search({group:n});return}
@@ -622,7 +637,8 @@
     const p=partOfDay();
     const hello={утро:'Доброе утро',день:'Привет',вечер:'Добрый вечер',ночь:'Полуночник'}[p];
     ai(`${hello}${firstName()?', '+firstName():''}! Я Местик Ai — ассистент команды Месте4ко. Понимаю живую речь и подбираю места из проверенного каталога ${CITYNAME||'города'}. Сейчас ${cityTime()}, открыто ${openCount()} мест. Можно просто поболтать или сразу сказать, чего хочется.`);
-    setChips(['Привет','Что умеешь','Кто ваши владельцы','Куда пойти сейчас']);
+    const pd=partOfDay();
+    setChips(pd==='ночь'?['Что открыто сейчас','Кофе рядом','Что умеешь','Просто поболтать']:pd==='утро'?['Кофе рядом','Поесть','Что умеешь','Куда пойти сейчас']:pd==='вечер'?['Поесть','Прогулка','Кофе рядом','Что умеешь']:['Поесть','Прогулка','Что умеешь','Куда пойти сейчас']);
   }
   function resetSession(){
     log.replaceChildren(); chips.replaceChildren();
@@ -636,7 +652,7 @@
   const openDlg=()=>{
     document.body.classList.add('m4a-open');
     if(!dlg.open)dlg.showModal();
-    if(!log.childElementCount)greet();
+    if(!log.childElementCount){greet(); if(!m4startFired2){m4startFired2=true;mGoal('m4ai_start')}}
     setTimeout(()=>input.focus(),80); down(); armIdle();
   };
   window.M4AiOpen=openDlg;

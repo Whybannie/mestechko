@@ -168,3 +168,7 @@ html[data-m4phase="night"]{background:#0a1220}
 .m4a-chip:hover{border-color:#0e6b60}
 .m4a-log .m4a-msg+.m4a-msg{margin-top:-2px}
 @media (prefers-reduced-motion:reduce){#m4a-dialog[data-mood="high"] .m4a-av{animation:none}}
+
+.m4a-fb{display:flex;gap:8px;margin-top:10px}
+.m4a-fb .m4a-ghost{padding:6px 12px;font-size:13.5px;min-height:40px;border-color:#cddbdb}
+.m4a-fb .m4a-ghost:hover{border-color:#0e6b60;background:#edf8f5}
