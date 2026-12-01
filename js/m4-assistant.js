@@ -179,7 +179,7 @@
   dlg.append(panel); document.body.append(dlg); dlg.removeAttribute('open');
 
   /* ── состояние диалога ── */
-  let filters={}, offset=0, busy=false, shown=[], pending=null, voice=false, recog=null;
+  let filters={}, offset=0, busy=false, shown=[], pending=null, voice=false, recog=null, idleT=null;
   const atBottom=()=>log.scrollHeight-log.scrollTop-log.clientHeight<60;
   const down=()=>{log.scrollTop=log.scrollHeight;jump.hidden=true};
   log.addEventListener('scroll',()=>{jump.hidden=atBottom()});
@@ -192,7 +192,15 @@
     if (atBottom()) down();
     return body;
   }
-  const me=t=>{bubble('me').textContent=t;down()};
+  function armIdle(){
+    clearTimeout(idleT);
+    idleT=setTimeout(()=>{
+      if(!dlg.open||busy)return;
+      const n=window.M4Chat&&window.M4Chat.nudge();
+      if(n){ai(n);setChips(['Просто поболтать','Куда пойти сейчас','Расскажи факт'])}
+    },50000);
+  }
+  const me=t=>{bubble('me').textContent=t;down();armIdle()};
   function speak(t){
     if (!voice || !('speechSynthesis' in window)) return;
     try{
@@ -461,6 +469,32 @@
     }, 360+Math.min(700,(k.title||'').length*9));
   }
 
+  function chatCtx(){
+    return { city:CITYNAME, name:firstName(), time:cityTime(), part:partOfDay(), season:season(),
+             open:openCount(), total:pool.length, pool:pool };
+  }
+  function renderChat(r){
+    busy=true;
+    if (r.mood) dlg.setAttribute('data-mood',r.mood); else dlg.removeAttribute('data-mood');
+    if (r.presence) presence.textContent=r.presence;
+    const parts=Array.isArray(r.say)?r.say:[r.say];
+    let i=0;
+    const step=()=>{
+      if(i>=parts.length){
+        busy=false; if(!r.presence) rest();
+        setChips(r.chips||['Просто поболтать','Куда пойти сейчас']);
+        down(); return;
+      }
+      const txt=parts[i++];
+      const tp=typing();
+      setTimeout(()=>{
+        tp.remove(); ai(txt);
+        if(i<parts.length) setTimeout(step,180); else step();
+      }, 280+Math.min(760, txt.length*6));
+    };
+    step();
+  }
+
   /* ── маршрутизация ── */
   function handle(text){
     const t=String(text||'').trim(); if(!t||busy) return;
@@ -511,6 +545,8 @@
     }
     const kb=knowledge(t);
     if (kb){ renderKnow(kb); return }
+    const ch=window.M4Chat&&window.M4Chat.reply(t,chatCtx());
+    if (ch){ renderChat(ch); return }
     const st=smalltalk(t);
     if (st){ finish(withName(st.say),st.chips,st.places); return }
     const patch=parse(t);
@@ -577,13 +613,15 @@
     log.replaceChildren(); chips.replaceChildren();
     filters={}; offset=0; shown=[]; pending=null; busy=false;
     mem={name:'',likes:{},dislikes:[],mood:'',last:[]};
+    if(window.M4Chat)window.M4Chat.reset();
+    clearTimeout(idleT); dlg.removeAttribute('data-mood');
     jump.hidden=true; rest();
   }
   const openDlg=()=>{
     document.body.classList.add('m4a-open');
     if(!dlg.open)dlg.showModal();
     if(!log.childElementCount)greet();
-    setTimeout(()=>input.focus(),80); down();
+    setTimeout(()=>input.focus(),80); down(); armIdle();
   };
   window.M4AiOpen=openDlg;
 
