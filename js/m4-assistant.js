@@ -1,26 +1,60 @@
-/* Местик Ai · собственная нейросеть команды Месте4ко: диалог + подбор мест. Всё локально. */
+/* Местик Ai · собственный ассистент команды Месте4ко. Диалог, память, характер. Всё локально. */
 (() => {
   'use strict';
-  if (window.__m4ai3) return; window.__m4ai3 = 1;
+  if (window.__m4ai4) return; window.__m4ai4 = 1;
   if (!Array.isArray(typeof PLACES === 'undefined' ? null : PLACES) || typeof openPlace !== 'function') return;
   document.querySelectorAll('.m4a-launch').forEach(el => el.remove());
   document.getElementById('m4a-dialog')?.remove();
 
   const Brain = window.M4Brain || null;
-  const CITYNAME = typeof CITY !== 'undefined' ? CITY.name : '';
-  const options = {
-    company:{two:'Вдвоём',friends:'С друзьями',kids:'С детьми',solo:'Один / одна'},
-    setting:{in:'Под крышей',out:'На улице'},
-    mood:{quiet:'Без суеты',unusual:'Необычное',active:'Активный отдых'},
-    activity:{eat:'Поесть',walk:'Прогулка',work:'Поработать',coffee:'Кофе',museum:'Музей',movie:'Кино',theater:'Театр',park:'Парк',skating:'Коньки'}
-  };
+  const CITYNAME = (typeof CITY !== 'undefined' && CITY.name) || '';
   const money = new Intl.NumberFormat('ru-RU');
-  const norm = s => String(s||'').toLowerCase().replace(/ё/g,'е').replace(/(?<=\d)[\u00a0\u202f](?=\d)/g,' ').trim();
-  const word = s => new RegExp(`(?:^|[^а-яa-z0-9])(?:${s})(?=$|[^а-яa-z0-9])`,'u');
-  const hay = p => norm([p.name,p.lead,p.cat,...(p.feat||[])].join(' '));
-  const pool = PLACES.filter(p => p.id && p.checked && !p.draft && !(typeof recheck==='function' && recheck(p)));
-  const districts = [...new Set(pool.map(p=>p.area).filter(Boolean))].sort((a,b)=>b.length-a.length);
-  const others = (window.M4_CITIES||[]).filter(c=>c.name!==CITYNAME && c.name!=='');
+  const norm = s => String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/[\u00a0\u202f]/g, ' ').trim();
+  const word = s => new RegExp(`(?:^|[^а-яa-z0-9])(?:${s})(?=$|[^а-яa-z0-9])`, 'u');
+  const opts = {
+    company:{two:'вдвоём',friends:'с друзьями',kids:'с детьми',solo:'один'},
+    setting:{in:'под крышей',out:'на улице'},
+    mood:{quiet:'без суеты',unusual:'необычное',active:'активно'},
+    activity:{eat:'поесть',walk:'прогулка',work:'поработать',coffee:'кофе',museum:'музей',movie:'кино',theater:'театр',park:'парк',skating:'коньки'}
+  };
+  const pool = PLACES.filter(p => p.id && p.checked && !p.draft && !(typeof recheck === 'function' && recheck(p)));
+  const districts = [...new Set(pool.map(p => p.area).filter(Boolean))].sort((a,b)=>b.length-a.length);
+  const others = (window.M4_CITIES || []).filter(c => c.name !== CITYNAME && c.name);
+  const hay = p => norm([p.name, p.lead, p.cat, ...(p.feat||[])].join(' '));
+  const isOpen = p => { try { return typeof openNow === 'function' ? openNow(p) : null } catch(e){ return null } };
+  const openCount = () => pool.filter(p => isOpen(p) === true).length;
+  const cityDate = () => { try { return new Date(new Date().toLocaleString('en-US',{timeZone:CITY.tz})) } catch(e){ return new Date() } };
+  const cityTime = () => { try { return new Intl.DateTimeFormat('ru-RU',{timeZone:CITY.tz,hour:'2-digit',minute:'2-digit'}).format(new Date()) } catch(e){ return new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}) } };
+  const partOfDay = () => { const h = cityDate().getHours(); return h<5?'ночь':h<11?'утро':h<17?'день':h<22?'вечер':'ночь' };
+  const season = () => { const m = cityDate().getMonth(); return m<2||m===11?'зима':m<5?'весна':m<8?'лето':'осень' };
+
+  /* память */
+  try { localStorage.removeItem('m4.ai.mem4'); localStorage.removeItem('m4.ai.mem') } catch(e){}
+  let mem = { name:'', likes:{}, dislikes:[], mood:'', last:[] };
+  const saveMem = () => {};
+  const firstName = () => mem.name || '';
+  const sometimes = p => Math.random() < p;
+
+  /* характер: неповторяющиеся реплики */
+  const used = {};
+  const pick = (k, arr) => { let i = Math.floor(Math.random()*arr.length); if (arr.length>1 && i===used[k]) i=(i+1)%arr.length; used[k]=i; return arr[i] };
+  const withName = t => firstName() && sometimes(.35) ? t.replace('{n}', ', '+firstName()) : t.replace('{n}','');
+
+  /* мягкое сравнение слов — прощает опечатки */
+  function near(a, b){
+    if (a === b) return true;
+    if (Math.abs(a.length-b.length) > 1 || a.length < 4) return false;
+    let i=0, j=0, err=0;
+    while (i<a.length && j<b.length){
+      if (a[i]===b[j]){i++;j++;continue}
+      if (++err>1) return false;
+      if (a.length>b.length) i++; else if (a.length<b.length) j++; else {i++;j++}
+    }
+    return err + (a.length-i) + (b.length-j) <= 1;
+  }
+  const tokens = s => norm(s).split(/[^а-яa-z0-9]+/).filter(Boolean);
+  const hasAny = (s, list) => { const t = tokens(s); return list.some(w => t.some(x => near(x, w))) };
+
   const actMatch = (p,k) => {
     if (['eat','walk','work'].includes(k)) return (p.tags||[]).includes(k);
     if (k==='coffee' && !(p.tags||[]).includes('eat')) return false;
@@ -37,17 +71,18 @@
     setting:{out:'на улице|на свежем воздухе|под открытым небом',
       in:'в помещении|под крышей|не на улице|в тепле|в тепло|внутри|дождь|укрыться от дождя'},
     mood:{quiet:'тихо|тих[а-я]+|потише|спокойн[а-я]*|без суеты|без толпы|не шумно|уютн[а-я]*',
-      unusual:'необычн[а-я]*|нестандартн[а-я]*',active:'активн[а-я]*|подвигаться|спортивн[а-я]*'},
-    activity:{coffee:'кофе|кофейн[а-я]*|капучино',museum:'музе[йяеи][а-я]*|выстав[а-я]+|галере[а-я]+',
-      movie:'кино|кинотеатр[а-я]*',theater:'театр[а-я]*',skating:'каток[а-я]*|катк[а-я]*|коньк[а-я]*',
+      unusual:'необычн[а-я]*|нестандартн[а-я]*|удиви',active:'активн[а-я]*|подвигаться|спортивн[а-я]*'},
+    activity:{coffee:'кофе|кофейн[а-я]*|капучино|латте',museum:'музе[йяеи][а-я]*|выстав[а-я]+|галере[а-я]+',
+      movie:'кино|кинотеатр[а-я]*|фильм',theater:'театр[а-я]*|спектакль',skating:'каток[а-я]*|коньк[а-я]*',
       park:'парк[а-я]*|сквер[а-я]*',work:'поработать|ноутбук[а-я]*|коворкинг[а-я]*',
-      eat:'поесть|перекус[а-я]*|ед[аыоу]|кафе|ресторан[а-я]*|ужин[а-я]*|обед[а-я]*',walk:'погулять|прогуляться|прогул[а-я]*'}
+      eat:'поесть|перекус[а-я]*|еда|кафе|ресторан[а-я]*|ужин[а-я]*|обед[а-я]*|завтрак[а-я]*|голоден|голодна|проголодался',
+      walk:'погулять|прогуляться|прогул[а-я]*'}
   };
-  const actWords = {...rules.activity, eat:`${rules.activity.eat}|фастфуд[а-я]*`};
+  const actWords = { ...rules.activity, eat:`${rules.activity.eat}|фастфуд[а-я]*` };
   const neg = s => word(`(?:не (?:хочу )?|без |кроме |только не )(?:${s})`);
   const budgetOf = s => {
-    if (word('бесплатн[а-я]*|без денег|без бюджета|ноль рублей').test(s)) return {budget:0,total:false};
-    if (word('любой бюджет|бюджет не важен|без ограничений по бюджету').test(s)) return {budget:null,total:false};
+    if (word('бесплатн[а-я]*|без денег|без бюджета|ноль рублей|на халяву').test(s)) return {budget:0,total:false};
+    if (word('любой бюджет|бюджет не важен|без ограничений по бюджету|деньги не важны').test(s)) return {budget:null,total:false};
     const amt=String.raw`(\d{1,3}(?: \d{3})+|\d+)([.,]\d+)?`;
     const unit=String.raw`(тыс\.?|тысяч[аиу]?|к(?![а-яa-z])|k(?![a-zа-я])|₽|руб[а-я.]*|р\.(?![а-я]))`;
     const ex=new RegExp(String.raw`(?:^|[^\d])${amt}\s*${unit}`,'iu').exec(s);
@@ -60,19 +95,26 @@
   function parse(text){
     const s=norm(text), next={};
     const excl=Object.keys(actWords).filter(k=>neg(actWords[k]).test(s));
-    for (const [f,vals] of Object.entries(rules)) {
+    for (const [f,vals] of Object.entries(rules)){
       const yes=Object.keys(vals).find(k=>word(vals[k]).test(s)&&(!neg(vals[k]).test(s)||f==='mood'&&k==='quiet'||f==='setting'&&k==='in'));
       if (yes) next[f]=yes;
     }
+    if (!next.activity){
+      const fuzzy={coffee:['кофе','кофейня','капучино','латте'],eat:['поесть','перекусить','пообедать','поужинать','завтрак'],
+        walk:['погулять','прогуляться','прогулка'],work:['поработать','ноутбук','коворкинг'],museum:['музей','выставка','галерея'],
+        movie:['кино','фильм'],theater:['театр','спектакль'],park:['парк','сквер'],skating:['каток','коньки']};
+      for (const [k,list] of Object.entries(fuzzy)) if (hasAny(s,list)) { next.activity=k; break }
+    }
     if (word('любой район|район не важен').test(s)) next.district=null;
     else if (word('в центре|центр города').test(s)) next.district=districts.find(d=>/^центральн/i.test(d))||undefined;
-    else { const d=districts.find(x=>{const st=stemOf(x).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return st.length>3&&word(`${st}[а-я]*`).test(s)}); if(d) next.district=d; }
-    if (word('открыто сейчас|открыт[а-я]* прямо сейчас|прямо сейчас|работает сейчас|сейчас открыто').test(s)) next.open=true;
+    else { const d=districts.find(x=>{const st=stemOf(x).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return st.length>3&&word(`${st}[а-я]*`).test(s)}); if(d) next.district=d }
+    if (word('открыто сейчас|открыт[а-я]* прямо сейчас|прямо сейчас|работает сейчас|сейчас открыто|что работает').test(s)) next.open=true;
     if (word('не сейчас|любое время|не обязательно открыто').test(s)) next.open=false;
+    if (word('ночью|ночной|поздно|после полуночи').test(s)) { next.open=true; next.activity=next.activity||'eat' }
     if (excl.length) next.exclusions=excl;
     Object.assign(next,budgetOf(s)||{});
     if (word('на человека|на каждого|с человека').test(s)) next.total=false;
-    if (word('на двоих').test(s)&&!word('на человека|на каждого').test(s)) { next.company='two'; if('budget' in next) next.total=true; }
+    if (word('на двоих').test(s)&&!word('на человека|на каждого').test(s)){ next.company='two'; if('budget' in next) next.total=true }
     const c=s.match(/(?:нас\s+([2-9])(?=$|[\s,.!?])|на\s+([2-9])\s+человек[а-я]*)/u);
     if (c) next.group=Number(c[1]||c[2]);
     if (next.company==='two') next.group=2;
@@ -81,57 +123,22 @@
   }
   const foreign = t => { const s=norm(t);
     const names={Москва:'москв[а-я]*|мск',Новосибирск:'новосибирск[а-я]*|нск',Красноярск:'красноярск[а-я]*','Санкт-Петербург':'санкт-петербург[а-я]*|питер[а-я]*|спб'};
-    return others.find(c=>word(names[c.name]||norm(c.name).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[а-я]*').test(s)); };
-
-  /* ── личность ── */
-  const MEMKEY='m4.ai.mem';
-  let mem={name:'',turns:0}; try{mem=Object.assign(mem,JSON.parse(localStorage.getItem(MEMKEY)||'{}'))}catch(e){}
-  const saveMem=()=>{try{localStorage.setItem(MEMKEY,JSON.stringify(mem))}catch(e){}};
-  const last={}; const pick=(k,arr)=>{let i=Math.floor(Math.random()*arr.length);if(arr.length>1&&i===last[k])i=(i+1)%arr.length;last[k]=i;return arr[i]};
-  const hi = () => mem.name ? mem.name : '';
-  const cityTime = () => { try{const tz=CITY.tz;return new Intl.DateTimeFormat('ru-RU',{timeZone:tz,hour:'2-digit',minute:'2-digit'}).format(new Date())}catch(e){return new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})} };
-  const openCount = () => pool.filter(p=>typeof openNow==='function'&&openNow(p)===true).length;
-
-  function smalltalk(t){
-    const s=norm(t);
-    const name=s.match(/меня зовут\s+([а-яa-z]{2,20})/u);
-    if (name){ mem.name=name[1][0].toUpperCase()+name[1].slice(1); saveMem();
-      return {say:`Приятно познакомиться, ${mem.name}. Запомнил — буду обращаться по имени. Куда пойдём сегодня?`,chips:['Что умеешь','Свидание','Кофе рядом','Бесплатно']}; }
-    if (word('как меня зовут|помнишь мое имя').test(s))
-      return {say: mem.name?`Ты — ${mem.name}. Я это помню между заходами.`:'Ты ещё не представился. Напиши «меня зовут …» — запомню.',chips:['Что умеешь','Куда пойти']};
-    if (word('привет|приветик|здравствуй|здравствуйте|добрый день|добрый вечер|доброе утро|хай|дарова|ку|hello|hi|йо').test(s))
-      return {say:pick('greet',[`Привет${hi()?', '+hi():''}! Я Местик — нейросеть команды Месте4ко. Знаю ${CITYNAME||'город'} наизсть: расскажи, чего хочется, и подберу место.`,`Здорово${hi()?', '+hi():''}. На связи Местик. Настроение какое — тихое, активное или голодное?`,`Привет${hi()?', '+hi():''}. Каталог проверен, места ждут. С чего начнём?`]),chips:['Поесть','Погулять','Свидание до 1500','Что умеешь']};
-    if (word('как дела|как ты|как жизнь|как настроение|че как|что нового').test(s))
-      return {say:pick('how',[`Отлично: ${pool.length} мест в каталоге, ${openCount()} открыто прямо сейчас. Работаю без выходных и без облака. А у тебя как?`,`Бодро. Только что пересчитал график заведений — ${openCount()} мест работают в эту минуту. Ты как?`,`Всё ровно, спасибо. Я живу в браузере и питаюсь проверенными адресами. Как твой день?`]),chips:['Куда пойти сейчас','Что-нибудь необычное','Расскажи шутку']};
-    if (word('кто ты|ты кто|что ты такое|ты бот|ты человек|ты ии|нейросеть').test(s))
-      return {say:`Я Местик Ai — собственная нейросеть команды Месте4ко. Работаю прямо в твоём браузере: понимаю живую фразу, разбираю её на условия и нахожу места в проверенном каталоге ${CITYNAME||'города'}. Никакие запросы наружу не уходят.`,chips:['Что умеешь','Как ты выбираешь','Куда пойти']};
-    if (word('что умеешь|что ты можешь|помощь|help|команды|как пользоваться').test(s))
-      return {say:'Понимаю обычную речь. Скажи, например: «тихое свидание до 1500 под крышей», «погулять бесплатно в центре», «поработать с ноутбуком», «с детьми, чтобы не на улице». Учитываю бюджет, район, компанию, погоду, настроение и то, что открыто сейчас. Могу просто поболтать.',chips:['Свидание до 1500','С детьми под крышей','Поработать','Бесплатно в центре']};
-    if (word('как ты выбираешь|как работаешь|откуда места|почему эти').test(s))
-      return {say:'Сначала разбираю фразу на условия: занятие, компания, бюджет, район, погода, настроение. Потом фильтрую каталог — только проверенные адреса, у каждого есть дата проверки и один честный минус. Сортирую по свежести проверки и показываю до трёх вариантов. Если правило не сработало, подключается моя нейросеть-классификатор.',chips:['Покажи пример','Что-нибудь необычное']};
-    if (word('спасибо|благодарю|спс|пасиб|thank').test(s))
-      return {say:pick('th',['Всегда пожалуйста. Если место понравится — сохрани его сердечком, вернёшься к нему позже.','Рад помочь. Хорошего вечера и вкусного кофе.','Обращайся. Я тут круглосуточно.']),chips:['Ещё варианты','Куда пойти сейчас']};
-    if (word('пока|до встречи|bye|увидимся|споки|спокойной ночи').test(s))
-      return {say:pick('bye',[`До связи${hi()?', '+hi():''}. Хорошей прогулки.`,`Пока. Если планы поменяются — я на месте.`,`До встречи. Не замёрзни там.`]),chips:['Куда пойти']};
-    if (word('шутк|анекдот|рассмеши|пошути').test(s))
-      return {say:pick('joke',['В Новосибирске два сезона: «наконец-то лето» и «набережная, но в пуховике».','-30 — это не погода, это фильтр: доходят только те, кто реально хотел кофе.','Самый честный минус в нашем каталоге: «очень вкусно, но очередь». Это не баг, это репутация.']),chips:['Кофе рядом','Куда пойти сейчас']};
-    if (word('скучно|нечего делать|не знаю куда|не знаю чего хочу|удиви меня').test(s))
-      return {say:'Тогда доверься мне. Вот три настроения — выбери, а я подберу конкретику.',chips:['Что-нибудь необычное','Тихо и уютно','Подвигаться']};
-    if (word('который час|сколько времени|какое время|сколько сейчас').test(s))
-      return {say:`В ${CITYNAME||'городе'} сейчас ${cityTime()}. По каталогу открыто ${openCount()} мест.`,chips:['Куда пойти сейчас','Поесть ночью']};
-    if (word('сколько мест|сколько у вас|размер каталога').test(s))
-      return {say:`В каталоге ${CITYNAME||'города'} ${pool.length} проверенных мест. У каждого — цена, график и один честный минус.`,chips:['Покажи случайное','Что открыто сейчас']};
-    if (word('погода|дождь на улице|холодно|мороз').test(s))
-      return {say:'Прогноз я не тяну — живу без интернета наружу. Но если на улице сыро, вот надёжный вариант: всё под крышей.',chips:['Под крышей','Кофе','Музей']};
-    if (word('люблю тебя|ты крутой|молодец|классный|умница').test(s))
-      return {say:pick('love',['Спасибо. Стараюсь ради того момента, когда ты выходишь из дома и не жалеешь.','Приятно. Отвечаю тем же — хорошими адресами.']),chips:['Удиви меня','Куда пойти сейчас']};
-    if (word('тупой|дурак|бесполезный|не работаешь|отстой').test(s))
-      return {say:'Понял, промахнулся. Давай конкретнее: занятие, бюджет и район — и я подберу точнее. Например: «кофе до 400 в центре».',chips:['Кофе до 400','Погулять бесплатно','Сбросить условия']};
-    if (word('случайное|удиви|рандом|наугад').test(s)){
-      const p=pool[Math.floor(Math.random()*pool.length)];
-      return {places:[p],say:'Лови случайный адрес из проверенных:',chips:['Ещё случайное','Что открыто сейчас']};
+    return others.find(c=>word(names[c.name]||norm(c.name).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[а-я]*').test(s)) };
+  function byName(t){
+    const s=norm(t).replace(/[«»"]/g,'');
+    let best=null,score=0;
+    for (const p of pool){
+      const n=norm(p.name).replace(/[«»"]/g,'');
+      if (s.includes(n) && n.length>score){best=p;score=n.length}
     }
-    return null;
+    if (best) return best;
+    const t2=tokens(s);
+    for (const p of pool){
+      const w=tokens(norm(p.name));
+      const hit=w.filter(x=>x.length>3&&t2.some(y=>near(x,y))).length;
+      if (hit>=Math.min(2,w.length)&&hit>score){best=p;score=hit}
+    }
+    return best;
   }
 
   /* ── DOM ── */
@@ -139,74 +146,120 @@
   const btn=(x,c)=>Object.assign(node('button',c,x),{type:'button'});
   const SPARK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.1 5.6 5.6 2.1-5.6 2.1L12 18l-2.1-5.6L4.3 10.3l5.6-2.1z"/><path d="M18.6 15.2l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z"/></svg>';
   const SEND='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 8 6 8z"/></svg>';
+  const MIC='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
 
   const dlg=node('dialog','m4a-dialog'); dlg.id='m4a-dialog'; dlg.setAttribute('aria-labelledby','m4a-title');
   const panel=node('div','m4a-panel');
   const header=node('header','m4a-header');
   const brand=node('div','m4a-brand');
   const mark=node('span','m4a-mark'); mark.innerHTML=SPARK;
-  brand.append(mark,node('span',null,'Местик'),node('b',null,'Ai'));
+  const bt=node('div','m4a-bt'); bt.append(node('span',null,'Местик'),node('b',null,'Ai'));
+  const presence=node('i','m4a-presence','на связи');
+  bt.append(presence);
+  brand.append(mark,bt);
   if (CITYNAME) brand.append(node('i','m4a-city',CITYNAME));
   const hbtns=node('div','m4a-hbtns');
-  const wipe=btn('','m4a-icon'); wipe.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M7 7l1 13h8l1-13"/></svg>'; wipe.title='Очистить диалог'; wipe.setAttribute('aria-label','Очистить диалог');
+  const voiceBtn=btn('','m4a-icon'); voiceBtn.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>';
+  voiceBtn.title='Озвучивать ответы'; voiceBtn.setAttribute('aria-label','Озвучивать ответы'); voiceBtn.setAttribute('aria-pressed','false');
+  const wipe=btn('','m4a-icon'); wipe.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M7 7l1 13h8l1-13"/></svg>';
+  wipe.title='Очистить диалог'; wipe.setAttribute('aria-label','Очистить диалог');
   const close=btn('×','m4a-close'); close.setAttribute('aria-label','Закрыть');
-  hbtns.append(wipe,close); header.append(brand,hbtns);
-  const title=node('h2','m4a-sr','Местик Ai — помощник по местам'); title.id='m4a-title';
+  hbtns.append(voiceBtn,wipe,close); header.append(brand,hbtns);
+  const title=node('h2','m4a-sr','Местик Ai — ассистент по местам города'); title.id='m4a-title';
   const log=node('div','m4a-log'); log.setAttribute('role','log'); log.setAttribute('aria-live','polite');
+  const jump=btn('↓ новые сообщения','m4a-jump'); jump.hidden=true;
   const chips=node('div','m4a-chips');
   const form=node('form','m4a-composer');
-  const input=Object.assign(node('input','m4a-input'),{type:'text',maxLength:240,autocomplete:'off',placeholder:'Напиши сообщение или запрос…'});
+  const input=Object.assign(node('input','m4a-input'),{type:'text',maxLength:240,autocomplete:'off',placeholder:'Напиши по-человечески…'});
   input.setAttribute('aria-label','Сообщение Местику');
+  const mic=btn('','m4a-mic'); mic.innerHTML=MIC; mic.setAttribute('aria-label','Сказать голосом');
   const send=Object.assign(btn('','m4a-send'),{type:'submit'}); send.innerHTML=SEND; send.setAttribute('aria-label','Отправить');
-  form.append(input,send);
-  panel.append(header,title,log,chips,form);
+  form.append(input,mic,send);
+  panel.append(header,title,log,jump,chips,form);
   dlg.append(panel); document.body.append(dlg); dlg.removeAttribute('open');
 
-  let filters={}, offset=0, busy=false;
-  const scrollDown=()=>{log.scrollTop=log.scrollHeight};
+  /* ── состояние диалога ── */
+  let filters={}, offset=0, busy=false, shown=[], pending=null, voice=false, recog=null;
+  const atBottom=()=>log.scrollHeight-log.scrollTop-log.clientHeight<60;
+  const down=()=>{log.scrollTop=log.scrollHeight;jump.hidden=true};
+  log.addEventListener('scroll',()=>{jump.hidden=atBottom()});
+  jump.addEventListener('click',down);
+
   function bubble(who){
     const wrap=node('div','m4a-msg '+(who==='me'?'m4a-me':'m4a-ai'));
     if (who!=='me'){const av=node('span','m4a-av');av.innerHTML=SPARK;wrap.append(av)}
-    const body=node('div','m4a-bub'); wrap.append(body); log.append(wrap); scrollDown(); return body;
+    const body=node('div','m4a-bub'); wrap.append(body); log.append(wrap);
+    if (atBottom()) down();
+    return body;
   }
-  const me=t=>{bubble('me').textContent=t};
-  const ai=t=>{const b=bubble('ai');b.textContent=t;scrollDown();return b};
-  function typing(){const b=bubble('ai');b.classList.add('m4a-typing');b.innerHTML='<i></i><i></i><i></i>';return b.parentNode}
+  const me=t=>{bubble('me').textContent=t;down()};
+  function speak(t){
+    if (!voice || !('speechSynthesis' in window)) return;
+    try{
+      const u=new SpeechSynthesisUtterance(t.replace(/[«»]/g,''));
+      u.lang='ru-RU'; u.rate=1.02; u.pitch=1.02;
+      const v=speechSynthesis.getVoices().find(x=>/ru/i.test(x.lang)); if(v)u.voice=v;
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  function ai(t){
+    const b=bubble('ai'); b.textContent=t; speak(t);
+    if (atBottom()) down();
+    return b;
+  }
+  function human(text){
+    const parts=String(text).split(/(?<=[.!?])\s+(?=[А-ЯA-ZЁ])/);
+    if (parts.length>1 && text.length>150 && sometimes(.6)){
+      ai(parts[0]);
+      const rest=parts.slice(1).join(' ');
+      return new Promise(res=>{ const tp=typing(); setTimeout(()=>{tp.remove();ai(rest);res()},420+Math.min(600,rest.length*6)) });
+    }
+    ai(text); return Promise.resolve();
+  }
+  function typing(){const b=bubble('ai');b.classList.add('m4a-typing');b.innerHTML='<i></i><i></i><i></i>';presence.textContent='печатает…';return b.parentNode}
+  const rest=()=>{presence.textContent='на связи'};
   function setChips(list){
     chips.replaceChildren();
     (list||[]).slice(0,5).forEach(l=>{const b=btn(l,'m4a-chip');b.addEventListener('click',()=>handle(l));chips.append(b)});
   }
-  function placeCard(p){
+  function card(p){
     const li=node('li','m4a-card');
-    li.append(node('h3',null,p.name),node('p','m4a-note',[p.area,p.addr].filter(Boolean).join(' · ')));
+    const st=isOpen(p);
+    const top=node('div','m4a-ctop');
+    top.append(node('h3',null,p.name));
+    if (st!==null) top.append(node('span','m4a-state'+(st?' on':' off'), st?'открыто':'закрыто'));
+    li.append(top,node('p','m4a-note',[p.area,p.addr].filter(Boolean).join(' · ')));
     if (p.lead) li.append(node('p','m4a-lead',p.lead));
     if (p.budgetText) li.append(node('p','m4a-price',p.budgetText));
-    if (p.minus) li.append(node('p','m4a-note','Минус: '+p.minus));
-    if (p.checked&&/^\d{4}-\d{2}-\d{2}$/.test(p.checked)) li.append(node('small','m4a-note','Проверено '+p.checked.split('-').reverse().join('.')));
+    if (p.minus) li.append(node('p','m4a-note','Честный минус: '+p.minus));
     const a=node('div','m4a-actions');
-    const o=btn('Открыть','m4a-outline'); o.addEventListener('click',()=>{dlg.close();openPlace(p.id)}); a.append(o);
+    const o=btn('Открыть','m4a-outline');
+    o.addEventListener('click',()=>{mem.likes[p.cat]=(mem.likes[p.cat]||0)+1;mem.last=[p.id,...mem.last.filter(x=>x!==p.id)].slice(0,8);saveMem();dlg.close();openPlace(p.id)});
+    a.append(o);
+    const more=btn('Подробнее','m4a-ghost'); more.addEventListener('click',()=>handle('расскажи про '+p.name)); a.append(more);
     if (typeof placeRoute==='function'&&Number.isFinite(p.lat)&&Number.isFinite(p.lng)){
       const r=node('a','m4a-outline','Маршрут');Object.assign(r,{href:placeRoute(p),target:'_blank',rel:'noopener noreferrer'});a.append(r);
     }
     li.append(a); return li;
   }
-  const capNow=()=> (filters.budget==null||!filters.total||filters.budget===0)?filters.budget:(filters.group?Math.floor(filters.budget/filters.group):null);
+  const capNow=()=>(filters.budget==null||!filters.total||filters.budget===0)?filters.budget:(filters.group?Math.floor(filters.budget/filters.group):null);
   function match(p,c){
+    if (mem.dislikes.includes(p.id)) return false;
     if (c!=null&&(!Number.isFinite(p.budget?.[1])||p.budget[1]>c)) return false;
     if (filters.district&&p.area!==filters.district) return false;
     if (filters.company&&!p.company?.includes(filters.company)) return false;
     if (filters.setting&&(filters.setting==='in'?p.indoor!==true:p.indoor!==false)) return false;
     if (filters.mood&&!p.mood?.includes(filters.mood)) return false;
-    if (filters.open&&(typeof openNow!=='function'||!p.hours||openNow(p)!==true)) return false;
+    if (filters.open&&(typeof openNow!=='function'||!p.hours||isOpen(p)!==true)) return false;
     if (filters.activity&&!actMatch(p,filters.activity)) return false;
     return !(filters.exclusions||[]).some(x=>actMatch(p,x));
   }
   const criteria=()=>{
-    const c=capNow(), out=Object.keys(options).map(k=>options[k][filters[k]]).filter(Boolean);
+    const c=capNow(), out=Object.keys(opts).map(k=>opts[k][filters[k]]).filter(Boolean);
     if (filters.district) out.push(filters.district+' район');
     if (c!=null) out.push(c===0?'бесплатно':`до ${money.format(c)} ₽/чел.`);
     if (filters.open) out.push('открыто сейчас');
-    for (const x of filters.exclusions||[]) out.push('без: '+options.activity[x].toLowerCase());
+    for (const x of filters.exclusions||[]) out.push('без: '+opts.activity[x]);
     return out;
   };
   function search(patch,more){
@@ -215,66 +268,208 @@
     if (patch.activity&&!('exclusions' in patch)) patch.exclusions=(filters.exclusions||[]).filter(x=>x!==patch.activity);
     filters={...filters,...patch};
     const crit=criteria();
-    if (!crit.length){ ai('Уточни, чего хочется: занятие, бюджет или район. Например «кофе до 400 в центре».'); setChips(['Кофе до 400','Погулять бесплатно','С детьми под крышей']); return; }
-    if (filters.total&&filters.budget>0&&!filters.group){ ai('Бюджет на всех — сколько вас? Напиши «нас 3 человека», пересчитаю на человека.'); setChips(['Нас 2 человека','Нас 3 человека','Нас 4 человека']); return; }
+    if (!crit.length){ pending='activity'; ai(withName('Слушай{n}, а чего именно хочется — поесть, погулять, кофе или чего-то необычного? Можно сразу с бюджетом.')); setChips(['Поесть','Прогулка','Кофе','Необычное']); return }
+    if (filters.total&&filters.budget>0&&!filters.group){ pending='group'; ai('Бюджет на всех — понял. А сколько вас? Скажи «нас трое», и я посчитаю на человека.'); setChips(['Нас 2','Нас 3','Нас 4']); return }
     const c=capNow();
     const all=pool.filter(p=>match(p,c)).sort((a,b)=>String(b.checked).localeCompare(String(a.checked)));
-    const res=all.slice(offset,offset+3);
-    const b=bubble('ai');
-    if (!res.length){
-      b.textContent = offset ? 'Больше под эти условия ничего нет. Ослабим условие?' : 'Точных совпадений нет. Попробуй убрать район или поднять бюджет.';
-      setChips(['Любой район','Бюджет не важен','Сбросить условия']); scrollDown(); return;
+    const slice=all.slice(offset,offset+3);
+    if (!slice.length){
+      ai(offset?'Всё, что подходило, я показал. Ослабим условие — уберём район или поднимем бюджет?':'Под это ничего не нашлось. Давай ослабим: уберём район или поднимем бюджет?');
+      setChips(['Любой район','Бюджет не важен','Сбросить условия']); return;
     }
-    b.append(node('p','m4a-say', offset?`Ещё ${res.length} из ${all.length}:`:`Нашёл ${all.length}. Вот ${res.length} — ${crit.join(' · ')}:`));
-    const ol=node('ol','m4a-cards'); ol.append(...res.map(placeCard)); b.append(ol);
-    offset+=res.length;
-    setChips([...(offset<all.length?['Ещё варианты']:[]),'Дешевле','Под крышей','Открыто сейчас','Сбросить условия']);
-    scrollDown();
+    shown=slice;
+    const b=bubble('ai');
+    const lead = offset
+      ? pick('more',['Ещё есть, держи:','Вот следующие:','Продолжаю:'])
+      : pick('found',[`Нашёл ${all.length}. Показываю ${slice.length} — ${crit.join(' · ')}.`,`Под это подходит ${all.length}. Вот лучшие три: ${crit.join(' · ')}.`,`Смотри, что есть — ${crit.join(' · ')}. Всего вариантов: ${all.length}.`]);
+    b.append(node('p','m4a-say',withName(lead)));
+    const ol=node('ol','m4a-cards'); ol.append(...slice.map(card)); b.append(ol);
+    speak(lead);
+    offset+=slice.length;
+    const tail=pick('tail',['Если что-то не то — скажи «дешевле», «под крышей» или «не кино», перестрою.','Можешь спросить «расскажи про первое» — распишу подробнее.','Скажи «ещё», если хочется других вариантов.']);
+    if (sometimes(.55)) b.append(node('p','m4a-hint',tail));
+    setChips([...(offset<all.length?['Ещё варианты']:[]),'Дешевле','Под крышей','Открыто сейчас','Расскажи про первое']);
+    down();
   }
+
+  /* ── интеллект: реплики ── */
+  function smalltalk(t){
+    const s=norm(t);
+    const nm=s.match(/меня зовут\s+([а-яa-z]{2,20})/u) || s.match(/^я\s+([а-яa-z]{2,20})$/u);
+    if (nm){ mem.name=nm[1][0].toUpperCase()+nm[1].slice(1); saveMem();
+      return {say:`Приятно, ${mem.name}. Запомнил — буду звать по имени. Ну что, куда пойдём?`,chips:['Что умеешь','Куда пойти сейчас','Свидание','Кофе']}; }
+    if (word('как меня зовут|помнишь мое имя|кто я').test(s))
+      return {say:mem.name?`Ты — ${mem.name}. Помню в рамках этого диалога: закроешь окно — забуду, ничего не сохраняется.`:'Ты ещё не представился. Скажи «меня зовут …» — и я запомню.',chips:['Что умеешь','Куда пойти']};
+    if (word('привет|приветик|здравствуй|здравствуйте|добрый день|добрый вечер|доброе утро|хай|дарова|ку|hello|hi|йо|салют').test(s)){
+      const p=partOfDay();
+      const g={утро:'Доброе утро',день:'Привет',вечер:'Добрый вечер',ночь:'Не спишь?'}[p];
+      return {say:pick('greet',[`${g}${firstName()?', '+firstName():''}! Я Местик. На улице ${season()}, в городе ${openCount()} мест работает прямо сейчас. Чего хочется?`,`${g}${firstName()?', '+firstName():''}. Каталог свежий, кофе виртуальный, настроение рабочее. Куда пойдём?`,`О, привет${firstName()?', '+firstName():''}. Я как раз пересчитывал, что открыто в ${cityTime()}. Рассказывай, что задумал.`]),chips:['Куда пойти сейчас','Поесть','Прогулка','Что умеешь']};
+    }
+    if (word('как дела|как ты|как жизнь|как настроение|че как|что нового|как сам').test(s))
+      return {say:pick('how',[`Живу в браузере, питаюсь проверенными адресами. Сейчас ${cityTime()}, открыто ${openCount()} мест — работа есть. Ты как?`,`Нормально, спасибо. Немного завидую тем, кто может физически выпить кофе. А у тебя как настроение?`,`Бодро. Разобрал пару десятков запросов, никто не остался без места. Как твой день?`]),chips:['Устал','Всё отлично','Куда пойти сейчас','Расскажи шутку']};
+    if (word('устал|устала|вымотан|нет сил|грустно|плохо|тоскливо|одиноко|скучаю|депресс|хреново|паршиво').test(s)){
+      mem.mood='low'; saveMem();
+      return {say:pick('low',['Тогда без подвигов. Найдём тихое место, где можно сесть, выдохнуть и никуда не спешить. Хочешь кофе и тишину или просто пройтись у воды?','Понимаю. Давай что-то спокойное и недалеко — чтобы сил хватило только на удовольствие. Кофе, набережная или тёплый зал с книгой?','Обнимаю виртуально. Предлагаю минимум усилий: уютно, тихо, рядом. Что ближе — поесть или посидеть с чашкой?']),chips:['Тихо и уютно','Кофе рядом','Прогулка у воды','Что-нибудь вкусное']};
+    }
+    if (word('все отлично|все хорошо|прекрасно|супер|радостно|праздник|день рождения|годовщина|выпускной|повод').test(s)){
+      mem.mood='high'; saveMem();
+      return {say:pick('high',['Тогда гуляем на широкую ногу. Могу подобрать место для повода — с атмосферой и без скучного меню. Сколько вас и какой бюджет?','Отлично звучит. Давай найдём что-то запоминающееся: необычное, вкусное или с видом. Компания какая?']),chips:['Необычное','Свидание','С друзьями','Бюджет до 2000']};
+    }
+    if (word('скучно|нечего делать|не знаю куда|не знаю чего хочу|удиви меня|сам выбери|на твое усмотрение').test(s)){
+      const p=pool.filter(x=>x.mood?.includes('unusual'))[Math.floor(Math.random()*Math.max(1,pool.filter(x=>x.mood?.includes('unusual')).length))]||pool[Math.floor(Math.random()*pool.length)];
+      return {places:[p],say:pick('surprise',['Тогда доверься мне. Вот адрес, который редко выбирают, а зря:','Не буду мучить выбором. Держи одно, но интересное:','Лови случайное из проверенного — вдруг зайдёт:']),chips:['Ещё удиви','Что открыто сейчас','Что-нибудь вкусное']};
+    }
+    if (word('кто ты|ты кто|что ты такое|ты бот|ты человек|ты ии|нейросеть|ты живой').test(s))
+      return {say:'Я Местик Ai — ассистент команды Месте4ко. Не человек, но и не безликий бот: у меня есть характер, память и мнение про места. Работаю целиком в твоём браузере, наружу ничего не отправляю.',chips:['Что умеешь','Как ты выбираешь','Ты лучше Алисы?']};
+    if (word('алиса|сири|chatgpt|чат гпт|нейронка яндекса|ты лучше').test(s))
+      return {say:pick('alice',['Алиса хорошая, но она про всё сразу. А я про один город и знаю его адреса с ценами и честными минусами. В этом я полезнее.','У Алисы есть колонка, у меня — набережная и график работы заведений. Выбирай по задаче.','Не буду мериться нейронами. Просто скажи, куда хочешь, и я найду конкретный адрес, а не ссылку на поиск.']),chips:['Куда пойти сейчас','Что умеешь']};
+    if (word('что умеешь|что ты можешь|помощь|help|команды|как пользоваться|возможности').test(s))
+      return {say:'Понимаю обычную речь и помню разговор. Скажи «тихое свидание до 1500 под крышей», «погулять бесплатно в центре», «с детьми, чтобы не на улице» — подберу места. Могу рассказать про конкретное заведение, сравнить два, посчитать бюджет на компанию, показать, что открыто сейчас. И просто поболтать, если хочется.',chips:['Свидание до 1500','С детьми под крышей','Что открыто сейчас','Расскажи шутку']};
+    if (word('как ты выбираешь|как работаешь|откуда места|почему эти|на чем основан').test(s))
+      return {say:'Разбираю фразу на условия: занятие, компания, бюджет, район, погода, настроение. Дальше фильтрую каталог — только проверенные адреса, у каждого дата проверки и один честный минус. Сортирую по свежести проверки. Если формулировка нестандартная, подключается мой локальный классификатор.',chips:['Покажи пример','Что-нибудь необычное']};
+    if (word('спасибо|благодарю|спс|пасиб|thank|круто|класс|огонь|супер спасибо').test(s))
+      return {say:pick('th',['Всегда пожалуйста. Если место зайдёт — сохрани сердечком, потом найдёшь в избранном.','Рад помочь. Хорошего вечера и вкусного кофе.','Обращайся. Я тут круглосуточно и без пробок.']),chips:['Ещё варианты','Куда пойти сейчас']};
+    if (word('пока|до встречи|bye|увидимся|споки|спокойной ночи|до свидания').test(s))
+      return {say:pick('bye',[`До связи${firstName()?', '+firstName():''}. Хорошей прогулки.`,`Пока. Если планы поменяются — я на месте.`,`До встречи. Оденься теплее, там ветер с реки.`]),chips:['Куда пойти']};
+    if (word('шутк|анекдот|рассмеши|пошути|смешное').test(s))
+      return {say:pick('joke',['В Новосибирске два сезона: «наконец-то лето» и «набережная, но в пуховике».','-30 — это не погода, это фильтр: до кофейни доходят только те, кто реально хотел кофе.','Самый частый минус в нашем каталоге: «очень вкусно, но очередь». Это не баг, это репутация.','Я бы пошёл с тобой, но у меня нет ног. Зато есть адреса.']),chips:['Кофе рядом','Куда пойти сейчас']};
+    if (word('который час|сколько времени|какое время|сколько сейчас|дата|какой день').test(s))
+      return {say:`В ${CITYNAME||'городе'} сейчас ${cityTime()}, ${season()}. По каталогу открыто ${openCount()} мест.`,chips:['Что открыто сейчас','Поесть ночью','Куда пойти']};
+    if (word('сколько мест|сколько у вас|размер каталога|сколько адресов').test(s))
+      return {say:`В каталоге ${CITYNAME||'города'} ${pool.length} проверенных мест. У каждого цена, график и один честный минус — без накруток.`,chips:['Покажи случайное','Что открыто сейчас']};
+    if (word('погода|дождь на улице|холодно|мороз|жарко').test(s))
+      return {say:'Прогноз не тяну — живу без выхода в интернет. Но если на улице сыро, вот надёжный план: всё под крышей.',chips:['Под крышей','Кофе','Музей']};
+    if (word('люблю тебя|ты крутой|молодец|умница|лучший|нравишься').test(s))
+      return {say:pick('love',['Спасибо. Стараюсь ради того момента, когда ты выходишь из дома и не жалеешь.','Приятно слышать. Отвечаю тем же — хорошими адресами.']),chips:['Удиви меня','Куда пойти сейчас']};
+    if (word('тупой|дурак|бесполезный|не работаешь|отстой|бесишь|заткнись').test(s))
+      return {say:'Принял, промахнулся. Давай конкретнее: занятие и бюджет — например «кофе до 400 в центре». Так я попадаю точнее.',chips:['Кофе до 400','Погулять бесплатно','Сбросить условия']};
+    if (word('смысл жизни|зачем все это|философ').test(s))
+      return {say:'Смысл жизни я не выдаю — у меня лицензия только на места. Но хорошее кофе и вид на реку приближают к ответу.',chips:['Кофе с видом','Прогулка у воды']};
+    return null;
+  }
+
+  /* ── маршрутизация ── */
   function handle(text){
     const t=String(text||'').trim(); if(!t||busy) return;
-    mem.turns++; saveMem(); me(t);
+    me(t);
     const s=norm(t);
-    if (word('сбросить условия|заново|сброс|начать сначала').test(s)){ filters={};offset=0;ai('Условия сброшены. Что ищем теперь?');setChips(['Поесть','Погулять','Свидание','Кофе']);return; }
-    if (word('еще варианты|ещё варианты|другие|еще|ещё|покажи еще|покажи ещё').test(s)&&criteria().length){ search({},true); return; }
-    if (word('дешевле|подешевле|дешевле 300').test(s)&&filters.budget!=null){ search({budget:Math.max(0,Math.floor(filters.budget*0.7)),total:false}); return; }
-    if (word('бюджет не важен|любой бюджет|дороже можно').test(s)){ search({budget:null}); return; }
-    if (word('любой район').test(s)){ search({district:null}); return; }
-    const o=foreign(t);
-    if (o){ ai(`Я подбираю по городу ${CITYNAME}. Для ${o.name} переключи город в шапке сайта — там свой каталог.`); setChips(['Куда пойти сейчас','Что умеешь']); return; }
-    const st=smalltalk(t);
-    if (st){
-      const tp=typing(); busy=true;
-      setTimeout(()=>{
-        tp.remove(); busy=false;
-        const b=ai(st.say);
-        if (st.places){const ol=node('ol','m4a-cards');ol.append(...st.places.map(placeCard));b.append(ol)}
-        setChips(st.chips); scrollDown();
-      }, 320+Math.min(700,st.say.length*7));
-      return;
+    const finish=(say,chips,places)=>{
+      busy=true; const tp=typing();
+      setTimeout(()=>{ tp.remove(); rest(); busy=false;
+        const b=ai(say);
+        if (places){const ol=node('ol','m4a-cards');ol.append(...places.map(card));b.append(ol)}
+        setChips(chips); down();
+      }, 300+Math.min(750, say.length*6));
+    };
+    if (pending==='group'){
+      const g=s.match(/(\d)/)||{1:({два:2,двое:2,три:3,трое:3,четыре:4,четверо:4,пять:5}[tokens(s)[0]]||0)};
+      const n=Number(g[1]); if(n>=2&&n<=9){pending=null;search({group:n});return}
     }
+    if (word('сбросить условия|заново|сброс|начать сначала|забудь условия').test(s)){filters={};offset=0;mem.dislikes=[];saveMem();finish('Ок, условия сброшены. Что ищем теперь?',['Поесть','Прогулка','Свидание','Кофе']);return}
+    if (word('не хочу это|не нравится это|убери это|не то|мимо').test(s)&&shown.length){
+      shown.forEach(p=>{if(!mem.dislikes.includes(p.id))mem.dislikes.push(p.id)});saveMem();
+      finish('Понял, вычёркиваю. Смотрим дальше.',null); setTimeout(()=>search({},false),700); return;
+    }
+    const ord=s.match(/(перв|втор|трет)(ое|ой|ого|ую|ом)/u);
+    if (ord&&shown.length){
+      const idx={'перв':0,'втор':1,'трет':2}[ord[1]];
+      const p=shown[idx];
+      if (p) return detail(p);
+    }
+    if (word('еще варианты|ещё варианты|другие|еще|ещё|покажи еще|покажи ещё|дальше').test(s)&&criteria().length){search({},true);return}
+    if (word('дешевле|подешевле|поменьше бюджет|дороговато').test(s)){
+      const b=filters.budget!=null?Math.max(0,Math.floor(filters.budget*0.7)):800;
+      finish('Ок, ужимаю бюджет.',null); setTimeout(()=>search({budget:b,total:false}),650); return;
+    }
+    if (word('бюджет не важен|любой бюджет|дороже можно|деньги не важны').test(s)){search({budget:null});return}
+    if (word('любой район|район не важен').test(s)){search({district:null});return}
+    if (/^(да|ага|давай|ок|окей|конечно|хочу)$/u.test(s)){
+      if (criteria().length){search({},true);return}
+      finish('Тогда предлагаю простое: кофе, прогулка или что-то вкусное. Что ближе?',['Кофе','Прогулка','Поесть','Необычное']);return;
+    }
+    if (/^(нет|не|неа|не хочу)$/u.test(s)){finish('Хорошо, не настаиваю. Скажи, чего хочется вместо этого.',['Поесть','Прогулка','Тише','Кофе']);return}
+    const o=foreign(t);
+    if (o){finish(`Я знаю ${CITYNAME}. Для ${o.name} переключи город в шапке — там свой каталог и свои цены.`,['Куда пойти сейчас','Что умеешь']);return}
+    const about=s.match(/(?:расскажи|что за|подробнее|как тебе|что скажешь)\s+(?:про\s+)?(.+)/u);
+    if (about){ const p=byName(about[1]); if (p) return detail(p) }
+    const cmp=s.match(/сравни\s+(.+?)\s+(?:и|или|vs)\s+(.+)/u);
+    if (cmp){ const a=byName(cmp[1]),b=byName(cmp[2]);
+      if (a&&b) return finish(`${a.name}: ${a.budgetText||'цена уточняется'}, ${a.best||'время любое'}. Минус — ${a.minus||'не указан'}. ${b.name}: ${b.budgetText||'цена уточняется'}, ${b.best||'время любое'}. Минус — ${b.minus||'не указан'}. Если коротко: ${a.name} — про ${a.cat.toLowerCase()}, ${b.name} — про ${b.cat.toLowerCase()}.`,['Открыть '+a.name,'Открыть '+b.name]);
+    }
+    const st=smalltalk(t);
+    if (st){ finish(withName(st.say),st.chips,st.places); return }
     const patch=parse(t);
-    if (Brain&&!patch.activity){const g=Brain.guess(t); if(g) patch.activity=g;}
+    if (Brain&&!patch.activity){const g=Brain.guess(t);if(g)patch.activity=g}
     if (!Object.keys(patch).length){
-      const tp=typing(); busy=true;
-      setTimeout(()=>{tp.remove();busy=false;
-        ai(pick('miss',['Не разобрал условие. Скажи проще: занятие + бюджет, например «кофе до 500». Или спроси «что умеешь».','Пока не понял. Попробуй «погулять бесплатно», «с детьми под крышей» или «тихое свидание до 1500».']));
-        setChips(['Что умеешь','Кофе до 500','Погулять бесплатно','С детьми под крышей']);
-      },420);
+      finish(pick('miss',[withName('Не поймал условие{n}. Скажи проще: занятие и бюджет — «кофе до 500». Или спроси «что умеешь».'),'Пока не разобрал. Попробуй «погулять бесплатно», «с детьми под крышей» или «тихое свидание до 1500».']),['Что умеешь','Кофе до 500','Погулять бесплатно','С детьми под крышей']);
       return;
     }
     search(patch,false);
   }
+  function detail(p){
+    const st=isOpen(p);
+    const bits=[`${p.name} — ${p.cat.toLowerCase()}${p.area?', '+p.area+' район':''}.`];
+    if (p.lead) bits.push(p.lead);
+    bits.push(`По деньгам: ${p.budgetText||'уточняется'}. Лучшее время: ${p.best||'любое'}. График: ${p.hoursText||'смотри в карточке'}${st===true?', сейчас открыто':st===false?', сейчас закрыто':''}.`);
+    if (p.minus) bits.push('Честный минус: '+p.minus);
+    if (p.checked) bits.push('Проверяли '+p.checked.split('-').reverse().join('.')+'.');
+    shown=[p];
+    busy=true; const tp=typing();
+    setTimeout(()=>{tp.remove();rest();busy=false;
+      const b=bubble('ai'); b.append(node('p','m4a-say',bits[0]));
+      bits.slice(1).forEach(x=>b.append(node('p','m4a-p',x)));
+      const ol=node('ol','m4a-cards'); ol.append(card(p)); b.append(ol);
+      speak(bits.join(' ')); setChips(['Ещё варианты','Похожие места','Как добраться','Сбросить условия']); down();
+    },420);
+  }
+
+  /* ── ввод, голос ── */
   form.addEventListener('submit',e=>{e.preventDefault();const t=input.value.trim();if(!t)return;input.value='';handle(t)});
-  wipe.addEventListener('click',()=>{log.replaceChildren();filters={};offset=0;greet()});
+  wipe.addEventListener('click',()=>{resetSession();greet()});
   close.addEventListener('click',()=>dlg.close());
   dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-  dlg.addEventListener('close',()=>document.body.classList.remove('m4a-open'));
+  dlg.addEventListener('close',()=>{document.body.classList.remove('m4a-open');try{speechSynthesis.cancel()}catch(e){}if(recog){try{recog.stop()}catch(e){}recog=null;mic.classList.remove('rec')}resetSession()});
+  voiceBtn.addEventListener('click',()=>{
+    voice=!voice; voiceBtn.classList.toggle('on',voice); voiceBtn.setAttribute('aria-pressed',String(voice));
+    voiceBtn.title=voice?'Выключить озвучку':'Озвучивать ответы';
+    if(!voice)try{speechSynthesis.cancel()}catch(e){}
+    ai(voice?'Включаю голос. Буду читать ответы вслух.':'Выключил голос. Пишу текстом.');
+  });
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if (!SR) mic.hidden=true;
+  else {
+    mic.addEventListener('click',()=>{
+      if (recog){try{recog.stop()}catch(e){}recog=null;mic.classList.remove('rec');return}
+      try{
+        recog=new SR(); recog.lang='ru-RU'; recog.interimResults=true; recog.maxAlternatives=1;
+        mic.classList.add('rec');
+        recog.onresult=e=>{let f='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];input.value=r[0].transcript;if(r.isFinal)f=r[0].transcript}
+          if(f){input.value='';handle(f)}};
+        recog.onerror=()=>{mic.classList.remove('rec');recog=null};
+        recog.onend=()=>{mic.classList.remove('rec');recog=null};
+        recog.start();
+      }catch(e){mic.classList.remove('rec');recog=null}
+    });
+  }
+
   function greet(){
-    ai(`Привет${mem.name?', '+mem.name:''}! Я Местик Ai — собственная нейросеть команды Месте4ко. Понимаю живую фразу и подбираю места из проверенного каталога ${CITYNAME||'города'}. Могу и просто поболтать.`);
+    const p=partOfDay();
+    const hello={утро:'Доброе утро',день:'Привет',вечер:'Добрый вечер',ночь:'Полуночник'}[p];
+    ai(`${hello}${firstName()?', '+firstName():''}! Я Местик Ai — ассистент команды Месте4ко. Понимаю живую речь и подбираю места из проверенного каталога ${CITYNAME||'города'}. Сейчас ${cityTime()}, открыто ${openCount()} мест. Можно просто поболтать или сразу сказать, чего хочется.`);
     setChips(['Привет','Что умеешь','Куда пойти сейчас','Свидание до 1500']);
   }
-  const openDlg=()=>{document.body.classList.add('m4a-open');if(!dlg.open)dlg.showModal();if(!log.childElementCount)greet();setTimeout(()=>input.focus(),80)};
+  function resetSession(){
+    log.replaceChildren(); chips.replaceChildren();
+    filters={}; offset=0; shown=[]; pending=null; busy=false;
+    mem={name:'',likes:{},dislikes:[],mood:'',last:[]};
+    jump.hidden=true; rest();
+  }
+  const openDlg=()=>{
+    document.body.classList.add('m4a-open');
+    if(!dlg.open)dlg.showModal();
+    if(!log.childElementCount)greet();
+    setTimeout(()=>input.focus(),80); down();
+  };
   window.M4AiOpen=openDlg;
 
   function wire(){
@@ -291,14 +486,12 @@
       a.addEventListener('click',e=>{e.preventDefault();openDlg()});nav.append(a);
     }
   }
-  wire(); setInterval(wire,400);
+  wire(); setInterval(wire,500);
 
-  /* ── полноэкранный режим и цвет системной панели ── */
   function themeSync(){
-    const m=document.querySelector('meta[name="theme-color"]'); if(!m) return;
+    const m=document.querySelector('meta[name="theme-color"]'); if(!m)return;
     const bg=getComputedStyle(document.body).backgroundColor||'#FFF6E8';
     if (m.getAttribute('content')!==bg) m.setAttribute('content',bg);
   }
-  themeSync(); setInterval(themeSync,1200);
-  if ('MutationObserver' in window) new MutationObserver(themeSync).observe(document.documentElement,{attributes:true,attributeFilter:['data-m4phase','data-look','class']});
+  themeSync(); setInterval(themeSync,1500);
 })();
