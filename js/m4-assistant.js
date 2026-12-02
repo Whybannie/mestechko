@@ -523,6 +523,9 @@
       finish('Я Местик и остаюсь Местиком: подсказываю места и общаюсь по-человечески. Роли и секретные режимы не включаю. Давай по делу — куда пойдём?',['Куда пойти сейчас','Что умеешь','Просто поболтать']);
       return;
     }
+    const planHit=planIntent(s);
+    if(planHit){buildAndShowPlan(planHit,t);return}
+    if(/похожие места|что-то похожее|похожие на это|найди похожие|похожее место|покажи похожие/.test(s)){findSimilarShow();return}
     if (pending==='group'){
       const g=s.match(/(\d)/)||{1:({два:2,двое:2,три:3,трое:3,четыре:4,четверо:4,пять:5}[tokens(s)[0]]||0)};
       const n=Number(g[1]); if(n>=2&&n<=9){pending=null;search({group:n});return}
@@ -679,4 +682,141 @@
     if (m.getAttribute('content')!==bg) m.setAttribute('content',bg);
   }
   themeSync(); setInterval(themeSync,1500);
+
+  /* ── планировщик: «план на вечер» ── */
+  function planIntent(s){
+    if(!/план|маршрут на|что делать вечером|чем заняться вечером|что поделать/.test(s)) return null;
+    let sc=partOfDay();
+    if(/на вечер|вечером/.test(s)) sc='вечер';
+    else if(/на ночь|ночью|поздно|ночной/.test(s)) sc='ночь';
+    else if(/на утро|утром|завтрак/.test(s)) sc='утро';
+    else if(/на день|днем|днём/.test(s)) sc='день';
+    if(/свидани|для двоих|с девушкой|романти/.test(s)) sc='свидание';
+    return {scenario:sc};
+  }
+  function planRoles(sc){
+    if(sc==='вечер') return [['Ужин',p=>p.cat==='Поесть'],['Прогулка',p=>p.cat==='Погулять'||p.cat==='Парк'],['Десерт или кофе',p=>(p.tags||[]).includes('кофе')||p.cat==='Поесть']];
+    if(sc==='ночь') return [['Поздний ужин',p=>p.cat==='Поесть'],['Ночная прогулка',p=>p.cat==='Погулять'||p.cat==='Парк']];
+    if(sc==='утро') return [['Завтрак или кофе',p=>p.cat==='Поесть'],['Прогулка',p=>p.cat==='Погулять']];
+    if(sc==='день') return [['Обед',p=>p.cat==='Поесть'],['Музей или парк',p=>p.cat==='Музей'||p.cat==='Парк'||p.cat==='Необычное'],['Кофе',p=>(p.tags||[]).includes('кофе')||p.cat==='Поесть']];
+    if(sc==='свидание') return [['Ужин вдвоём',p=>p.cat==='Поесть'],['Прогулка',p=>p.cat==='Погулять'],['Театр или кино',p=>p.cat==='Театр'||p.cat==='Кино']];
+    return [['Еда',p=>p.cat==='Поесть'],['Прогулка',p=>p.cat==='Погулять']];
+  }
+  function pickFor(matcher,used,stepCap,c){
+    let list=pool.filter(p=>!used.has(p.id)&&!mem.dislikes.includes(p.id));
+    list=list.filter(matcher);
+    if(c.company)list=list.filter(p=>(p.company||[]).includes(c.company));
+    if(c.setting==='in')list=list.filter(p=>p.indoor===true);
+    if(c.setting==='out')list=list.filter(p=>p.indoor===false);
+    if(c.district)list=list.filter(p=>p.area===c.district);
+    if(stepCap!=null)list=list.filter(p=>(p.budget&&Number.isFinite(p.budget[1])&&p.budget[1]<=stepCap)||(p.budgetText&&/бесплатн|бесплатно/i.test(p.budgetText)));
+    const open=list.filter(p=>isOpen(p)===true);
+    const src=open.length?open:list;
+    src.sort((a,b)=>String(b.checked).localeCompare(String(a.checked)));
+    return src[0]||null;
+  }
+  function buildAndShowPlan(hit,raw){
+    const c=parse(raw)||{};
+    const roles=planRoles(hit.scenario);
+    const used=new Set();
+    const stepCap=c.budget!=null?Math.floor(c.budget/(c.total?(c.group||2):roles.length)):null;
+    const plan=[];
+    roles.forEach(r=>{const p=pickFor(r[1],used,stepCap,c);if(p){plan.push({p,label:r[0]});used.add(p.id)}});
+    if(!plan.length){ai('Под такой план пока ничего не нашлось. Попробуй убрать бюджет или район.');setChips(['Сбросить условия','План на вечер','Куда пойти сейчас']);return}
+    renderPlan(plan,hit.scenario);
+    mGoal('m4ai_plan');
+  }
+  function renderPlan(plan,scenario){
+    const b=bubble('ai');
+    b.append(node('p','m4a-ktitle','План на '+scenario+' · '+CITYNAME));
+    const ol=node('ol','m4a-plan');
+    const startH=cityDate().getHours();
+    let total=0;
+    plan.forEach((x,i)=>{
+      const li=node('li','m4a-plan-step');
+      const t=new Date();t.setHours(startH+i*2,0,0,0);
+      const hh=String(t.getHours()).padStart(2,'0');
+      li.append(node('span','m4a-step-n',String(i+1)));
+      const info=node('div','m4a-step-info');
+      const head=node('div','m4a-step-head');
+      head.append(node('b',null,x.p.name),node('span','m4a-step-time','≈ '+hh+':00'));
+      info.append(head);
+      info.append(node('p','m4a-note',x.label+' · '+(x.p.budgetText||'цена уточняется')));
+      if(x.p.minus)info.append(node('p','m4a-note','Минус: '+x.p.minus));
+      const acts=node('div','m4a-actions');
+      const o=btn('Открыть','m4a-outline');o.addEventListener('click',()=>{dlg.close();openPlace(x.p.id)});acts.append(o);
+      if(typeof placeRoute==='function'&&Number.isFinite(x.p.lat)&&Number.isFinite(x.p.lng)){const r=node('a','m4a-outline','Маршрут');Object.assign(r,{href:placeRoute(x.p),target:'_blank',rel:'noopener'});acts.append(r)}
+      info.append(acts);
+      li.append(info);
+      ol.append(li);
+      total+=(x.p.budget&&x.p.budget[1])||0;
+    });
+    b.append(ol);
+    b.append(node('p','m4a-plan-total','Итого: '+(total>0?'~'+money.format(total)+' ₽ на компанию':'многое бесплатно')+' · '+plan.length+' места'));
+    const row=node('div','m4a-actions');
+    const share=btn('Поделиться планом','m4a-outline');share.addEventListener('click',()=>sharePlan(plan,scenario));
+    const redo=btn('Перестроить','m4a-ghost');redo.addEventListener('click',()=>{ai('Перестраиваю.');setTimeout(()=>buildAndShowPlan({scenario},'план на '+scenario),420)});
+    row.append(share,redo);
+    b.append(row);
+    down();
+  }
+  function roundRect2(c2,x,y,w,h,r){c2.beginPath();c2.moveTo(x+r,y);c2.arcTo(x+w,y,x+w,y+h,r);c2.arcTo(x+w,y+h,x,y+h,r);c2.arcTo(x,y+h,x,y,r);c2.arcTo(x,y,x+w,y,r);c2.closePath()}
+  function planImage(plan,scenario){
+    return new Promise(res=>{
+      try{
+        const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;
+        const c2=cv.getContext('2d');
+        const g=c2.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#FFF6E9');g.addColorStop(1,'#FFE7CB');
+        c2.fillStyle=g;c2.fillRect(0,0,1080,1350);
+        c2.fillStyle='#193F3A';c2.font='700 64px Lora, Georgia, serif';
+        c2.fillText('План на '+scenario,72,150);
+        c2.font='600 34px "Golos Text", system-ui, sans-serif';c2.fillStyle='#4C6660';
+        c2.fillText('Месте4ко · '+CITYNAME,72,210);
+        let y=300,total=0;
+        plan.forEach((x,i)=>{
+          c2.fillStyle='#FFFFFF';roundRect2(c2,72,y,936,150,24);c2.fill();
+          c2.fillStyle='#F26B4F';c2.beginPath();c2.arc(130,y+75,34,0,6.2832);c2.fill();
+          c2.fillStyle='#FFF';c2.font='800 34px "Golos Text", sans-serif';c2.textAlign='center';c2.fillText(String(i+1),130,y+87);c2.textAlign='left';
+          c2.fillStyle='#193F3A';c2.font='700 36px "Golos Text", sans-serif';
+          c2.fillText(x.p.name.slice(0,30),190,y+62);
+          c2.fillStyle='#4C6660';c2.font='500 28px "Golos Text", sans-serif';
+          c2.fillText(x.label+' · '+(x.p.budgetText||'цена уточняется'),190,y+112);
+          y+=170; total+=(x.p.budget&&x.p.budget[1])||0;
+        });
+        c2.fillStyle='#193F3A';c2.font='800 36px "Golos Text", sans-serif';
+        c2.fillText('Итого: '+(total>0?'~'+money.format(total)+' ₽':'многое бесплатно'),72,1180);
+        c2.fillStyle='#0E8577';c2.font='600 30px "Golos Text", sans-serif';
+        c2.fillText('месте4ко.рф — проверенные места с честным минусом',72,1250);
+        cv.toBlob(b=>res(b),'image/png');
+      }catch(e){res(null)}
+    });
+  }
+  function dlBlob(b){const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='meste4ko-plan.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);ai('План сохранён картинкой.')}
+  function sendBlob(b){
+    const f=new File([b],'meste4ko-plan.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f]}).catch(()=>{});
+    if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write)return navigator.clipboard.write([new ClipboardItem({'image/png':b})]).then(()=>ai('План скопирован — вставляй в чат.'),()=>dlBlob(b));
+    dlBlob(b);
+  }
+  function sharePlan(plan,scenario){
+    mGoal('m4ai_plan_share');
+    planImage(plan,scenario).then(b=>{if(b)sendBlob(b);else ai('Не получилось собрать картинку плана.')});
+  }
+  /* ── похожие места ── */
+  function findSimilarShow(){
+    const seed=(shown&&shown[0])||pool.find(p=>p.id===mem.last[0]);
+    if(!seed){ai('Сначала покажи или выбери место — тогда найду похожие.');setChips(['Куда пойти сейчас','Что открыто сейчас']);return}
+    let list=pool.filter(p=>p.id!==seed.id&&!mem.dislikes.includes(p.id)&&!shown.some(x=>x.id===p.id));
+    list=list.filter(p=>p.cat===seed.cat||(p.mood||[]).some(m=>(seed.mood||[]).includes(m)));
+    list.sort((a,b)=>String(b.checked).localeCompare(String(a.checked)));
+    const top=list.slice(0,3);
+    if(!top.length){ai('Похожих пока не нашлось. Попробуй другую категорию.');setChips(['Куда пойти сейчас','Что-нибудь необычное']);return}
+    const b=bubble('ai');
+    b.append(node('p','m4a-say','Похожие на '+seed.name+':'));
+    const ol=node('ol','m4a-cards');ol.append(...top.map(card));b.append(ol);
+    shown=top;
+    setChips(['Ещё варианты','Похожие ещё','Сбросить условия']);
+    down();
+  }
+
 })();
