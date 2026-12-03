@@ -1066,3 +1066,10 @@ dialog>.dlg-x{position:absolute;top:14px;right:14px;z-index:30;box-shadow:0 6px 
 #placeDlg .dlg-actions #pdRoute{background:var(--card,#fff);border:1.5px solid var(--line2,rgba(25,63,58,.3));box-shadow:0 6px 16px -8px rgba(9,22,20,.28),inset 0 1px 0 rgba(255,255,255,.6)}
 #placeDlg .dlg-actions #pdRoute:hover{transform:translateY(-2px);box-shadow:0 14px 26px -10px rgba(9,22,20,.34)}
 @media (prefers-reduced-motion:reduce){#m4ShareOne::after{animation:none}}
+
+.hd nav .nav-krug,.nav-krug{position:relative;font-weight:800;color:#0E8577}
+.nav-krug::before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:conic-gradient(from 0deg,#19B7A5,#F26B4F,#FFC42C,#19B7A5);vertical-align:middle;box-shadow:0 0 0 2px rgba(25,183,165,.18)}
+.nav-krug:hover{color:#C9463B}
+.nav-krug:hover::before{animation:krugspin 2.4s linear infinite}
+@keyframes krugspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.nav-krug:hover::before{animation:none}}
