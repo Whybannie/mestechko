@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="1JAY_HjlkruemkoSgQX2E4n21Ue2R-WQmUf5_jbJ4q0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://mc.yandex.ru; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.wikimedia.org https://*.wikipedia.org https://mc.yandex.ru; connect-src 'self' https://*.wikipedia.org https://*.wikimedia.org https://formsubmit.co https://mc.yandex.ru; object-src 'none'; base-uri 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://mc.yandex.ru; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.wikimedia.org https://*.wikipedia.org https://mc.yandex.ru; connect-src 'self' https://*.wikipedia.org https://*.wikimedia.org https://formsubmit.co https://mc.yandex.ru; object-src 'none'; base-uri 'self'; frame-src 'none'; form-action 'self' https://formsubmit.co">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
@@ -39,17 +39,7 @@
 <meta name="twitter:title" content="Месте4ко — сотни мест Новосибирска в одном месте: цены и честные минусы">
 <meta name="twitter:description" content="Сотни проверенных мест Новосибирска — в одном месте. Цены, график и один честный минус у каждого. Подборки под свидание, детей, дождь и пустой кошелёк. Карта и дата проверки — без накруток.">
 <meta property="og:image" content="https://xn--4-itbavgqri.xn--p1ai/apple-touch-icon.png">
-<!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-m[i].l=1*new Date();
-for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return}}
-k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a)})
-(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
-ym(114774065, "init", {clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:false});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/114774065" style="position:absolute; left:-9999px;" alt=""/></div></noscript>
-<!-- /Yandex.Metrika counter -->
+<script src="js/consent.js?v=202612030001"></script>
 <link rel="stylesheet" href="css/m4-assistant.css?v=202612021932p">
 </head>
 <body>
@@ -292,22 +282,19 @@ ym(114774065, "init", {clickmap:true,trackLinks:true,accurateTrackBounce:true,we
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
       <input type="hidden" name="_next" value="/">
-      <input type="hidden" name="_autoresponse" value="Спасибо! Мы получили заявку и проверим место в ближайшие дни. Если оставили контакт — напишем.
-
-— редакция Месте4ко">
     <h3 id="sgTitle">Предложить место</h3>
     <p class="lead">Непроверенные адреса не публикуем: сначала съходим сами. Напрямую: <a href="mailto:meste4ko.support@gmail.com">meste4ko.support@gmail.com</a></p>
     <input class="field" name="name" placeholder="Название" aria-label="Название места" maxlength="120" required>
     <input class="field" name="addr" placeholder="Адрес или район" aria-label="Адрес или район" maxlength="160" required>
     <select class="field" name="cat" required><option value="" disabled selected>Раздел</option><option>Поесть</option><option>Погулять</option><option>С детьми</option><option>Вдвоём</option><option>Поработать</option><option>Полезное</option><option>Другое</option></select>
     <textarea class="field" name="story" placeholder="Что там делать, сколько стоит, когда лучше идти?" aria-label="Описание места" maxlength="1500" required></textarea>
-    <input class="field" name="contact" placeholder="Telegram или почта — по желанию" aria-label="Контакт для связи, по желанию" maxlength="120" autocomplete="off">
+    <p class="lead" style="font-size:12.5px">Не пишите здесь имя, телефон и другие личные данные. Заявка уходит на почту редакции через сервис FormSubmit. Нужен ответ — напишите нам на почту.</p>
     <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="form-row"><button class="btn btn-line" type="button" data-close>Отмена</button><button class="btn btn-red" type="submit">Отправить</button></div>
   </form>
   <div class="ok-panel" id="suggestOk">
     <div class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
-    <h3>Принято</h3><p>Проверим и добавим с датой. Если оставил контакт — напишем.</p>
+    <h3>Принято</h3><p>Проверим и добавим с датой. Нужен ответ — напиши нам на почту.</p>
     <button class="btn btn-line" id="suggestAgain" type="button">Ещё одно</button>
   </div>
 </dialog>
@@ -318,9 +305,6 @@ ym(114774065, "init", {clickmap:true,trackLinks:true,accurateTrackBounce:true,we
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
       <input type="hidden" name="_next" value="/">
-      <input type="hidden" name="_autoresponse" value="Спасибо! Мы получили заявку и проверим место в ближайшие дни. Если оставили контакт — напишем.
-
-— редакция Месте4ко">
     <h3 id="rpTitle">Нашли ошибку?</h3>
     <p class="lead">Место получит статус «На проверке», пока не перепроверим.</p>
     <select class="field" id="rpPlace" aria-label="Место" required></select>
@@ -344,11 +328,11 @@ ym(114774065, "init", {clickmap:true,trackLinks:true,accurateTrackBounce:true,we
 <button id="savedBtn" type="button" hidden aria-pressed="false"><b id="savedCount">0</b></button>
 <script src="js/m4ico.js?v=202611300306i" defer></script>
 <script src="js/m4share.js?v=202611300324k" defer></script>
-<script src="js/m4metrika.js?v=114774065" defer></script>
+<script src="js/m4metrika.js?v=202612030001" defer></script>
 <script src="js/m4-brain.js" defer></script>
 <script src="js/m4-chat.js?v=202612020254r" defer></script>
 <script src="js/vendor/rivescript.min.js?v=202612020254r" defer></script>
 <script src="js/m4-talk.js?v=202612020254r" defer></script>
-<script src="js/m4-assistant.js?v=202612021932p" defer></script>
+<script src="js/m4-assistant.js?v=202612030001" defer></script>
 </body>
 </html>
