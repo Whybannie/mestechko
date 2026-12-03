@@ -1073,3 +1073,10 @@ dialog>.dlg-x{position:absolute;top:14px;right:14px;z-index:30;box-shadow:0 6px 
 .nav-krug:hover::before{animation:krugspin 2.4s linear infinite}
 @keyframes krugspin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.nav-krug:hover::before{animation:none}}
+
+.nav-krug{position:relative;font-weight:800;color:#0E8577}
+.nav-krug::before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:conic-gradient(from 0deg,#19B7A5,#F26B4F,#FFC42C,#19B7A5);vertical-align:middle;box-shadow:0 0 0 2px rgba(25,183,165,.18)}
+.nav-krug:hover{color:#C9463B}
+.nav-krug:hover::before{animation:krugspin 2.4s linear infinite}
+@keyframes krugspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.nav-krug:hover::before{animation:none}}
