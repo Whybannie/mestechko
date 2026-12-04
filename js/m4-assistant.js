@@ -562,8 +562,31 @@
     if (cmp){ const a=byName(cmp[1]),b=byName(cmp[2]);
       if (a&&b) return finish(`${a.name}: ${a.budgetText||'цена уточняется'}, ${a.best||'время любое'}. Минус — ${a.minus||'не указан'}. ${b.name}: ${b.budgetText||'цена уточняется'}, ${b.best||'время любое'}. Минус — ${b.minus||'не указан'}. Если коротко: ${a.name} — про ${a.cat.toLowerCase()}, ${b.name} — про ${b.cat.toLowerCase()}.`,['Открыть '+a.name,'Открыть '+b.name]);
     }
+    if(window.M4Speech&&/(как ты понял|что ты понял|как понял|разбор|что понял)/i.test(t)){
+      const L=window.M4Speech.last();
+      finish(L&&L.explain?('Последний запрос я разобрал так: '+L.explain):'Пока нечего разбирать — напиши запрос, и я покажу, как его понял.',['Куда пойти сейчас','Кофе до 500','Что умеешь']);
+      return;
+    }
     const kb=knowledge(t);
     if (kb){ renderKnow(kb); return }
+    if(window.M4Speech&&!/^(привет|пока|спасибо|как дела|кто ты|что умеешь)/i.test(t)){
+      const U=window.M4Speech.understand(t,{slots:filters});
+      window.__m4lastU=U;
+      if(U.more&&criteria().length){search({},true);return}
+      if(U.clarify&&U.confidence<0.34){
+        const pre=U.notes.length?U.notes[0].charAt(0).toUpperCase()+U.notes[0].slice(1)+'. ':'';
+        finish(pre+U.clarify,['Поесть','Погулять','Кофе','Бесплатно','Необычное']);return;
+      }
+      if(U.confidence>=0.42&&Object.keys(U.slots).length){
+        const sl=Object.assign({},U.slots);
+        if(sl.district==='__center'){
+          const c=districts.find(d=>/^центральн/i.test(d));
+          if(c)sl.district=c;else delete sl.district;
+        }
+        if(U.sentiment==='low'&&sl.mood===undefined)sl.mood='quiet';
+        search(sl,false);return;
+      }
+    }
     if(window.M4Agent&&/(расскажи|придумай|сгенерируй)[^.]{0,24}(про город|историю|что-нибудь новое|новое)/i.test(t)){
       const st=window.M4Agent.story();
       if(st){finish(st,['Ещё','Куда пойти сейчас','Что умеешь']);return}
