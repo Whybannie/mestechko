@@ -196,7 +196,9 @@ var MAIN=null,BACKUP=null;
 /* K1-END */
 var dlg,panel,head,body,foot,modePill,toastEl;
 function say(m){
-  if(!toastEl){toastEl=node('div','kr-toast');document.body.appendChild(toastEl)}
+  if(!toastEl)toastEl=node('div','kr-toast');
+  /* открытое модальное окно перекрывает всё остальное, поэтому сообщение кладём внутрь него */
+  var host=dlg&&dlg.open?dlg:document.body;if(toastEl.parentNode!==host)host.appendChild(toastEl);
   toastEl.textContent=m;toastEl.classList.add('on');
   clearTimeout(toastEl._t);toastEl._t=setTimeout(function(){toastEl.classList.remove('on')},2600);
 }
@@ -347,7 +349,7 @@ var ROOMKEY='m4.krug.room';
 var ERR={
   NET:'Нет связи с сервером. Проверь интернет, я попробую ещё раз.',
   KRUG_NOT_FOUND:'Комната не найдена: ссылка неверная, комната закрыта или срок истёк.',
-  KRUG_FULL:'В этой комнате уже двое. Попроси новую ссылку.',
+  KRUG_FULL:'В этой комнате уже двое. Попроси новую ссылку. Если это ты с другого устройства, открой там, где заходил.',
   KRUG_STALE:'План только что изменился. Посмотри и подтверди ещё раз.',
   KRUG_WAIT:'Согласование откроется, когда оба отправят пожелания.',
   KRUG_LIMIT:'Слишком много комнат за сутки. Попробуй завтра.',
