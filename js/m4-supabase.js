@@ -1,8 +1,8 @@
 /* Месте4ко · клиент Supabase на чистом fetch. Заполни url и anon в CONFIG. */
 window.M4SB=(function(){
 const CONFIG={
-  url:'ВСТАВЬ_URL_ПРОЕКТА',
-  anon:'ВСТАВЬ_ANON_КЛЮЧ'
+  url:'https://pgwazazdiylyfhgpwqmv.supabase.co',
+  anon:'sb_publishable_BCIPOLj8ScDMj8cRnpkMUA_VNDYcoUY'
 };
 const SKEY='m4.sb.session';
 let session=null;
@@ -58,11 +58,11 @@ async function rest(method,table,query,body){
 }
 async function select(table,query){return rest('GET',table,query||'?select=*')}
 async function insert(table,rows){return rest('POST',table,null,rows)}
-async function upsert(table,rows){
+async function upsert(table,rows,query){
   const s=await ensureAuth();
   const h=baseHeaders();h['Prefer']='resolution=merge-duplicates,return=representation';
   if(s)h.Authorization='Bearer '+s.access_token;
-  return raw('/rest/v1/'+table,{method:'POST',headers:h,body:JSON.stringify(rows)});
+  return raw('/rest/v1/'+table+(query||''),{method:'POST',headers:h,body:JSON.stringify(rows)});
 }
 async function remove(table,query){return rest('DELETE',table,query||'')}
 return {CONFIG,enabled,on,emit,signUp,signIn,signOut,getSession,ensureAuth,select,insert,upsert,remove};

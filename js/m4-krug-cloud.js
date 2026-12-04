@@ -18,7 +18,7 @@ async function addToCircle(pid,city,note){
   const s=await SB.ensureAuth();
   if(!s){openAuth();return false}
   try{
-    await SB.upsert('krug_places',{user_id:s.user.id,place_id:pid,city:city||cityNow(),note:note||''});
+    await SB.upsert('krug_places',{user_id:s.user.id,place_id:pid,city:city||cityNow(),note:note||''},'?on_conflict=user_id,place_id');
     toast('Добавлено в круг');SB.emit('circle:changed');return true;
   }catch(e){toast('Не получилось: '+e.message);return false}
 }
@@ -39,10 +39,12 @@ function openAuth(){
 }
 function buildAuthUI(){
   const host=document.getElementById('krugSoon');if(!host)return;
-  let box=host.querySelector('.ks-auth');if(box)return box;
-  box=document.createElement('div');box.className='ks-auth';
-  const foot=host.querySelector('.ks-foot');
-  host.querySelector('.ks-body').insertBefore(box,foot);
+  let box=host.querySelector('.ks-auth');
+  if(!box){
+    box=document.createElement('div');box.className='ks-auth';
+    const foot=host.querySelector('.ks-foot'),body=host.querySelector('.ks-body');
+    if(body&&foot)body.insertBefore(box,foot);else if(body)body.appendChild(box);
+  }
   render();return box;
   function render(){
     if(!SB.enabled()){
@@ -80,11 +82,16 @@ function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'
 SB.on('auth',()=>{buildAuthUI();syncPlaceBtn()});
 SB.on('circle:changed',()=>{buildAuthUI()});
 /* KC2-END */
+let lastPid=null,inC=false,probing=false;
+function paintBtn(){
+  const b=document.getElementById('m4KrugBtn');if(!b)return;
+  b.classList.toggle('on',!!inC);
+  b.innerHTML=inC?'<span aria-hidden="true">◉</span> В круге':'<span aria-hidden="true">○</span> В круг';
+}
 function syncPlaceBtn(){
   const act=document.querySelector('#placeDlg .dlg-actions');if(!act)return;
   const old=act.querySelector('#m4KrugBtn');
-  const ready=SB.enabled()&&me();
-  if(!ready){if(old&&old.parentNode)old.parentNode.removeChild(old);return}
+  if(!(SB.enabled()&&me())){if(old&&old.parentNode)old.parentNode.removeChild(old);lastPid=null;return}
   const pid=placeId();if(!pid)return;
   if(!old){
     const b=document.createElement('button');
@@ -92,19 +99,15 @@ function syncPlaceBtn(){
     act.appendChild(b);
     b.addEventListener('click',async(ev)=>{
       ev.preventDefault();ev.stopPropagation();
-      const cur=await inCircle(pid);
-      if(cur){await removeFromCircle(pid);paint(false)}
-      else{const ok=await addToCircle(pid);paint(ok)}
+      if(inC){await removeFromCircle(pid);inC=false}
+      else{inC=await addToCircle(pid)}
+      paintBtn();
     });
   }
-  paint(false,true);
-  async function paint(state,probe){
-    const b=act.querySelector('#m4KrugBtn');if(!b)return;
-    let inC=state;
-    if(probe)inC=await inCircle(pid);
-    b.classList.toggle('on',!!inC);
-    b.innerHTML=inC?'<span aria-hidden="true">◉</span> В круге':'<span aria-hidden="true">○</span> В круг';
-  }
+  if(pid!==lastPid&&!probing){
+    lastPid=pid;inC=false;paintBtn();probing=true;
+    inCircle(pid).then(v=>{inC=v;probing=false;paintBtn()}).catch(()=>{probing=false});
+  }else paintBtn();
 }
 function wire(){
   buildAuthUI();
