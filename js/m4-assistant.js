@@ -524,6 +524,7 @@
       finish('Я Местик и остаюсь Местиком: подсказываю места и общаюсь по-человечески. Роли и секретные режимы не включаю. Давай по делу — куда пойдём?',['Куда пойти сейчас','Что умеешь','Просто поболтать']);
       return;
     }
+    if(window.M4AgentUI&&window.M4AgentUI.handle(t,s))return;
     const planHit=planIntent(s);
     if(planHit){buildAndShowPlan(planHit,t);return}
     if(/похожие места|что-то похожее|похожие на это|найди похожие|похожее место|покажи похожие/.test(s)){findSimilarShow();return}
@@ -711,6 +712,10 @@
   }
   themeSync(); setInterval(themeSync,1500);
 
+  window.M4AiBridge={node:node,btn:btn,bubble:bubble,ai:ai,setChips:setChips,down:down,
+    pool:pool,parse:parse,byName:byName,actMatch:actMatch,dlg:dlg,money:money,city:CITYNAME,
+    goal:(typeof mGoal==='function'?mGoal:function(){}),openPlace:openPlace,search:search,criteria:criteria};
+
   /* ── планировщик: «план на вечер» ── */
   function planIntent(s){
     if(!/план|маршрут на|что делать вечером|чем заняться вечером|что поделать/.test(s)) return null;
@@ -776,6 +781,10 @@
       if(typeof placeRoute==='function'&&Number.isFinite(x.p.lat)&&Number.isFinite(x.p.lng)){const r=node('a','m4a-outline','Маршрут');Object.assign(r,{href:placeRoute(x.p),target:'_blank',rel:'noopener'});acts.append(r)}
       info.append(acts);
       li.append(info);
+      if(i<plan.length-1&&window.M4Tools){
+        const dd=window.M4Tools.dist(x.p,plan[i+1].p);
+        if(dd!=null)info.append(node('p','m4a-hop','\u2193 '+window.M4Tools.walkMin(dd)+' мин пешком \u00b7 '+window.M4Tools.fmtDist(dd)));
+      }
       ol.append(li);
       total+=(x.p.budget&&x.p.budget[1])||0;
     });
@@ -785,6 +794,14 @@
     const share=btn('Поделиться планом','m4a-outline');share.addEventListener('click',()=>sharePlan(plan,scenario));
     const redo=btn('Перестроить','m4a-ghost');redo.addEventListener('click',()=>{ai('Перестраиваю.');setTimeout(()=>buildAndShowPlan({scenario},'план на '+scenario),420)});
     row.append(share,redo);
+    if(window.M4Tools){
+      const TT=window.M4Tools;
+      const cal=btn('В календарь','m4a-outline');
+      cal.addEventListener('click',function(){TT.download('meste4ko-plan.ics',TT.ics(plan,CITYNAME),'text/calendar');ai('Календарь сохранён — открой файл, и план встанет в расписание.')});
+      row.append(cal);
+      const ru=TT.routeUrl(plan.map(function(x){return x.p}));
+      if(ru){const wk=node('a','m4a-outline','Пеший маршрут');wk.href=ru;wk.target='_blank';wk.rel='noopener';row.append(wk)}
+    }
     b.append(row);
     down();
   }
