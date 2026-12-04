@@ -1,3 +1,7 @@
+/* Круг: токен приглашения сразу убираем из адресной строки, чтобы он не попал в аналитику */
+(function(){var m=location.hash.match(/^#krug=([A-Za-z0-9_-]{22,64})$/);if(!m)return;
+window.__krugInvite=m[1];try{sessionStorage.setItem('m4.krug.invite',m[1])}catch(e){}
+try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();
 /* Месте4ко · защита от показа в чужой рамке и согласие на куки: Яндекс Метрика грузится только после «Разрешить» */
 (function(){
   if(self!==top && !/^https:\/\/metrika\.yandex\.(ru|com|by|kz)\//i.test(document.referrer)){
