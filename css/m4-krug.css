@@ -149,3 +149,14 @@
 #mobileNav .mnav-krug:active::before{opacity:.34}
 #mobileNav .mnav-krug:hover svg{fill:#C9463B}
 @media (prefers-reduced-motion:reduce){#mobileNav .mnav-krug::before{animation:none}}
+
+#mobileNav .mnav-krug::before,
+#mobileNav .mnav-krug::after{display:none!important;content:none!important}
+#mobileNav .mnav-krug{color:#5FE0CB!important;position:relative;isolation:auto}
+#mobileNav .mnav-krug svg{fill:none!important;stroke:currentColor!important;position:static!important;z-index:auto!important;filter:none!important;transform:none!important;margin:0!important}
+#mobileNav .mnav-krug span{color:#5FE0CB!important;font-size:inherit!important;font-weight:inherit!important;line-height:inherit!important;letter-spacing:inherit!important;position:static!important;z-index:auto!important;white-space:nowrap;transform:none!important}
+#mobileNav .mnav-krug:active{opacity:.75}
+#mobileNav .mnav-krug.on span,
+#mobileNav .mnav-krug[aria-current="page"] span{color:#FFC42C!important}
+#mobileNav .mnav-krug.on svg,
+#mobileNav .mnav-krug[aria-current="page"] svg{color:#FFC42C!important}
