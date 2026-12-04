@@ -141,3 +141,11 @@
 .btn.m4krug.on{border-color:#2FBF71;color:#fff;background:linear-gradient(135deg,#2FBF71,#19B7A5);box-shadow:0 8px 20px -8px rgba(47,191,113,.7)}
 .btn.m4krug:hover{transform:translateY(-2px)}
 @media (max-width:520px){.kca-row{grid-template-columns:1fr}.kca-in{flex-wrap:wrap}.kca-out{width:100%}}
+
+#mobileNav .mnav-krug{position:relative;isolation:isolate}
+#mobileNav .mnav-krug svg{width:23px;height:23px;fill:#0E8577;stroke:none;position:relative;z-index:1;filter:drop-shadow(0 2px 5px rgba(14,133,119,.35))}
+#mobileNav .mnav-krug span{font-weight:800;font-size:10.5px;line-height:1.05;letter-spacing:-.02em;white-space:nowrap;color:#0E8577;position:relative;z-index:1}
+#mobileNav .mnav-krug::before{content:"";position:absolute;top:2px;left:50%;transform:translateX(-50%);width:36px;height:36px;border-radius:50%;background:conic-gradient(from 0deg,#19B7A5,#F26B4F,#FFC42C,#19B7A5);opacity:.18;z-index:0}
+#mobileNav .mnav-krug:active::before{opacity:.34}
+#mobileNav .mnav-krug:hover svg{fill:#C9463B}
+@media (prefers-reduced-motion:reduce){#mobileNav .mnav-krug::before{animation:none}}

@@ -31,7 +31,27 @@ function openKrug(e){
 }
 window.M4KrugNavOpen=openKrug;
 /* K1-END */
+var KRUGICON='<circle cx="12" cy="12" r="7.4"/><circle cx="12" cy="12" r="2.6" fill="#fff"/><circle cx="12" cy="3.2" r="1.7"/><circle cx="20.8" cy="12" r="1.7"/><circle cx="12" cy="20.8" r="1.7"/><circle cx="3.2" cy="12" r="1.7"/>';
+function mobileTab(){
+  var mn=document.getElementById('mobileNav');if(!mn)return;
+  var it=mn.querySelector('[data-nav="krug"]');
+  if(!it){
+    var src=mn.querySelector('[data-nav="map-sec"],[data-nav="map"]');
+    if(src)it=src;
+    else{var any=mn.querySelector('a,button');if(!any)return;it=any.cloneNode(true);mn.appendChild(it)}
+    it.setAttribute('data-nav','krug');
+    if(it.tagName==='A')it.setAttribute('href','#krug');
+    var sp=it.querySelector('span');if(sp)sp.textContent='Круг';else it.textContent='Круг';
+    var sv=it.querySelector('svg');
+    if(sv){sv.setAttribute('viewBox','0 0 24 24');sv.innerHTML=KRUGICON}
+    else{var ns=document.createElementNS('http://www.w3.org/2000/svg','svg');ns.setAttribute('viewBox','0 0 24 24');ns.innerHTML=KRUGICON;it.insertBefore(ns,it.firstChild)}
+    it.classList.add('nav-krug','mnav-krug');
+  }
+  it.classList.add('mnav-krug');
+  if(!it.__krug){it.__krug=1;it.addEventListener('click',openKrug,true)}
+}
 function ensure(){
+  mobileTab();
   var navs=document.querySelectorAll('nav');
   for(var i=0;i<navs.length;i++){
     var els=navs[i].querySelectorAll('a,button');
@@ -39,10 +59,13 @@ function ensure(){
       var el=els[j],tx=(el.textContent||'').trim();
       if(/^Каталог/i.test(tx)&&el.parentNode){el.parentNode.removeChild(el);continue}
       if(/^Карта$/i.test(tx)){
-        el.textContent='Круг';
+        var sp=el.querySelector('span');
+        if(sp)sp.textContent='Круг';else el.textContent='Круг';
         el.setAttribute('data-nav','krug');
         el.classList.add('nav-krug');
         if(el.tagName==='A')el.setAttribute('href','#krug');
+        var sv=el.querySelector('svg');
+        if(sv){sv.setAttribute('viewBox','0 0 24 24');sv.innerHTML=KRUGICON}
       }
       if(el.getAttribute('data-nav')==='krug'&&!el.__krug){
         el.__krug=1;

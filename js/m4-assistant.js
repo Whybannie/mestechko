@@ -128,6 +128,7 @@
     const names={Москва:'москв[а-я]*|мск',Новосибирск:'новосибирск[а-я]*|нск',Красноярск:'красноярск[а-я]*','Санкт-Петербург':'санкт-петербург[а-я]*|питер[а-я]*|спб'};
     return others.find(c=>word(names[c.name]||norm(c.name).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[а-я]*').test(s)) };
   function byName(t){
+    if(window.M4Agent){const hit=window.M4Agent.findPlace(t);if(hit)return hit}
     const s=norm(t).replace(/[«»"]/g,'');
     let best=null,score=0;
     for (const p of pool){
@@ -563,6 +564,10 @@
     }
     const kb=knowledge(t);
     if (kb){ renderKnow(kb); return }
+    if(window.M4Agent&&/(расскажи|придумай|сгенерируй)[^.]{0,24}(про город|историю|что-нибудь новое|новое)/i.test(t)){
+      const st=window.M4Agent.story();
+      if(st){finish(st,['Ещё','Куда пойти сейчас','Что умеешь']);return}
+    }
     const tail=()=>{
     const st=smalltalk(t);
     if (st){ finish(withName(st.say),st.chips,st.places); return }
