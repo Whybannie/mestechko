@@ -1,8 +1,8 @@
 /* Месте4ко · клиент Supabase на чистом fetch. Заполни url и anon в CONFIG. */
 window.M4SB=(function(){
 const CONFIG={
-  url:'ВСТАВЬ_URL_ПРОЕКТА',
-  anon:'ВСТАВЬ_ANON_КЛЮЧ'
+  url:'https://rmbnpdxazkpoxdombipj.supabase.co',
+  anon:'sb_publishable_jOfH6iwAaKIhoJmOR0LfWg_ippGvLFB'
 };
 const SKEY='m4.sb.session';
 let session=null;
