@@ -1,0 +1,14 @@
+[
+  {
+    "name": "brain",
+    "file": "js/vendor/brain.min.js"
+  },
+  {
+    "name": "levenshtein",
+    "file": "js/vendor/levenshtein.js"
+  },
+  {
+    "name": "sentiment",
+    "file": "js/vendor/sentiment.js"
+  }
+]

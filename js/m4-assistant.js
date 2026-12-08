@@ -593,6 +593,14 @@
       if(st){finish(st,['Ещё','Куда пойти сейчас','Что умеешь']);return}
     }
     const tail=()=>{
+    if(window.M4Human){
+      const H=window.M4Human.consult(t,{city:CITYNAME,open:openCount(),total:pool.length,time:cityTime()});
+      if(H){
+        if(H.mood)dlg.setAttribute('data-mood',H.mood);else dlg.removeAttribute('data-mood');
+        finish(H.say,H.chips||['Куда пойти сейчас','Что умеешь']);
+        return;
+      }
+    }
     const st=smalltalk(t);
     if (st){ finish(withName(st.say),st.chips,st.places); return }
     const patch=parse(t);
@@ -677,6 +685,7 @@
     filters={}; offset=0; shown=[]; pending=null; busy=false;
     mem={name:'',likes:{},dislikes:[],mood:'',last:[]};
     if(window.M4Chat)window.M4Chat.reset();
+    if(window.M4Human)window.M4Human.reset();
     if(window.M4Talk)window.M4Talk.reset();
     clearTimeout(idleT); dlg.removeAttribute('data-mood');
     jump.hidden=true; rest();
