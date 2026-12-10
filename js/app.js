@@ -4,7 +4,7 @@ const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 /* Текст и ссылки с чужих серверов (Викисклад) вставляем только как текст и только https-ссылки */
 const escH=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const safeUrl=u=>/^https:\/\/([a-z0-9-]+\.)*(wikimedia\.org|wikipedia\.org)\//i.test(String(u||''))?String(u).replace(/"/g,'%22'):'#';
+const safeUrl=u=>{const s=String(u||'');if(/^(photos|img|brand)\/[A-Za-z0-9._\/-]+$/.test(s))return s;return /^https:\/\/([a-z0-9-]+\.)*(wikimedia\.org|wikipedia\.org)\//i.test(s)?s.replace(/"/g,'%22'):'#';};
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CK=(typeof CITY!=='undefined'&&CITY.slug)?('m4.'+CITY.slug):'m4';
 const EDITOR=(typeof CITY!=='undefined'&&CITY.editor)||'Редакция Месте4ко';
@@ -100,33 +100,7 @@ function coverInner(p,eager){
 /* фильтры */
 function filtered(){
   let list=PLACES.filter(p=>{
-    if(S.q){
-      const q = S.q.toLowerCase().trim();
-      const hay = (p.name+' '+p.lead+' '+p.desc+' '+p.minus+' '+p.addr+' '+p.area+' '+p.cat+' '+p.feat.join(' ')).toLowerCase();
-      
-      // Словарь синонимов
-      const synonyms = {
-        'бар': ['бары', 'клуб', 'клубы', 'паб', 'pub', 'кальян', 'кальянная', 'hookah', 'ночной'],
-        'клуб': ['бары', 'паб', 'кальян', 'кальянная', 'ночной', 'бар'],
-        'кальян': ['бары', 'клуб', 'паб', 'hookah', 'ночной'],
-        'вечер': ['ночь', 'ночной', 'после 22', 'поздно'],
-        'отдохнуть': ['расслабиться', 'тихо', 'спокойно', 'без суеты'],
-        'поесть': ['еда', 'ресторан', 'кафе', 'ужин', 'обед', 'завтрак'],
-        'кофе': ['кофейня', 'капучино', 'латте', 'эспрессо']
-      };
-      
-      let found = hay.includes(q);
-      for (const [key, syns] of Object.entries(synonyms)) {
-        if (q.includes(key) || syns.some(s => q.includes(s))) {
-          if (hay.includes(key) || syns.some(s => hay.includes(s))) {
-            found = true;
-            break;
-          }
-        }
-      }
-      
-      if (!found) return false;
-    }
+    if(S.q){const hay=(p.name+' '+p.lead+' '+p.desc+' '+p.minus+' '+p.addr+' '+p.area+' '+p.cat+' '+p.feat.join(' ')).toLowerCase();if(!hay.includes(S.q.toLowerCase().trim()))return false}
     if(S.tag!=='all'&&!p.tags.includes(S.tag))return false;
     if(S.company!=='any'&&!p.company.includes(S.company))return false;
     if(S.mood!=='any'&&!p.mood.includes(S.mood))return false;
@@ -223,7 +197,7 @@ function renderSources(){
   const shot=PLACES.filter(p=>p.photo).length;
   $('#srcLead').textContent='Снимки из Wikipedia и Wikimedia Commons, свободные лицензии. Найдено '+shot+' из '+PLACES.length+' мест. Остальные снимем сами.';
   $('#srcList').innerHTML=PLACES.map((p,i)=>p.photo&&p.credit?
-    `<li><img class="th" src="${safeUrl(p.photo)}" alt="" loading="lazy" onerror="this.remove()"><div><b>${p.name}</b><span>${escH(p.credit.author)} · ${escH(p.credit.license)}${p.credit.note?' · '+escH(p.credit.note):''}</span><a href="${safeUrl(p.credit.page)}" target="_blank" rel="noopener">Источник</a></div></li>`:
+    `<li><img class="th" src="${safeUrl(p.photo)}" alt="" loading="lazy" onerror="this.remove()"><div><b>${p.name}</b><span>${escH(typeof p.credit==='string'?p.credit:(p.credit.author||''))} · ${escH(typeof p.credit==='object'?(p.credit.license||''):'')}${p.credit.note?' · '+escH(p.credit.note):''}</span><a href="${(p.credit&&typeof p.credit==='object'&&p.credit.page)?safeUrl(p.credit.page):'#'}" target="_blank" rel="noopener">Источник</a></div></li>`:
     `<li><span class="n">${i+1}</span><div><b>${p.name}</b><span>Фото ещё нет</span></div></li>`).join('');
 }
 function saveState(){store.set(CK+'.saved',[...S.saved]);store.set(CK+'.reports',S.reports);$('#savedCount').textContent=S.saved.size}
@@ -296,8 +270,8 @@ function openPlace(id){
   $('#pdTags').innerHTML=[...p.company.map(c=>`<span class="pill b">${COMPANY[c]||c}</span>`),...p.mood.map(m=>`<span class="pill t">${MOOD[m]}</span>`),`<span class="pill ${p.indoor?'o afisha':'o'}">${p.indoor?'Под крышей':'На улице'}</span>`,openBadge(p)].join('');
   $('#pdBudget').textContent=p.budgetText;$('#pdBest').textContent=p.best;$('#pdHours').textContent=p.hoursText;$('#pdFeat').textContent=p.feat.join(', ');
   const st=$('#pdStamp');
-  if(p.draft){st.className='stamp recheck';st.textContent='Черновик'}else if(recheck(p)){st.className='stamp recheck';st.textContent='На проверке'}else if(!p.checked){st.className='stamp recheck';st.textContent='Не проверено'}else{st.className='stamp';st.textContent='Проверено '+fmtDate(p.checked)}
-  $('#pdSrc').innerHTML=p.src+(p.credit?` · <a href="${safeUrl(p.credit.page)}" target="_blank" rel="noopener">фото: ${escH(p.credit.license)}${p.credit.note?' · '+escH(p.credit.note):''}</a>`:'');
+  if(p.draft){st.className='stamp recheck';st.textContent='Черновик'}else if(recheck(p)){st.className='stamp recheck';st.textContent='На проверке'}else if(!p.checked){st.className='stamp recheck';st.textContent='Не проверено'}else if(!p.checked){st.className='stamp recheck';st.textContent='Не проверено'}else{st.className='stamp';st.textContent='Проверено '+fmtDate(p.checked)}
+  const cr=p.credit,crTxt=cr?(typeof cr==='string'?cr:[cr.author,cr.license].filter(Boolean).join(' · ')):'',crPage=(cr&&typeof cr==='object'&&cr.page)?safeUrl(cr.page):'';$('#pdSrc').innerHTML=escH(p.src||'')+(crTxt?' · '+escH(crTxt):'')+(crPage&&crPage!=='#'?' · <a href="'+crPage+'" target="_blank" rel="noopener">источник фото</a>':'');
   var _pr=document.getElementById('pdRoute');if(_pr)_pr.href=placeRoute(p);var _pm=document.getElementById('pdMap');if(_pm)_pm.href=mapUrl(p);pdSave();showDialog($('#placeDlg'));
 }
 function openReport(id){
