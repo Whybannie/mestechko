@@ -99,7 +99,33 @@ function coverInner(p,eager){
 /* фильтры */
 function filtered(){
   let list=PLACES.filter(p=>{
-    if(S.q){const hay=(p.name+' '+p.lead+' '+p.desc+' '+p.minus+' '+p.addr+' '+p.area+' '+p.cat+' '+p.feat.join(' ')).toLowerCase();if(!hay.includes(S.q.toLowerCase().trim()))return false}
+    if(S.q){
+      const q = S.q.toLowerCase().trim();
+      const hay = (p.name+' '+p.lead+' '+p.desc+' '+p.minus+' '+p.addr+' '+p.area+' '+p.cat+' '+p.feat.join(' ')).toLowerCase();
+      
+      // Словарь синонимов
+      const synonyms = {
+        'бар': ['бары', 'клуб', 'клубы', 'паб', 'pub', 'кальян', 'кальянная', 'hookah', 'ночной'],
+        'клуб': ['бары', 'паб', 'кальян', 'кальянная', 'ночной', 'бар'],
+        'кальян': ['бары', 'клуб', 'паб', 'hookah', 'ночной'],
+        'вечер': ['ночь', 'ночной', 'после 22', 'поздно'],
+        'отдохнуть': ['расслабиться', 'тихо', 'спокойно', 'без суеты'],
+        'поесть': ['еда', 'ресторан', 'кафе', 'ужин', 'обед', 'завтрак'],
+        'кофе': ['кофейня', 'капучино', 'латте', 'эспрессо']
+      };
+      
+      let found = hay.includes(q);
+      for (const [key, syns] of Object.entries(synonyms)) {
+        if (q.includes(key) || syns.some(s => q.includes(s))) {
+          if (hay.includes(key) || syns.some(s => hay.includes(s))) {
+            found = true;
+            break;
+          }
+        }
+      }
+      
+      if (!found) return false;
+    }
     if(S.tag!=='all'&&!p.tags.includes(S.tag))return false;
     if(S.company!=='any'&&!p.company.includes(S.company))return false;
     if(S.mood!=='any'&&!p.mood.includes(S.mood))return false;
