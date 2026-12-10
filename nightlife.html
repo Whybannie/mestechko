@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Проверка ночных мест — Месте4ко</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Golos+Text:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#193F3A;--mut:#6E827C;--teal:#0E8577;--coral:#C9463B;--paper:#FFF6E9;--line:#E0CDB4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Golos Text",system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 18px 80px}
+h1{font-family:Lora,serif;font-size:32px;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 18px}
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);padding:12px 0;border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.bar b{font-family:Lora,serif;font-size:18px}
+button{font:inherit;font-weight:700;border-radius:12px;padding:10px 16px;border:1px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer}
+button.ghost{background:#fff;color:var(--teal)}
+button:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font:inherit;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:64px;resize:vertical}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.card.ok{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,133,119,.12)}
+.head{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin-bottom:10px}
+.head h3{font-family:Lora,serif;font-size:20px;margin:0}
+.pill{font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px;background:#FDECE8;color:var(--coral)}
+.pill.cat{background:#E6F5F2;color:var(--teal)}
+.meta{font-size:13px;color:var(--mut);margin-bottom:12px}
+.meta a{color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+label{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.full{grid-column:1/-1}
+.check{display:flex;align-items:center;gap:9px;margin-top:12px;font-weight:700}
+.check input{width:20px;height:20px}
+.warn{background:#FFF3D9;border:1px solid #F0D9A8;border-radius:12px;padding:12px 14px;font-size:13.5px;margin-bottom:16px}
+.count{margin-left:auto;font-weight:800;color:var(--teal)}
+</style></head><body><div class="wrap">
+<h1>Ночные места · проверка</h1>
+<p class="sub">Кандидаты из OpenStreetMap. Публиковать можно только после личного визита: нужен честный минус, бюджет и дата проверки.</p>
+<div class="warn">Все заведение 18+. Данные OSM распространяются по ODbL — на сайте обязательна подпись «© участники OpenStreetMap». Координаты и адреса из OSM могут быть устаревшими: сверяй на месте.</div>
+<div class="bar">
+  <b id="stat">Загрузка…</b>
+  <select id="fCat"><option value="">Все категории</option><option>Бары</option><option>Клубы</option><option>Кальянные</option></select>
+  <select id="fState"><option value="">Все</option><option value="todo">Не проверены</option><option value="done">Проверены</option></select>
+  <button id="dl" disabled>Скачать data-night.js</button>
+  <span class="count" id="cnt"></span>
+</div>
+<div id="list"></div>
+</div>
+<script>
+let DATA = [];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+fetch('data/nightlife-candidates.json').then(r => r.json()).then(j => { DATA = j; render(); })
+  .catch(() => { $('stat').textContent = 'Нет файла data/nightlife-candidates.json — запусти collect-nightlife.mjs'; });
+
+function ready(p){ return !!(p.minus && p.minus.trim() && p.budgetText && p.budgetText.trim() && p.checked && p.lead && p.lead.trim()); }
+
+function render(){
+  const cat = $('fCat').value, st = $('fState').value;
+  const rows = DATA.filter(p => (!cat || p.cat === cat) && (!st || (st === 'done') === ready(p)));
+  $('stat').textContent = 'Всего ' + DATA.length + ' · готово к публикации ' + DATA.filter(ready).length;
+  $('cnt').textContent = 'показано ' + rows.length;
+  $('dl').disabled = DATA.filter(ready).length === 0;
+  $('list').innerHTML = rows.map(p => {
+    const i = DATA.indexOf(p);
+    const map = 'https://yandex.ru/maps/?text=' + encodeURIComponent(p.name + ' Новосибирск');
+    const osm = 'https://www.openstreetmap.org/' + p.osm;
+    return '<div class="card' + (ready(p) ? ' ok' : '') + '" data-i="' + i + '">' +
+      '<div class="head"><h3>' + esc(p.name) + '</h3><span class="pill cat">' + esc(p.cat) + '</span><span class="pill">18+</span>' +
+      (ready(p) ? '<span class="pill cat">готово</span>' : '<span class="pill">черновик</span>') + '</div>' +
+      '<div class="meta">' + (p.addr ? esc(p.addr) + ' · ' : 'адрес не указан · ') +
+      (p.hoursText ? esc(p.hoursText) + ' · ' : 'график не указан · ') +
+      '<a href="' + map + '" target="_blank" rel="noopener">карта</a> · <a href="' + osm + '" target="_blank" rel="noopener">OSM</a>' +
+      (p.site ? ' · <a href="' + esc(p.site) + '" target="_blank" rel="noopener">сайт</a>' : '') +
+      (p.phone ? ' · ' + esc(p.phone) : '') + '</div>' +
+      '<div class="grid">' +
+      '<div class="full"><label>Короткая строка (lead)</label><input data-f="lead" value="' + esc(p.lead) + '" placeholder="Чем место берёт: музыка, коктейли, вид"></div>' +
+      '<div class="full"><label>Честный минус — обязательно</label><textarea data-f="minus" placeholder="Что реально мешает: шум, очередь, дорого, душно">' + esc(p.minus) + '</textarea></div>' +
+      '<div><label>Бюджет</label><input data-f="budgetText" value="' + esc(p.budgetText) + '" placeholder="500–1500 ₽"></div>' +
+      '<div><label>Лучшее время</label><input data-f="best" value="' + esc(p.best) + '" placeholder="Пт после 23:00"></div>' +
+      '<div><label>График</label><input data-f="hoursText" value="' + esc(p.hoursText) + '" placeholder="18:00–02:00"></div>' +
+      '<div><label>Район</label><input data-f="area" value="' + esc(p.area) + '" placeholder="Центральный"></div>' +
+      '<div><label>Дата проверки</label><input type="date" data-f="checked" value="' + esc(p.checked || '') + '"></div>' +
+      '<div><label>Категория</label><select data-f="cat"><option' + (p.cat==='Бары'?' selected':'') + '>Бары</option><option' + (p.cat==='Клубы'?' selected':'') + '>Клубы</option><option' + (p.cat==='Кальянные'?' selected':'') + '>Кальянные</option></select></div>' +
+      '<div class="full"><label>Описание</label><textarea data-f="desc" placeholder="Что внутри, как попасть, что брать">' + esc(p.desc) + '</textarea></div>' +
+      '</div>' +
+      '<div class="check"><input type="checkbox" data-f="verified"' + (p.verified ? ' checked' : '') + '><span>Был лично, данные сверены на месте</span></div>' +
+      '</div>';
+  }).join('');
+}
+
+document.addEventListener('input', e => {
+  const card = e.target.closest('.card'); if (!card) return;
+  const f = e.target.dataset.f; if (!f) return;
+  const p = DATA[+card.dataset.i];
+  p[f] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+  card.classList.toggle('ok', ready(p));
+  $('stat').textContent = 'Всего ' + DATA.length + ' · готово к публикации ' + DATA.filter(ready).length;
+  $('dl').disabled = DATA.filter(ready).length === 0;
+});
+$('fCat').onchange = render;
+$('fState').onchange = render;
+
+$('dl').onclick = () => {
+  const ok = DATA.filter(p => ready(p) && p.verified).map(p => ({
+    id: p.id, name: p.name, cat: p.cat, shape: 'place', area: p.area, tags: p.tags,
+    company: p.company, mood: p.mood, indoor: true, adult: true, draft: false,
+    lead: p.lead, desc: p.desc, minus: p.minus, budget: null, budgetText: p.budgetText,
+    best: p.best, feat: p.feat, hours: null, hoursText: p.hoursText, addr: p.addr,
+    lat: p.lat, lng: p.lng, checked: p.checked, src: '© участники OpenStreetMap'
+  }));
+  if (!ok.length) { alert('Отметь «Был лично» хотя бы у одного места и заполни минус, бюджет, lead и дату.'); return; }
+  const js = '/* Месте4ко · ночные места, проверены редакцией. Источник координат: OpenStreetMap (ODbL). */\n' +
+    '(function(){\n' +
+    'if(typeof PLACES==="undefined")return;\n' +
+    'if(typeof CAT!=="undefined"){Object.assign(CAT,{"Бары":{c:"#9A5F0E",i:"🍺"},"Клубы":{c:"#A3366B",i:"🎧"},"Кальянные":{c:"#5A4AA6",i:"💨"}});}\n' +
+    'var ADD=' + JSON.stringify(ok, null, 1) + ';\n' +
+    'var have={};PLACES.forEach(function(p){have[p.id]=1});\n' +
+    'ADD.forEach(function(p){if(!have[p.id])PLACES.push(p)});\n' +
+    'if(typeof window!=="undefined")window.M4_ADULT=1;\n' +
+    '})();\n';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([js], { type: 'text/javascript' }));
+  a.download = 'data-night.js';
+  a.click();
+  alert('Скачан data-night.js — положи его в js/ и подключи после data.js. Проверено мест: ' + ok.length);
+};
+</script></body></html>

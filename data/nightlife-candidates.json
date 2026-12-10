@@ -1,0 +1,6856 @@
+[
+  {
+    "id": "113-55223",
+    "name": "113",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 55.034317,
+    "lng": 82.916588,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/6442055223",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "24-gradusa-17296",
+    "name": "24 градуса",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Su 00:00-07:00,18:00-24:00",
+    "addr": "",
+    "lat": 55.03808,
+    "lng": 82.933106,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/6602017296",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "2r-32425",
+    "name": "2R",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 55.013058,
+    "lng": 82.953767,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/6555332425",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "avstriyskaya-pivovarnya-89827",
+    "name": "Австрийская пивоварня",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 55.063843,
+    "lng": 82.924511,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/9852089827",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "alkopolis-24-machete-27069",
+    "name": "Алкополис 24 & Мачете",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+",
+      "Wi-Fi",
+      "есть кухня"
+    ],
+    "hours": null,
+    "hoursText": "24/7",
+    "addr": "",
+    "lat": 55.013656,
+    "lng": 82.952363,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/11853327069",
+    "phone": "+79913781591",
+    "site": "http://alcopolis24.ru",
+    "cuisine": "chicken;friture;local",
+    "smoke": ""
+  },
+  {
+    "id": "alkopolis-24-machete-28969",
+    "name": "Алкополис 24 & Мачете",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+",
+      "Wi-Fi",
+      "есть кухня"
+    ],
+    "hours": null,
+    "hoursText": "24/7",
+    "addr": "",
+    "lat": 54.986719,
+    "lng": 82.852269,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/11853328969",
+    "phone": "+79830039917",
+    "site": "http://alcopolis24.ru",
+    "cuisine": "chicken;friture;local",
+    "smoke": ""
+  },
+  {
+    "id": "angar-99314",
+    "name": "Ангар",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 55.031411,
+    "lng": 82.914894,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/671899314",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "art-p-a-b-69023",
+    "name": "Арт П.А.Б",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+",
+      "Wi-Fi"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "улица Терешковой, 12А",
+    "lat": 54.841744,
+    "lng": 83.103451,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/639169023",
+    "phone": "+7 383 2910450",
+    "site": "https://artpub.club/",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "bar-duck-15830",
+    "name": "Бар Duck",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 55.002745,
+    "lng": 83.0216,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/2048015830",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "barok-gril-bar-28987",
+    "name": "Барок гриль-бар",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Su 12:00-24:00",
+    "addr": "",
+    "lat": 55.050092,
+    "lng": 82.889948,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/7606328987",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "bayazet-40672",
+    "name": "Баязет",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 54.989374,
+    "lng": 82.914321,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/702440672",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "birmag-51986",
+    "name": "БирМаг",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 54.982461,
+    "lng": 82.892047,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/517351986",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "bochka-10719",
+    "name": "Бочка",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 55.034346,
+    "lng": 82.917563,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/1762010719",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "brodyachaya-sobaka-00387",
+    "name": "Бродячая Собака",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "Каменская улица, 32",
+    "lat": 55.02996,
+    "lng": 82.928921,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/13120600387",
+    "phone": "+7 (383) 218-80-70",
+    "site": "www.sobaka.su",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "bufet-1-52589",
+    "name": "Буфет №1",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+",
+      "есть кухня"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "улица Ленина, 6",
+    "lat": 55.029781,
+    "lng": 82.915759,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/4500552589",
+    "phone": "",
+    "site": "",
+    "cuisine": "russian",
+    "smoke": ""
+  },
+  {
+    "id": "vrozliv-09520",
+    "name": "Врозлив",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "24/7",
+    "addr": "",
+    "lat": 55.043047,
+    "lng": 82.905978,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/6443609520",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "gorodok-09296",
+    "name": "Городок",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 55.159528,
+    "lng": 82.960109,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/1778909296",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "dva-tovarischa-99466",
+    "name": "Два товарища",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Fr-Sa 14:00-02:00; Tu-Th,Su 14:00-23:00",
+    "addr": "Красноярская улица, 34",
+    "lat": 55.039448,
+    "lng": 82.902425,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/957899466",
+    "phone": "+7 951 3677765",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "dom-rm-97106",
+    "name": "Дом Rm",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Fr 11:00-01:00, Sa-Su 17:00-01:00; Mo-Th 11:00-22:00",
+    "addr": "Каменская улица, 55",
+    "lat": 55.048729,
+    "lng": 82.922914,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/11482397106",
+    "phone": "+7 383 2866866",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "emkost-18472",
+    "name": "Ёмкость",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "24/7",
+    "addr": "",
+    "lat": 55.056883,
+    "lng": 82.937367,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/9819018472",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "isterika-bar-55857",
+    "name": "Истерика бар",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "проспект Димитрова, 7",
+    "lat": 55.034708,
+    "lng": 82.911737,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/13114355857",
+    "phone": "+7 (913) 706-08-86",
+    "site": "https://isterikansk.ru",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "yohoho-55270",
+    "name": "Йохохо",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Fr 12:00-24:00; Sa,Su 00:00-02:00,12:00-24:00",
+    "addr": "",
+    "lat": 55.036701,
+    "lng": 82.917382,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/6442055270",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "yohoho-41497",
+    "name": "ЙоХоХо",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Th 16:00-24:00, Fr 16:00-02:00, Sa,Su 12:00-02:00",
+    "addr": "",
+    "lat": 54.990479,
+    "lng": 82.902665,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/6474541497",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "kak-budto-by-bruklin-74654",
+    "name": "Как будто бы Бруклин",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Fr-Sa 22:00-06:00; Mo-Th,Su 22:00-04:00",
+    "addr": "",
+    "lat": 55.023427,
+    "lng": 82.925993,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/11747574654",
+    "phone": "+7 960 7880001;+7 962 8000084",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "kalinkino-33721",
+    "name": "Калинкино",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Fr 08:30-18:00; Sa 09:00-15:00",
+    "addr": "",
+    "lat": 55.053533,
+    "lng": 82.913269,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/5375033721",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "kalinkino-74583",
+    "name": "Калинкино",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Fr 10:00-22:00; Sa,Su 09:00-22:00",
+    "addr": "",
+    "lat": 55.109915,
+    "lng": 82.940573,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/6448174583",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "kapkan-01812",
+    "name": "Капкан",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "улица Вахтангова, 5Б",
+    "lat": 54.854188,
+    "lng": 83.054223,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "way/54601812",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "karasik-94843",
+    "name": "Карасик",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Fr 09:00-21:00; Sa-Su 09:00-20:00",
+    "addr": "Ионосферная улица, 1 к5",
+    "lat": 54.848329,
+    "lng": 83.121248,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "way/223894843",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "kvak-45233",
+    "name": "Квак",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Fr-Sa 16:00-02:00; Mo-Th,Su 16:00-00:00",
+    "addr": "",
+    "lat": 55.015896,
+    "lng": 82.944841,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/11155945233",
+    "phone": "+7 961 2151015",
+    "site": "https://kwak-bar.vsite.biz/",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "kega-17397",
+    "name": "Кега",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 55.097968,
+    "lng": 82.935461,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/6462517397",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "keln-25939",
+    "name": "Кёльн",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+",
+      "есть кухня"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 54.833751,
+    "lng": 83.10326,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/3285525939",
+    "phone": "",
+    "site": "",
+    "cuisine": "international",
+    "smoke": ""
+  },
+  {
+    "id": "klassnyy-bar-chaso-pustoy-22501",
+    "name": "Классный бар часо пустой",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "Советская улица, 35",
+    "lat": 55.02975,
+    "lng": 82.915476,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/14000522501",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "klever-94170",
+    "name": "Клевер",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 54.9445,
+    "lng": 83.002817,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/11869694170",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "krepost-38997",
+    "name": "Крепость",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Su 00:00-03:00,10:00-24:00",
+    "addr": "Рельсовая улица, 5/2",
+    "lat": 55.055335,
+    "lng": 82.923,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "way/208238997",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "kruzhali-84901",
+    "name": "Кружали",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Fr-Sa 16:00-02:00; Mo-Th,Su 16:00-00:00",
+    "addr": "",
+    "lat": 55.03344,
+    "lng": 82.920545,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/10976284901",
+    "phone": "+7 923 2390371",
+    "site": "https://book.guestme.ru/10733301",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "loft-prostranstvo-u-nikolaya-14478",
+    "name": "Лофт-пространство «У Николая»",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "Серебренниковская улица, 23",
+    "lat": 55.023483,
+    "lng": 82.925982,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/13120614478",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "magazin-razlivnyh-napitkov-retro-92480",
+    "name": "Магазин разливных напитков \"Ретро\"",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "09:00-22:00",
+    "addr": "",
+    "lat": 54.92417,
+    "lng": 83.080408,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/14366392480",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "mednyy-velikan-77823",
+    "name": "Медный великан",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Su 09:00-22:00",
+    "addr": "",
+    "lat": 55.064844,
+    "lng": 82.901677,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/5487777823",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "mednyy-taz-19101",
+    "name": "Медный таз",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Su-Th 15:00-00:00; Fr-Sa 15:00-02:00",
+    "addr": "Красный проспект, 59",
+    "lat": 55.040347,
+    "lng": 82.916967,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/14381719101",
+    "phone": "",
+    "site": "https://t.me/mednijtaznsk",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "mezhdurechenskiy-razliv-67869",
+    "name": "Междуреченский разлив",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Su 09:00-22:00",
+    "addr": "",
+    "lat": 55.071754,
+    "lng": 82.971653,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/12032067869",
+    "phone": "+79232404100",
+    "site": "http://mypivo.ru",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "myunhenskiy-dvorik-13985",
+    "name": "Мюнхенский дворик",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Su 00:00-01:00,12:00-24:00; Fr,Sa 00:00-02:00,12:00-24:00",
+    "addr": "",
+    "lat": 55.043522,
+    "lng": 82.913011,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/5867613985",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "nemetskiy-bar-99943",
+    "name": "Немецкий Бар",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Su 12:00-00:00",
+    "addr": "",
+    "lat": 55.036271,
+    "lng": 82.91763,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/1869499943",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "neyaetopredlozhil-66918",
+    "name": "Неяэтопредложил",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Fr 17:00-24:00; Sa,Su 00:00-02:00,17:00-24:00",
+    "addr": "",
+    "lat": 55.023888,
+    "lng": 82.923887,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/13726066918",
+    "phone": "+7 923 1913883",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "novosibirskiy-dom-dzhaza-09057",
+    "name": "Новосибирский Дом джаза",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "Вокзальная магистраль, 16",
+    "lat": 55.03156,
+    "lng": 82.914373,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/13120609057",
+    "phone": "+7 (952) 910-09-75",
+    "site": "www.misty.club",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "pivnoy-dvorik-80811",
+    "name": "Пивной дворик",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Su 09:00-22:00",
+    "addr": "",
+    "lat": 55.082203,
+    "lng": 82.887821,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/9886680811",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "pivo-da-pivo-20878",
+    "name": "Пиво да пиво",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer",
+      "craft"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "09:00-22:00",
+    "addr": "улица Героев Труда, 18/1",
+    "lat": 54.866334,
+    "lng": 83.080993,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/9632720878",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "pivo-da-ryba-72768",
+    "name": "Пиво да рыба",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "10:00-01:00",
+    "addr": "",
+    "lat": 55.05695,
+    "lng": 82.905208,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/1280172768",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "pivo-pey-30353",
+    "name": "Пиво пей",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 55.019208,
+    "lng": 83.019934,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/4945930353",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "pivopey-78981",
+    "name": "ПивоПей",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Th 09:00-24:00, Fr,Sa 09:00-01:00, Su 09:00-24:00",
+    "addr": "",
+    "lat": 55.066209,
+    "lng": 82.936273,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/1754878981",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "pilpomer-53453",
+    "name": "Пилпомер",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "Ядринцевская улица, 18",
+    "lat": 55.032669,
+    "lng": 82.924143,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/13120653453",
+    "phone": "",
+    "site": "https://www.instagram.com/pilpomer.music/",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "pryanik-71889",
+    "name": "Пряник",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+",
+      "есть кухня"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Su 19:00-06:00",
+    "addr": "",
+    "lat": 55.02797,
+    "lng": 82.927208,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/4587971889",
+    "phone": "+73832778881",
+    "site": "http://pryanik.club",
+    "cuisine": "friture;chicken;burger;greek;grill;ice_cream;coffee_shop;international;tea",
+    "smoke": ""
+  },
+  {
+    "id": "pryanik-karaoke-bar-10290",
+    "name": "Пряник караоке бар",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Su 19:00-06:00",
+    "addr": "",
+    "lat": 55.027977,
+    "lng": 82.927203,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/4645410290",
+    "phone": "+73832778881",
+    "site": "http://pryanik.club",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "razlivnoe-pivo-52566",
+    "name": "Разливное Пиво",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "Старое шоссе, 74А",
+    "lat": 54.925101,
+    "lng": 83.075168,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "way/96052566",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "respublika-96417",
+    "name": "Республика",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Th 11:00-01:00; Sa 12:00-04:00; Su 12:00-01:00; Fr 11:00-04:00",
+    "addr": "",
+    "lat": 55.060738,
+    "lng": 82.912955,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/9830896417",
+    "phone": "+7 383 227-90-50",
+    "site": "https://www.respublica.bar/",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "ruki-vverh-bar-10742",
+    "name": "Руки ВВерх! Бар",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "Красный проспект, 37",
+    "lat": 55.03437,
+    "lng": 82.918788,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/1762010742",
+    "phone": "+7 (383) 205-66-03",
+    "site": "https://nsk.rvbar.ru/",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "ryumki-75885",
+    "name": "Рюмки",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Fr-Sa 12:00-02:00; Mo-Th,Su 12:00-00:00",
+    "addr": "Народная улица, 1",
+    "lat": 55.06331,
+    "lng": 82.936074,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/5843875885",
+    "phone": "+7 993 0232032",
+    "site": "https://ryumkyybar.ru/",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "ryumochnaya-17979",
+    "name": "Рюмочная",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 55.065285,
+    "lng": 82.928112,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/9868417979",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "selo-razdolnoe-povorot-k-tets5-26884",
+    "name": "село Раздольное - поворот к ТЭЦ5",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 55.05097,
+    "lng": 83.128583,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/445226884",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "serp-i-molot-99254",
+    "name": "Серп и Молот",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 55.029735,
+    "lng": 82.915282,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/1779699254",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "solenyy-arbuz-73600",
+    "name": "Солёный Арбуз",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "Выборная улица, 118/1",
+    "lat": 54.999077,
+    "lng": 83.008344,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "way/89573600",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "tri-zhelaniya-70040",
+    "name": "три желания",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "09:00-22:00",
+    "addr": "улица Чаплыгина, 23",
+    "lat": 55.025211,
+    "lng": 82.911661,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/4711870040",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "u-pirata-63702",
+    "name": "У пирата",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "24/7",
+    "addr": "",
+    "lat": 55.03943,
+    "lng": 82.910074,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/6639663702",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "u-pirata-40579",
+    "name": "У Пирата",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 55.050183,
+    "lng": 82.888409,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/2518740579",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "ugolok-svyatogo-patrika-99253",
+    "name": "Уголок Святого Патрика",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 55.029759,
+    "lng": 82.915592,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/1779699253",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "ulitsy-32897",
+    "name": "Улицы",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Fr-Sa 16:00-04:00; Mo-Th,Su 16:00-02:00",
+    "addr": "",
+    "lat": 55.029819,
+    "lng": 82.912893,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/11747632897",
+    "phone": "+7 913 0178825",
+    "site": "https://taplink.cc/streets_bar_nsk",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "uho-medved-67989",
+    "name": "Ухо&медведь",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Fr-Sa 19:00-08:00; Mo-Th,Su 20:00-04:00",
+    "addr": "",
+    "lat": 55.028988,
+    "lng": 82.916334,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/11222267989",
+    "phone": "+7 383 2928901",
+    "site": "https://denisivanov.ru/concepts/uho-medved/",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "uzdechka-25387",
+    "name": "Уzдечка",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "улица Крылова, 26",
+    "lat": 55.040441,
+    "lng": 82.924932,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/13120525387",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "feniks-80148",
+    "name": "Феникс",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 55.050849,
+    "lng": 82.965262,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/5458080148",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "feniks-75926",
+    "name": "Феникс",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer",
+      "craft"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+",
+      "навынос"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Su 10:00-22:00",
+    "addr": "",
+    "lat": 55.064569,
+    "lng": 82.926283,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/6418275926",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "furgon-39614",
+    "name": "Фургон",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 54.984677,
+    "lng": 82.894374,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/386039614",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "herbs-64005",
+    "name": "Хёрбс",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "14:00-00:00",
+    "addr": "Ионосферная улица, 1 к. 2",
+    "lat": 54.848618,
+    "lng": 83.120916,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "way/1547464005",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "hmeli-sideli-09086",
+    "name": "Хмели-Сидели",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "улица Дуси Ковальчук, 18 к1",
+    "lat": 55.050063,
+    "lng": 82.890009,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/13120609086",
+    "phone": "+7 (383) 381-18-11",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "hmelnaya-bochka-85448",
+    "name": "Хмельная бочка",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Su 09:00-24:00",
+    "addr": "",
+    "lat": 55.003317,
+    "lng": 83.019024,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/6491485448",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "hmelnoy-lar-78791",
+    "name": "Хмельной Ларь",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "24/7",
+    "addr": "Железнодорожная улица, 6/3",
+    "lat": 55.044041,
+    "lng": 82.897156,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "way/52078791",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "hyugge-84851",
+    "name": "Хюгге",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Th 12:00-00:00, Fr 12:00-01:00, Sa 11:00-01:00, Su 11:00-00:00",
+    "addr": "",
+    "lat": 55.037417,
+    "lng": 82.913303,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/10976284851",
+    "phone": "+7 913 7835124",
+    "site": "https://www.hyggewine.ru/",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "shashlykoff-80032",
+    "name": "Шашлыкофф",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 55.037381,
+    "lng": 82.976374,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/5458080032",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "shults-99934",
+    "name": "Шульц",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Fr 12:00-24:00; Sa,Su 14:00-24:00",
+    "addr": "",
+    "lat": 55.031998,
+    "lng": 82.916177,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/1869499934",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "yachmennyy-solod-08013",
+    "name": "Ячменный Солод",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "24/7",
+    "addr": "",
+    "lat": 55.125337,
+    "lng": 82.902368,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/6432908013",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "barbara-zhdet-70930",
+    "name": "Barbara Ждёт",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+",
+      "Wi-Fi"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Th 16:00-24:00; Fr 16:00-02:00; Sa 12:00-02:00; Su 12:00-24:00",
+    "addr": "",
+    "lat": 54.98214,
+    "lng": 82.897708,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/6570570930",
+    "phone": "+7 383 2052007",
+    "site": "https://mirotels.ru/restaurants/barbara-zhdyet-bottle-shop-taproom/",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "barbara-bus-70973",
+    "name": "Barbara Bus",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Th,Su 17:00-01:00; Fr-Sa 17:00-03:00",
+    "addr": "",
+    "lat": 55.022899,
+    "lng": 82.9229,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/10066670973",
+    "phone": "+7 999 4514665",
+    "site": "https://gusi.rest",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "beefy-64390",
+    "name": "Beefy",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+",
+      "Wi-Fi",
+      "есть кухня"
+    ],
+    "hours": null,
+    "hoursText": "Fr-Sa 12:00-02:00; Mo-Th,Su 12:00-24:00",
+    "addr": "",
+    "lat": 55.03664,
+    "lng": 82.917063,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/4599364390",
+    "phone": "+7 983 3048262",
+    "site": "https://beefymeatbar.ru/",
+    "cuisine": "american;barbecue;burger;chicken;coffee_shop;fish_and_chips;friture;grill;steak_house",
+    "smoke": ""
+  },
+  {
+    "id": "beer-mag-33663",
+    "name": "Beer Mag",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 55.031487,
+    "lng": 82.914457,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/1779733663",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "beer-mood-08875",
+    "name": "Beer Mood",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Su 00:00-02:00,12:00-24:00",
+    "addr": "",
+    "lat": 55.061459,
+    "lng": 82.904179,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/6514608875",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "beer-nsk-96586",
+    "name": "Beer NSK",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Su 10:00-24:00",
+    "addr": "",
+    "lat": 55.057446,
+    "lng": 82.919417,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/4526296586",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "beer-team-89298",
+    "name": "Beer Team",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "24/7",
+    "addr": "",
+    "lat": 55.110192,
+    "lng": 82.928326,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/6452389298",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "beerloga-81970",
+    "name": "Beerлога",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 54.989506,
+    "lng": 82.900312,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/620781970",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "beerloga-43529",
+    "name": "BeerLoga",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Su 00:00-02:45,10:00-24:00",
+    "addr": "",
+    "lat": 55.04594,
+    "lng": 82.92063,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/6636543529",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "bigsby-38473",
+    "name": "Bigsby",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Fr 18:00-2:00; Mo-Th 18:00-01:00; Sa 12:00-2:00; Su 12:00-1:00",
+    "addr": "",
+    "lat": 54.840841,
+    "lng": 83.092732,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/11142738473",
+    "phone": "+7 961 2278477",
+    "site": "https://friendsorchestra.ru/bigsby",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "cernovar-43530",
+    "name": "Cernovar",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 55.046088,
+    "lng": 82.920608,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/6636543530",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "cerveza-85451",
+    "name": "Cerveza",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 55.003104,
+    "lng": 83.019164,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/6491485451",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "clever-irish-pub-83463",
+    "name": "Clever Irish Pub",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Su 12:00-03:00",
+    "addr": "Морской проспект, 54",
+    "lat": 54.835313,
+    "lng": 83.097651,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/1752283463",
+    "phone": "+7 383 3311431",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "co-mein-41792",
+    "name": "Co.Mein",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+",
+      "Wi-Fi"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Th,Su 14:00-02:00; Fr-Sa 14:00-03:00",
+    "addr": "улица Ильича, 21",
+    "lat": 54.842646,
+    "lng": 83.094864,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/6474541792",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "cook-quiche-17731",
+    "name": "Cook & Quiche",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "PH,Mo-Su 18:00-24:00",
+    "addr": "",
+    "lat": 54.868606,
+    "lng": 83.091577,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/3285517731",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "dj-bar-48733",
+    "name": "DJ-бар",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 55.029064,
+    "lng": 82.912483,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/1779648733",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "dubai-74373",
+    "name": "Dubai",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 55.000577,
+    "lng": 83.01115,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/6497074373",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "fri-bar-47411",
+    "name": "Fri Bar",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "Разъездная улица, 16",
+    "lat": 54.869664,
+    "lng": 83.078703,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/9763247411",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "friends-73688",
+    "name": "Friends",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Fr-Sa 18:00-05:00; Mo-Th,Su 18:00-03:00",
+    "addr": "",
+    "lat": 55.02301,
+    "lng": 82.922871,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/11594073688",
+    "phone": "+7 383 2092061",
+    "site": "https://friendsorchestra.ru/friendsbar",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "friends-above-73691",
+    "name": "Friends Above",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Fr-Sa 16:00-04:00; Mo-Th,Su 16:00-02:00",
+    "addr": "",
+    "lat": 55.023291,
+    "lng": 82.922798,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/11594073691",
+    "phone": "+7 383 2990322",
+    "site": "https://friendsorchestra.ru/friends_above",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "gg-26092",
+    "name": "Gg",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Su 18:00-23:30",
+    "addr": "",
+    "lat": 55.026242,
+    "lng": 82.920728,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/10976226092",
+    "phone": "+7 913 9241956",
+    "site": "https://gg-bar.ru",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "golden-thompson-47720",
+    "name": "Golden Thompson",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "улица Крылова, 31",
+    "lat": 55.041398,
+    "lng": 82.929311,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/13120547720",
+    "phone": "+7 (968) 173-43-01",
+    "site": "Goldenthompson.com",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "hammersmith-bros-73692",
+    "name": "Hammersmith&bros",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Fr 17:00-01:00, Sa-Su 12:00-01:00",
+    "addr": "",
+    "lat": 55.034185,
+    "lng": 82.918885,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/11594073692",
+    "phone": "+7 913 2068033",
+    "site": "https://friendsorchestra.ru/hammersmith_and_bros",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "harat-s-pub-70445",
+    "name": "HARAT'S PUB",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Fr 00:00-02:00,12:00-24:00; Sa,Su 00:00-06:00,12:00-24:00",
+    "addr": "Советская улица, 18",
+    "lat": 55.03044,
+    "lng": 82.916567,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/1779770445",
+    "phone": "+7 (383) 304-74-40",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "harat-s-pub-95198",
+    "name": "Harat`s pub",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Fr-Sa 12:00-06:00; Mo-Th,Su 12:00-02:00",
+    "addr": "",
+    "lat": 55.030248,
+    "lng": 82.916629,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/11873795198",
+    "phone": "+7 383 3047440",
+    "site": "https://novosibirsk.harats.com",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "hartman-32563",
+    "name": "Hartman",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 55.031785,
+    "lng": 82.926787,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/9810432563",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "jam-s-pub-44551",
+    "name": "Jam's Pub",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 55.033009,
+    "lng": 82.924264,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/1295744551",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "jaws-spot-41791",
+    "name": "Jaws Spot",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+",
+      "Wi-Fi"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 55.026925,
+    "lng": 82.91923,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/6474541791",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "killfish-89358",
+    "name": "Killfish",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "Красный проспект, 29/1",
+    "lat": 55.031843,
+    "lng": 82.919409,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/2588989358",
+    "phone": "",
+    "site": "https://killfish.ru/",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "kruger-haus-90582",
+    "name": "Kruger Haus",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Su 09:00-22:00",
+    "addr": "",
+    "lat": 55.068581,
+    "lng": 82.93933,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/1726190582",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "las-almas-78442",
+    "name": "Las Almas",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Fr-Sa 14:00-03:00; Mo-Th,Su 14:00-01:00",
+    "addr": "Каменская улица, 23",
+    "lat": 55.032381,
+    "lng": 82.927651,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/10802078442",
+    "phone": "+73832990434",
+    "site": "",
+    "cuisine": "",
+    "smoke": "dedicated"
+  },
+  {
+    "id": "meaty-85809",
+    "name": "Meaty",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Fr-Sa 12:00-01:00; Mo-Th,Su 12:00-23:30",
+    "addr": "",
+    "lat": 55.030556,
+    "lng": 82.932331,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/10976285809",
+    "phone": "+7 923 2255335",
+    "site": "https://meatybar.ru/",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "nobody-knows-i-suppose-73687",
+    "name": "Nobody knows I suppose",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "We-Sa 20:00-03:00",
+    "addr": "",
+    "lat": 55.022656,
+    "lng": 82.922927,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/11594073687",
+    "phone": "+7 913 9082944",
+    "site": "https://friendsorchestra.ru/nkis",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "nordruna-62467",
+    "name": "Nordruna",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "улица Ленина, 12",
+    "lat": 55.029868,
+    "lng": 82.912954,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/13120562467",
+    "phone": "+7 (913) 200-05-10",
+    "site": "https://nordruna.com",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "pallet-71628",
+    "name": "Pallet",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "улица Гнесиных, 10/1",
+    "lat": 54.870338,
+    "lng": 83.08771,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/5198571628",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "pan-mor-z-23671",
+    "name": "Pan Moróz",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Su 12:00-24:00",
+    "addr": "",
+    "lat": 55.054579,
+    "lng": 82.925986,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/6466823671",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "people-s-51585",
+    "name": "People's",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 54.982534,
+    "lng": 82.892219,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/517351585",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "people-s-99313",
+    "name": "People's",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 55.03157,
+    "lng": 82.914077,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/671899313",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "people-s-92088",
+    "name": "People's",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "24/7",
+    "addr": "",
+    "lat": 55.060437,
+    "lng": 82.914078,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/3852992088",
+    "phone": "+7 383 3250383",
+    "site": "https://peoplesbar.ru/",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "pinta-16469",
+    "name": "Pinta",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Su 10:00-00:00",
+    "addr": "",
+    "lat": 55.07145,
+    "lng": 82.969538,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/12032016469",
+    "phone": "+7 953 760-91-79;+7 923 182-13-06",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "pinta-50178",
+    "name": "Pinta",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Fr 00:00-01:00,11:00-24:00; Sa,Su 00:00-02:00,11:00-24:00",
+    "addr": "улица Толбухина, 19 к1",
+    "lat": 55.040964,
+    "lng": 83.00387,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "way/185750178",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "pivnushka-43901",
+    "name": "Pivnushka",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Su 00:00-03:00,09:00-24:00",
+    "addr": "",
+    "lat": 54.936271,
+    "lng": 82.912151,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/6489943901",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "play-26084",
+    "name": "Play",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Fr 12:00-00:00, Sa-Su 17:00-00:00",
+    "addr": "",
+    "lat": 55.033636,
+    "lng": 82.919912,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/10976226084",
+    "phone": "+7 923 1171248",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "pub-501-28088",
+    "name": "Pub-501",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 55.029277,
+    "lng": 82.910226,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/1779628088",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "respublica-43989",
+    "name": "Respublica",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Su 12:00-01:00",
+    "addr": "",
+    "lat": 55.036651,
+    "lng": 82.917221,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/737743989",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "rooks-53089",
+    "name": "Rooks",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 55.024074,
+    "lng": 82.923538,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/4500553089",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "ruby-aperitifs-and-wines-74539",
+    "name": "Ruby Aperitifs and Wines",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Th 16:00-01:00, Fr 16:00-02:00, Sa 14:00-02:00, Su 14:00-01:00",
+    "addr": "",
+    "lat": 55.029205,
+    "lng": 82.913195,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/3157974539",
+    "phone": "+7 383 2052411",
+    "site": "https://friendsorchestra.ru/rubybar",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "schulz-nemetskiy-bar-17217",
+    "name": "Schulz немецкий бар",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 54.985372,
+    "lng": 82.893183,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/9159217217",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "shef-pivovar-98758",
+    "name": "Shef&Pivovar",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 55.029695,
+    "lng": 82.912984,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/958198758",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "sparks-73039",
+    "name": "Sparks",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Su 12:00-24:00",
+    "addr": "улица Ильича, 10",
+    "lat": 54.840898,
+    "lng": 83.093137,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/4396073039",
+    "phone": "+7 383 2862050",
+    "site": "https://friendsorchestra.ru/sparks_home_kitchen",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "spaten-17828",
+    "name": "Spaten",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Fr-Sa 10:00-02:00; Mo-Th,Su 10:00-24:00",
+    "addr": "",
+    "lat": 55.043376,
+    "lng": 82.921865,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/12216017828",
+    "phone": "+7 383 2052139",
+    "site": "https://neko-resto.ru/spaten_beer_rest",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "trend-bar-21484",
+    "name": "Trend Bar",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Fr 18:00-24:00; Sa,Su 00:00-06:00,18:00-24:00",
+    "addr": "",
+    "lat": 55.044135,
+    "lng": 82.916231,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/5418421484",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "vsesvoi-33883",
+    "name": "VseSvoi",
+    "cat": "Бары",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "beer"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Su 14:00-23:00",
+    "addr": "",
+    "lat": 54.998106,
+    "lng": 82.909355,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/12141933883",
+    "phone": "+7 913 7774230",
+    "site": "https://vsesvoi54.ru",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "myata-lounge-32909",
+    "name": "Мята Lounge",
+    "cat": "Кальянные",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "chill",
+      "smoke"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "quiet"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Fr-Sa 12:00-03:00; Mo-Th,Su 12:00-02:00",
+    "addr": "",
+    "lat": 55.029694,
+    "lng": 82.918855,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/11747632909",
+    "phone": "+7 913 9896778",
+    "site": "https://myataofficial.com/place/novosibirsk-lenina",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "myata-lounge-90216",
+    "name": "Мята Lounge",
+    "cat": "Кальянные",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "chill",
+      "smoke"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "quiet"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Fr-Sa 12:00-04:00; Mo-Th,Su 12:00-02:00",
+    "addr": "",
+    "lat": 55.04126,
+    "lng": 82.907534,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/11824490216",
+    "phone": "+7 962 8369554",
+    "site": "https://novosibirsk-narymskaya.myataofficial.com",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "myata-lounge-90257",
+    "name": "Мята Lounge",
+    "cat": "Кальянные",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "chill",
+      "smoke"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "quiet"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Fr-Sa 12:00-04:00; Mo-Th,Su 12:00-02:00",
+    "addr": "",
+    "lat": 55.016426,
+    "lng": 82.94768,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/11824490257",
+    "phone": "+7 923 1197326",
+    "site": "https://novosibirsk-oktyabrskaya.myataofficial.com",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "fabrika-65872",
+    "name": "Фабрика",
+    "cat": "Кальянные",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "chill",
+      "smoke"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "quiet"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Fr-Sa 12:00-04:00; Mo-Th,Su 12:00-02:00",
+    "addr": "",
+    "lat": 55.023085,
+    "lng": 82.921794,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/7942465872",
+    "phone": "+7 383 2558005",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "tsokol-95101",
+    "name": "Цоколь",
+    "cat": "Кальянные",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "chill",
+      "smoke"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "quiet"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Fr-Sa 15:00-03:00; Mo-Th,Su 15:00-02:00",
+    "addr": "",
+    "lat": 55.052296,
+    "lng": 82.899672,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/11873795101",
+    "phone": "+7 913 7044844",
+    "site": "https://tsokolnsk.clients.site/",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "bad-habits-09485",
+    "name": "Bad habits",
+    "cat": "Кальянные",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "chill",
+      "smoke"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "quiet"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Th 12:00-03:00, Fr-Sa 12:00-05:00, Su 15:00-03:00",
+    "addr": "",
+    "lat": 55.024526,
+    "lng": 82.921044,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/10886209485",
+    "phone": "+7 383 3107880;+7 983 5107880",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "depot-45337",
+    "name": "Depot",
+    "cat": "Кальянные",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "chill",
+      "smoke"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "quiet"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Fr-Sa 14:00-03:00; Mo-Th,Su 14:00-02:00",
+    "addr": "",
+    "lat": 54.84001,
+    "lng": 83.094277,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/11155945337",
+    "phone": "+7 913 7373975",
+    "site": "https://taplink.cc/depot.lounge",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "garage-02764",
+    "name": "Garage",
+    "cat": "Кальянные",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "chill",
+      "smoke"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "quiet"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Fr-Sa 14:00-04:00; Mo-Th,Su 14:00-02:00",
+    "addr": "",
+    "lat": 55.02645,
+    "lng": 82.916746,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/12216002764",
+    "phone": "+7 953 8952699",
+    "site": "https://garage-1673793542.clients.site/",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "hubble-bubble-05556",
+    "name": "Hubble Bubble",
+    "cat": "Кальянные",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "chill",
+      "smoke"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "quiet"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 55.039308,
+    "lng": 82.953827,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/11108005556",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "lux-32798",
+    "name": "Lux",
+    "cat": "Кальянные",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "chill",
+      "smoke"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "quiet"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Fr-Sa 12:00-01:00; Mo-Th,Su 12:00-00:00",
+    "addr": "",
+    "lat": 55.036617,
+    "lng": 82.916973,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/11747632798",
+    "phone": "+7 913 7508775",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "nuovo-neolounge-11250",
+    "name": "Nuovo neolounge",
+    "cat": "Кальянные",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "chill",
+      "smoke"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "quiet"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Fr-Sa 12:00-04:00; Mo-Th,Su 12:00-02:00",
+    "addr": "",
+    "lat": 55.030153,
+    "lng": 82.935595,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/11482411250",
+    "phone": "+7 913 9170006",
+    "site": "https://one.link/nuovo_neolounge",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "pari-26771",
+    "name": "Pari",
+    "cat": "Кальянные",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "chill",
+      "smoke"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "quiet"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Fr-Sa 16:00-04:00; Mo-Th,Su 16:00-02:00",
+    "addr": "",
+    "lat": 55.043903,
+    "lng": 82.93431,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/11482426771",
+    "phone": "+7 923 7753552",
+    "site": "https://vk.link/pari_loungebar",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "shade-30196",
+    "name": "Shade",
+    "cat": "Кальянные",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "chill",
+      "smoke"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "quiet"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Fr 00:00-02:00,14:00-24:00; Sa,Su 00:00-03:00,14:00-24:00",
+    "addr": "",
+    "lat": 54.869335,
+    "lng": 83.091971,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/3474430196",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "shape-11229",
+    "name": "Shape",
+    "cat": "Кальянные",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "chill",
+      "smoke"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "quiet"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Fr-Sa 12:00-03:00; Mo-Th,Su 12:00-02:00",
+    "addr": "",
+    "lat": 55.029627,
+    "lng": 82.917868,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/11482411229",
+    "phone": "+7 909 5290009",
+    "site": "https://shapensk.ru/",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "the-loft-11253",
+    "name": "The loft",
+    "cat": "Кальянные",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "chill",
+      "smoke"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "quiet"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+"
+    ],
+    "hours": null,
+    "hoursText": "Fr-Sa 00:00-00:00; Mo-Th,Su 12:00-02:00",
+    "addr": "",
+    "lat": 55.023834,
+    "lng": 82.923716,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/11482411253",
+    "phone": "+7 383 3757522;+7 923 7757522",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "antiglamur-56741",
+    "name": "Антигламур",
+    "cat": "Клубы",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "dance",
+      "loud"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+",
+      "танцпол"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Su 21:00-06:00",
+    "addr": "",
+    "lat": 55.021805,
+    "lng": 82.926393,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/8752556741",
+    "phone": "+7 383 2143142;+7 913 9123142",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "klub-noch-14480",
+    "name": "Клуб «Ночь»",
+    "cat": "Клубы",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "dance",
+      "loud"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+",
+      "танцпол"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "улица Ленина, 7",
+    "lat": 55.029268,
+    "lng": 82.91429,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/13120614480",
+    "phone": "+7 (913) 377-19-78",
+    "site": "https://vpobede.ru/areas/clubnoch/shows",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "loft-park-podzemka-29493",
+    "name": "Лофт-Парк Подземка",
+    "cat": "Клубы",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "dance",
+      "loud"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+",
+      "танцпол"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "Красный проспект, 161 Б",
+    "lat": 55.061962,
+    "lng": 82.911419,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/9987729493",
+    "phone": "286-25-25",
+    "site": "https://podzemka.site/",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "otpusk-05951",
+    "name": "Отпуск",
+    "cat": "Клубы",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "dance",
+      "loud"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+",
+      "танцпол"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 55.025056,
+    "lng": 82.919525,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/3825505951",
+    "phone": "+7 383 3108232",
+    "site": "https://vk.com/club_otpusk",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "pravda-17889",
+    "name": "Правда",
+    "cat": "Клубы",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "dance",
+      "loud"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+",
+      "танцпол"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 54.990867,
+    "lng": 82.908289,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/4330617889",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "tipografiya-06581",
+    "name": "ТИПОГРАФИЯ",
+    "cat": "Клубы",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "dance",
+      "loud"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+",
+      "танцпол"
+    ],
+    "hours": null,
+    "hoursText": "Fr-Sa 17:00-05:00; Tu-Th,Su 17:00-02:00",
+    "addr": "Коммунистическая улица, 21",
+    "lat": 55.022844,
+    "lng": 82.923405,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/12638706581",
+    "phone": "+7 967 5556961",
+    "site": "https://ruinpub.ru",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "alpen-grotte-95112",
+    "name": "Alpen Grotte",
+    "cat": "Клубы",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "dance",
+      "loud"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+",
+      "танцпол"
+    ],
+    "hours": null,
+    "hoursText": "Fr-Sa 21:00-10:00; Mo-Th,Su 21:00-06:00",
+    "addr": "Вокзальная магистраль, 16",
+    "lat": 55.03143,
+    "lng": 82.91393,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/11873795112",
+    "phone": "+7 383 2914200",
+    "site": "https://alpen-grotte.ru",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "cacao-lounge-95550",
+    "name": "Cacao lounge",
+    "cat": "Клубы",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "dance",
+      "loud"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+",
+      "танцпол"
+    ],
+    "hours": null,
+    "hoursText": "Mo-Su,PH 18:00-06:00",
+    "addr": "проспект Академика Лаврентьева, 4",
+    "lat": 54.852618,
+    "lng": 83.101637,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/9771095550",
+    "phone": "",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  },
+  {
+    "id": "zanzibar-62556",
+    "name": "ZanZiBar",
+    "cat": "Клубы",
+    "shape": "place",
+    "area": "",
+    "tags": [
+      "late",
+      "friends",
+      "dance",
+      "loud"
+    ],
+    "company": [
+      "friends",
+      "two"
+    ],
+    "mood": [
+      "active",
+      "unusual"
+    ],
+    "indoor": true,
+    "adult": true,
+    "draft": true,
+    "lead": "",
+    "desc": "",
+    "minus": "",
+    "budget": null,
+    "budgetText": "",
+    "best": "",
+    "feat": [
+      "18+",
+      "танцпол"
+    ],
+    "hours": null,
+    "hoursText": "",
+    "addr": "",
+    "lat": 55.043991,
+    "lng": 82.940195,
+    "checked": null,
+    "src": "© участники OpenStreetMap",
+    "osm": "node/6601762556",
+    "phone": "+7 383 2011424;+7 383 2394000",
+    "site": "",
+    "cuisine": "",
+    "smoke": ""
+  }
+]
