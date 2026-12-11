@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import vm from 'vm';
+import crypto from 'crypto';
 const SITE='https://xn--4-itbavgqri.xn--p1ai';
 const CITIES=[
   {dir:'.',city:'Новосибирск',data:'./js/data.js',url:''},
@@ -12,6 +13,8 @@ const CAT_TYPE={'Поесть':'FoodEstablishment','Кофе':'FoodEstablishment
 const COMPANY={two:'вдвоём',friends:'с друзьями',kids:'с детьми',solo:'одному'};
 const MOOD={quiet:'без суеты',unusual:'необычное',active:'активно'};
 const EPI='\n;window.__dump={PLACES:(typeof PLACES!=="undefined")?PLACES:null};';
+const SHARE_SCRIPT="document.getElementById('shareBtn').addEventListener('click',function(){var u=location.href,b=this;if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){b.textContent='Ссылка скопирована'})}});";
+const SHARE_HASH=crypto.createHash('sha256').update('\n'+SHARE_SCRIPT+'\n','utf8').digest('base64');
 function loadPlaces(file){
   const src=fs.readFileSync(file,'utf8');
   const ctx={console,window:{location:{href:'http://x/'},navigator:{}},document:{getElementById:()=>null},
@@ -39,6 +42,7 @@ function placePage(p,cfg){
   const st=statusOf(p);
   const catColor=CAT_COLOR[p.cat]||'#0E8577';
   const rel=cfg.url?cfg.url+'/':'/';
+  const asset=cfg.url?'../../':'../';
   const canon=SITE+rel+'place/'+p.id+'.html';
   const guide=SITE+rel+'?place='+p.id;
   const hasGeo=Number.isFinite(p.lat)&&Number.isFinite(p.lng);
@@ -61,7 +65,7 @@ function placePage(p,cfg){
   H.push('<html lang="ru">');
   H.push('<head>');
   H.push('<meta charset="utf-8">');
-  H.push("<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self'; script-src 'self' 'sha256-JvL3QsS/2jw+yrIkMoAebxDBWHcBcVVYtDKyO4ms7P4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.wikimedia.org https://*.wikipedia.org; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests\">");
+  H.push("<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self'; script-src 'self' 'sha256-"+SHARE_HASH+"'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.wikimedia.org https://*.wikipedia.org; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests\">");
   H.push('<meta name="viewport" content="width=device-width, initial-scale=1">');
   H.push('<title>'+esc(p.name)+' — '+esc(p.cat||'место')+' в '+cfg.city+' | Месте4ко</title>');
   H.push('<meta name="description" content="'+esc(metaDesc)+'">');
@@ -117,6 +121,7 @@ function placePage(p,cfg){
   H.push('.ft{border-top:1px solid rgba(25,63,58,.16);margin-top:36px;padding:20px 0 30px;font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:12px}');
   H.push('.ft a{color:var(--mut)}');
   H.push('</style>');
+  H.push('<link rel="stylesheet" href="'+asset+'css/m4-ny.css?v=202612112307y">');
   H.push('</head>');
 /* P3-END */
   H.push('<body>');
@@ -147,8 +152,9 @@ function placePage(p,cfg){
   H.push('<div class="ft"><span>© Месте4ко · '+cfg.city+'</span><a href="'+SITE+'/policy.html">Политика</a><a href="'+SITE+rel+'place/">Каталог мест</a><a href="'+SITE+rel+'">На главную</a></div>');
   H.push('</div>');
   H.push('<script>');
-  H.push("document.getElementById('shareBtn').addEventListener('click',function(){var u=location.href,b=this;if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){b.textContent='Ссылка скопирована'})}});");
+  H.push(SHARE_SCRIPT);
   H.push('</'+'script>');
+  H.push('<script src="'+asset+'js/m4-ny.js?v=202612112307y" defer></script>');
   H.push('</body>');
   H.push('</html>');
   return H.join('\n');
@@ -156,6 +162,7 @@ function placePage(p,cfg){
 /* P4-END */
 function indexPage(list,cfg){
   const rel=cfg.url?cfg.url+'/':'/';
+  const asset=cfg.url?'../../':'../';
   const live=list.filter(p=>!p.draft);
   const byCat={};
   live.forEach(p=>{const k=p.cat||'Место';(byCat[k]=byCat[k]||[]).push(p)});
@@ -164,7 +171,7 @@ function indexPage(list,cfg){
   H.push("<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests\">");
   H.push('<meta name="viewport" content="width=device-width,initial-scale=1">');
   H.push('<title>Каталог мест — '+cfg.city+' | Месте4ко</title>');
-  H.push('<meta name="description" content="Все проверенные места города '+cfg.city+': '+live.length+' адресов с ценами, графиком и честным минусом.">');
+  H.push('<meta name="description" content="Подборка мест города '+cfg.city+': адреса, график посещения и стоимость — там, где они опубликованы.">');
   H.push('<link rel="canonical" href="'+SITE+rel+'place/">');
   H.push('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>');
   H.push('<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">');
@@ -184,17 +191,17 @@ function indexPage(list,cfg){
   H.push('.row:hover{border-color:#0E8577}');
   H.push('.ft{border-top:1px solid rgba(25,63,58,.16);margin-top:36px;padding:20px 0 30px;font-size:13px;color:#7E9089}');
   H.push('.ft a{color:#7E9089}');
-  H.push('</style></head><body><div class="wrap">');
+  H.push('</style><link rel="stylesheet" href="'+asset+'css/m4-ny.css?v=202612112307y"></head><body><div class="wrap">');
   H.push('<div class="hd"><a class="logo" href="'+SITE+rel+'">Месте<b>4</b>ко</a><span class="city">'+cfg.city+'</span></div>');
   H.push('<h1>Каталог мест — '+cfg.city+'</h1>');
-  H.push('<p class="sub">'+live.length+' проверенных адресов: цены, график и один честный минус у каждого.</p>');
+  H.push('<p class="sub">'+live.length+' мест с адресами, графиком и условиями посещения. Стоимость уточняйте перед визитом.</p>');
   Object.keys(byCat).forEach(c=>{
     H.push('<h2>'+esc(c)+'</h2><div class="list">');
     byCat[c].forEach(p=>H.push('<a class="row" href="'+p.id+'.html"><b>'+esc(p.name)+'</b><span>'+(p.area?esc(p.area)+' район':'')+(p.budgetText?' · '+esc(p.budgetText):'')+'</span></a>'));
     H.push('</div>');
   });
   H.push('<div class="ft">© Месте4ко · <a href="'+SITE+rel+'">на главную</a> · <a href="'+SITE+'/policy.html">политика</a></div>');
-  H.push('</div></body></html>');
+  H.push('</div><script src="'+asset+'js/m4-ny.js?v=202612112307y" defer></script></body></html>');
   return H.join('\n');
 }
 /* P5-END */
