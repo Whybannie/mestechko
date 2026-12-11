@@ -121,7 +121,7 @@ function placePage(p,cfg){
   H.push('.ft{border-top:1px solid rgba(25,63,58,.16);margin-top:36px;padding:20px 0 30px;font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:12px}');
   H.push('.ft a{color:var(--mut)}');
   H.push('</style>');
-  H.push('<link rel="stylesheet" href="'+asset+'css/m4-ny.css?v=202612112307y">');
+  H.push('<link rel="stylesheet" href="'+asset+'css/m4-ny.css?v=202612112218z">');
   H.push('</head>');
 /* P3-END */
   H.push('<body>');
@@ -154,7 +154,7 @@ function placePage(p,cfg){
   H.push('<script>');
   H.push(SHARE_SCRIPT);
   H.push('</'+'script>');
-  H.push('<script src="'+asset+'js/m4-ny.js?v=202612112307y" defer></script>');
+  H.push('<script src="'+asset+'js/m4-ny.js?v=202612112218z" defer></script>');
   H.push('</body>');
   H.push('</html>');
   return H.join('\n');
@@ -191,7 +191,7 @@ function indexPage(list,cfg){
   H.push('.row:hover{border-color:#0E8577}');
   H.push('.ft{border-top:1px solid rgba(25,63,58,.16);margin-top:36px;padding:20px 0 30px;font-size:13px;color:#7E9089}');
   H.push('.ft a{color:#7E9089}');
-  H.push('</style><link rel="stylesheet" href="'+asset+'css/m4-ny.css?v=202612112307y"></head><body><div class="wrap">');
+  H.push('</style><link rel="stylesheet" href="'+asset+'css/m4-ny.css?v=202612112218z"></head><body><div class="wrap">');
   H.push('<div class="hd"><a class="logo" href="'+SITE+rel+'">Месте<b>4</b>ко</a><span class="city">'+cfg.city+'</span></div>');
   H.push('<h1>Каталог мест — '+cfg.city+'</h1>');
   H.push('<p class="sub">'+live.length+' мест с адресами, графиком и условиями посещения. Стоимость уточняйте перед визитом.</p>');
@@ -201,7 +201,7 @@ function indexPage(list,cfg){
     H.push('</div>');
   });
   H.push('<div class="ft">© Месте4ко · <a href="'+SITE+rel+'">на главную</a> · <a href="'+SITE+'/policy.html">политика</a></div>');
-  H.push('</div><script src="'+asset+'js/m4-ny.js?v=202612112307y" defer></script></body></html>');
+  H.push('</div><script src="'+asset+'js/m4-ny.js?v=202612112218z" defer></script></body></html>');
   return H.join('\n');
 }
 /* P5-END */
