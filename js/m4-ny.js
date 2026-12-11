@@ -240,4 +240,3 @@ setInterval(function(){badgeScan();corners()},3000);
 window.M4NY.isNY=isNY;window.M4NY.list=nyList;
 })();
 /* NY2-END */
-})();
