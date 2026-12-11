@@ -56,7 +56,10 @@ for (const p of pages) {
   /* все локальные ассеты страницы существуют? */
   const dir = path.dirname(p);
   for (const m of h.matchAll(/(?:src|href)="((?!https?:|#|mailto:|data:|\/\/)[^"?]+)(?:\?[^"]*)?"/g)) {
-    const target = path.join(dir, m[1]);
+    const ref = m[1];
+    // Ignore href fragments assembled dynamically in JavaScript.
+    if (/[+'`$]/.test(ref) || /\bnavHref\b/.test(ref)) continue;
+    const target = path.join(dir, ref.split('#', 1)[0]);
     if (!fs.existsSync(target)) problems.push(p + ' → нет файла ' + m[1]);
   }
 }
