@@ -55,7 +55,7 @@
     var c=(typeof CAT!=='undefined'&&CAT[p.cat])||{c:'#19B7A5',t:'#E3F4F1'};
     var o=isOpen(p),st=o===true?'<span class="sm-open">Открыто</span>':o===false?'<span class="sm-open off">Закрыто</span>':'';
     return '<button type="button" class="sm-card" data-open="'+esc(p.id)+'" style="--cc:'+c.c+';--ct:'+c.t+'">'+
-      '<span class="sm-ph">'+(p.photo?'<img src="'+esc(p.photo)+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':'')+'<span class="sm-cat">'+esc(p.cat)+'</span>'+(ad?'<span class="sm-ad">Реклама</span>':'')+'</span>'+
+      '<span class="sm-ph">'+(p.photo?'<img src="'+esc(p.photo)+'" alt="" loading="lazy" decoding="async">':'')+'<span class="sm-cat">'+esc(p.cat)+'</span>'+(ad?'<span class="sm-ad">Реклама</span>':'')+'</span>'+
       '<span class="sm-b"><b>'+esc(p.name)+'</b><span class="sm-lead">'+esc(p.lead)+'</span>'+
       '<span class="sm-meta"><span>'+esc(p.budget&&p.budget[1]===0?'Бесплатно':p.budgetText)+'</span>'+st+'</span>'+
       (note?'<span class="sm-why">'+note+'</span>':'')+'</span></button>';

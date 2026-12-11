@@ -2,9 +2,9 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests; worker-src 'none'; manifest-src 'self'; media-src 'self' blob: data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests; worker-src 'none'; manifest-src 'self'; media-src 'self' blob: data:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script src="js/consent.js?v=202612030001"></script>
+<script src="js/consent.js?v=202612110101"></script>
 <meta name="google-site-verification" content="1JAY_HjlkruemkoSgQX2E4n21Ue2R-WQmUf5_jbJ4q0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B211D">
@@ -14,8 +14,7 @@
 <link rel="preconnect" href="https://commons.wikimedia.org" crossorigin>
 <link rel="preconnect" href="https://ru.wikipedia.org" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--coral:#F26B4F;--teal:#19B7A5;--amber:#FFC42C;--ink:#172B4D;--ink2:#435A82;--mut:#8A97AD;--dim:#B6BFCE;--line:rgba(23,43,77,.14);--line2:rgba(23,43,77,.24);--card:#fff;--paper:#FFF6E9;--disp:'Lora',Georgia,serif;--sans:'Golos Text',system-ui,sans-serif}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -88,7 +87,7 @@ h1{font-family:var(--disp);font-size:clamp(34px,5.6vw,58px);line-height:1.08;let
 <span class="kicker">Документы</span>
 <h1>Политика конфиденциальности</h1>
 <p class="lead">Мы стараемся собирать как можно меньше: без аккаунтов и без паролей. Ниже честно — что сайт хранит у вас, что уходит наружу и кому.</p>
-<span class="updated">Обновлено 3 декабря 2026</span>
+<span class="updated">Обновлено 5 декабря 2026</span>
 </div>
 <div class="content">
 <section>
@@ -118,6 +117,11 @@ h1{font-family:var(--disp);font-size:clamp(34px,5.6vw,58px);line-height:1.08;let
 <li><strong>Хостинг.</strong> Сайт размещён на GitHub Pages.</li>
 </ul>
 <p>Как любые серверы, с которых что-то загружается, они видят ваш IP-адрес и сведения о браузере.</p>
+</section>
+<section id="krug">
+<h2>«Круг»: комната на двоих</h2>
+<p>Пока вы не нажали «Создать комнату» и не открыли чужое приглашение, «Круг» ничего не отправляет. После этого данные комнаты хранятся в зарубежном сервисе Supabase: выбранный город, дата, время, повод, ваши пожелания (бюджет, занятия, настроение, район, заметка), выбранный план, согласие и отметка «как прошло», а также технический анонимный идентификатор браузера. Имя, почту, телефон и геолокацию мы не спрашиваем. Не пишите личные данные в заметке.</p>
+<p>Пожелания видит второй участник комнаты. Создатель может удалить комнату кнопкой «Удалить комнату». Без изменений ссылка перестаёт открываться через 30 дней; просроченные записи очищаются при создании следующей комнаты. Если новые комнаты не создаются, запись может оставаться в базе недоступной для участников до такой очистки. Сервер Supabase, как любой сервер, видит ваш IP-адрес.</p>
 </section>
 <section>
 <h2>Голосовой ввод</h2>

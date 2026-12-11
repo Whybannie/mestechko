@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import vm from 'vm';
-const SITE='https://месте4ко.рф';
+const SITE='https://xn--4-itbavgqri.xn--p1ai';
 const CITIES=[
   {dir:'.',city:'Новосибирск',data:'./js/data.js',url:''},
   {dir:'moskva',city:'Москва',data:'./moskva/data.js',url:'/moskva'},
@@ -38,7 +38,7 @@ function statusOf(p){
 function placePage(p,cfg){
   const st=statusOf(p);
   const catColor=CAT_COLOR[p.cat]||'#0E8577';
-  const rel=cfg.url?cfg.url+'/':'';
+  const rel=cfg.url?cfg.url+'/':'/';
   const canon=SITE+rel+'place/'+p.id+'.html';
   const guide=SITE+rel+'?place='+p.id;
   const hasGeo=Number.isFinite(p.lat)&&Number.isFinite(p.lng);
@@ -155,7 +155,7 @@ function placePage(p,cfg){
 }
 /* P4-END */
 function indexPage(list,cfg){
-  const rel=cfg.url?cfg.url+'/':'';
+  const rel=cfg.url?cfg.url+'/':'/';
   const live=list.filter(p=>!p.draft);
   const byCat={};
   live.forEach(p=>{const k=p.cat||'Место';(byCat[k]=byCat[k]||[]).push(p)});
@@ -198,8 +198,20 @@ function indexPage(list,cfg){
   return H.join('\n');
 }
 /* P5-END */
-const sitemap=[];
 const today=new Date().toISOString().slice(0,10);
+const sitemap=new Map();
+function putSitemap(url,lastmod,changefreq,priority){
+  const old=sitemap.get(url);
+  sitemap.set(url,{url,lastmod:lastmod||today,changefreq:changefreq||'weekly',priority:priority||(old&&old.priority)||''});
+}
+/* Сохраняем города и страницы, которые этот генератор не пересобирает. */
+if(fs.existsSync('sitemap.xml')){
+  const prev=fs.readFileSync('sitemap.xml','utf8');
+  for(const m of prev.matchAll(/<url>([\s\S]*?)<\/url>/g)){
+    const block=m[1],get=t=>{const x=block.match(new RegExp('<'+t+'>([\\s\\S]*?)<\\/'+t+'>'));return x?x[1]:''};
+    const url=get('loc');if(url)putSitemap(url,get('lastmod'),get('changefreq'),get('priority'));
+  }
+}
 for(const cfg of CITIES){
   if(!fs.existsSync(cfg.data)){ console.log(cfg.city+': нет данных, пропуск'); continue }
   const list=loadPlaces(cfg.data).filter(p=>p&&p.id&&!p.draft);
@@ -208,22 +220,22 @@ for(const cfg of CITIES){
   let n=0;
   for(const p of list){
     fs.writeFileSync(path.join(outDir,p.id+'.html'),placePage(p,cfg),'utf8');
-    sitemap.push({url:SITE+cfg.url+'/place/'+p.id+'.html',lastmod:p.checked?String(p.checked).slice(0,10):today});
+    putSitemap(SITE+cfg.url+'/place/'+p.id+'.html',p.checked?String(p.checked).slice(0,10):today,'weekly');
     n++;
   }
   fs.writeFileSync(path.join(outDir,'index.html'),indexPage(list,cfg),'utf8');
-  sitemap.push({url:SITE+cfg.url+'/place/',lastmod:today});
+  putSitemap(SITE+cfg.url+'/place/',today,'weekly');
   console.log(cfg.city+': '+n+' страниц → '+outDir);
 }
-sitemap.push({url:SITE+'/',lastmod:today});
-sitemap.push({url:SITE+'/moskva/',lastmod:today});
-sitemap.push({url:SITE+'/krasnoyarsk/',lastmod:today});
-sitemap.push({url:SITE+'/policy.html',lastmod:today});
+putSitemap(SITE+'/',today,'daily','1.0');
+putSitemap(SITE+'/moskva/',today,'daily','0.9');
+putSitemap(SITE+'/krasnoyarsk/',today,'daily','0.9');
+putSitemap(SITE+'/policy.html',today,'yearly','0.3');
 const xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-  + sitemap.map(s=>'  <url><loc>'+s.url+'</loc><lastmod>'+s.lastmod+'</lastmod><changefreq>weekly</changefreq></url>').join('\n')
+  + Array.from(sitemap.values()).map(s=>'  <url><loc>'+s.url+'</loc><lastmod>'+s.lastmod+'</lastmod><changefreq>'+s.changefreq+'</changefreq>'+(s.priority?'<priority>'+s.priority+'</priority>':'')+'</url>').join('\n')
   + '\n</urlset>\n';
 fs.writeFileSync('sitemap.xml',xml,'utf8');
-console.log('sitemap.xml: '+sitemap.length+' адресов');
+console.log('sitemap.xml: '+sitemap.size+' адресов');
 for(const cfg of CITIES){
   const f=path.join(cfg.dir,'index.html');
   if(!fs.existsSync(f)) continue;

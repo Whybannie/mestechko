@@ -6,6 +6,8 @@ const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==
 const escH=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>{const s=String(u||'');if(/^(photos|img|brand)\/[A-Za-z0-9._\/-]+$/.test(s))return s;return /^https:\/\/([a-z0-9-]+\.)*(wikimedia\.org|wikipedia\.org)\//i.test(s)?s.replace(/"/g,'%22'):'#';};
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Удаляем сломанные изображения без inline onerror: такие обработчики блокирует CSP. */
+document.addEventListener('error',e=>{const img=e.target;if(img instanceof HTMLImageElement&&(img.classList.contains('ph')||img.classList.contains('th')||img.closest('.sm-ph')))img.remove()},true);
 const CK=(typeof CITY!=='undefined'&&CITY.slug)?('m4.'+CITY.slug):'m4';
 const EDITOR=(typeof CITY!=='undefined'&&CITY.editor)||'Редакция Месте4ко';
 const ISSUE=(typeof CITY!=='undefined'&&CITY.date)||'19 ноября 2026';
@@ -94,7 +96,7 @@ function applyPhotos(d){
 function coverInner(p,eager){
   const c=catOf(p);
   const typo=`<span class="typo" style="--t1:${c.t};--t2:${c.t}"><span class="tk">${p.cat||''}</span><span class="tn">${p.name}</span><span class="tr" style="background:${c.c}"></span></span>`;
-  return typo+(p.photo?`<img class="ph" src="${safeUrl(p.photo)}" alt="" ${eager?'':'loading="lazy"'} decoding="async" onerror="this.remove()">`:'')+((!p.photo&&Photo.pending)?'<span class="skel"></span>':'')+'<span class="scrim"></span>';
+  return typo+(p.photo?`<img class="ph" src="${safeUrl(p.photo)}" alt="" ${eager?'':'loading="lazy"'} decoding="async">`:'')+((!p.photo&&Photo.pending)?'<span class="skel"></span>':'')+'<span class="scrim"></span>';
 }
 
 /* фильтры */
@@ -197,7 +199,7 @@ function renderSources(){
   const shot=PLACES.filter(p=>p.photo).length;
   $('#srcLead').textContent='Снимки из Wikipedia и Wikimedia Commons, свободные лицензии. Найдено '+shot+' из '+PLACES.length+' мест. Остальные снимем сами.';
   $('#srcList').innerHTML=PLACES.map((p,i)=>p.photo&&p.credit?
-    `<li><img class="th" src="${safeUrl(p.photo)}" alt="" loading="lazy" onerror="this.remove()"><div><b>${p.name}</b><span>${escH(typeof p.credit==='string'?p.credit:(p.credit.author||''))} · ${escH(typeof p.credit==='object'?(p.credit.license||''):'')}${p.credit.note?' · '+escH(p.credit.note):''}</span><a href="${(p.credit&&typeof p.credit==='object'&&p.credit.page)?safeUrl(p.credit.page):'#'}" target="_blank" rel="noopener">Источник</a></div></li>`:
+    `<li><img class="th" src="${safeUrl(p.photo)}" alt="" loading="lazy"><div><b>${p.name}</b><span>${escH(typeof p.credit==='string'?p.credit:(p.credit.author||''))} · ${escH(typeof p.credit==='object'?(p.credit.license||''):'')}${p.credit.note?' · '+escH(p.credit.note):''}</span><a href="${(p.credit&&typeof p.credit==='object'&&p.credit.page)?safeUrl(p.credit.page):'#'}" target="_blank" rel="noopener">Источник</a></div></li>`:
     `<li><span class="n">${i+1}</span><div><b>${p.name}</b><span>Фото ещё нет</span></div></li>`).join('');
 }
 function saveState(){store.set(CK+'.saved',[...S.saved]);store.set(CK+'.reports',S.reports);$('#savedCount').textContent=S.saved.size}
@@ -1028,12 +1030,12 @@ function paint(p){
  var cov=document.querySelector('.card[data-id="'+p.id+'"] .cover');
  if(cov&&!cov.querySelector('img.ph')){
   var im=new Image();im.className='ph fade';im.src=p.photo;im.alt='';im.loading='lazy';im.decoding='async';
-  im.setAttribute('fetchpriority','low');im.onerror=function(){im.remove()};
+  im.setAttribute('fetchpriority','low');
   var sc=cov.querySelector('.scrim');if(sc)cov.insertBefore(im,sc);else cov.appendChild(im);
  }
  if(typeof currentId!=='undefined'&&currentId===p.id){
   var dc=document.getElementById('pdCover');
-  if(dc&&!dc.querySelector('img.ph')){var i2=new Image();i2.className='ph fade';i2.src=p.photo;i2.alt='';i2.decoding='async';i2.onerror=function(){i2.remove()};dc.appendChild(i2)}
+  if(dc&&!dc.querySelector('img.ph')){var i2=new Image();i2.className='ph fade';i2.src=p.photo;i2.alt='';i2.decoding='async';dc.appendChild(i2)}
  }
 }
 function pump(){
