@@ -61,6 +61,7 @@ function placePage(p,cfg){
   H.push('<html lang="ru">');
   H.push('<head>');
   H.push('<meta charset="utf-8">');
+  H.push("<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self'; script-src 'self' 'sha256-JvL3QsS/2jw+yrIkMoAebxDBWHcBcVVYtDKyO4ms7P4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.wikimedia.org https://*.wikipedia.org; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests\">");
   H.push('<meta name="viewport" content="width=device-width, initial-scale=1">');
   H.push('<title>'+esc(p.name)+' — '+esc(p.cat||'место')+' в '+cfg.city+' | Месте4ко</title>');
   H.push('<meta name="description" content="'+esc(metaDesc)+'">');
@@ -160,6 +161,7 @@ function indexPage(list,cfg){
   live.forEach(p=>{const k=p.cat||'Место';(byCat[k]=byCat[k]||[]).push(p)});
   const H=[];
   H.push('<!doctype html><html lang="ru"><head><meta charset="utf-8">');
+  H.push("<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests\">");
   H.push('<meta name="viewport" content="width=device-width,initial-scale=1">');
   H.push('<title>Каталог мест — '+cfg.city+' | Месте4ко</title>');
   H.push('<meta name="description" content="Все проверенные места города '+cfg.city+': '+live.length+' адресов с ценами, графиком и честным минусом.">');
