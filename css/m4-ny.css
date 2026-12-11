@@ -1,0 +1,69 @@
+/* Месте4ко · новогодний слой. Работает только при body.ny-on (1 дек — 14 янв). */
+:root{
+  --ny-night:#0B1D33;--ny-fir:#175243;--ny-fir-d:#0E3B30;
+  --ny-gold:#E3B34C;--ny-gold-d:#B98A2E;
+  --ny-ice:#BFE3F2;--ny-ice-d:#7FB6D4;
+  --ny-snow:#F7FBFF;--ny-berry:#C9463B;
+}
+body.ny-on{
+  --m4-land:#EDF4F9;--m4-w1:#BFE3F2;--m4-w2:#8FC6E8;--m4-park:#DDEBE1;
+  --m4-grid:rgba(11,29,51,.055);--m4-road:#C9D6E2;--m4-main:#9FB6C9;--m4-case:#E4EDF4;
+}
+.ny-canvas{position:fixed;inset:0;z-index:55;pointer-events:none}
+.ny-garland{position:fixed;top:0;left:0;right:0;height:32px;z-index:70;pointer-events:none}
+.ny-garland svg{width:100%;height:32px;display:block;overflow:visible}
+.ny-wire{fill:none;stroke:rgba(227,179,76,.5);stroke-width:1.5}
+.ny-bulb{animation:nyTw 2.6s ease-in-out infinite}
+.ny-bulb .glow{animation:nyGlow 2.6s ease-in-out infinite}
+@keyframes nyTw{0%,100%{opacity:.4}50%{opacity:1}}
+@keyframes nyGlow{0%,100%{opacity:.1}50%{opacity:.55}}
+
+.ny-band{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px;padding:11px 16px;border-radius:14px;
+  background:linear-gradient(120deg,rgba(23,82,67,.1),rgba(191,227,242,.3),rgba(227,179,76,.16));
+  border:1px solid rgba(227,179,76,.45);color:var(--ny-fir-d);font-size:14px;font-weight:600}
+.ny-band b{font-weight:800}
+.ny-band a{color:var(--ny-fir-d);text-decoration:underline;text-underline-offset:3px}
+
+.ny-sec{padding:8px 0 26px}
+.ny-rail{position:relative;overflow:hidden;border-radius:26px;padding:26px 22px 28px;color:var(--ny-snow);
+  background:radial-gradient(900px 300px at 12% -10%,rgba(191,227,242,.24),transparent 60%),
+             radial-gradient(700px 260px at 92% 0%,rgba(227,179,76,.18),transparent 60%),
+             linear-gradient(180deg,var(--ny-fir-d),var(--ny-fir) 55%,#0F463A);
+  box-shadow:0 24px 60px -30px rgba(11,29,51,.55)}
+.ny-rail::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;
+  background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.4px);background-size:26px 26px}
+.ny-top{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ny-rail h2{margin:0 0 6px;font-family:Lora,Georgia,serif;font-size:clamp(24px,4vw,34px);color:#FFF6E0}
+.ny-sub{margin:0;font-size:14px;color:rgba(247,251,255,.8)}
+.ny-cd{text-align:right}
+.ny-cd-l{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,251,255,.65)}
+.ny-count{font-variant-numeric:tabular-nums;font-weight:800;letter-spacing:.05em;color:var(--ny-gold);font-size:clamp(16px,2.6vw,22px)}
+.ny-grid{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
+.ny-card{display:flex;flex-direction:column;gap:8px;text-align:left;padding:14px;border-radius:16px;cursor:pointer;
+  background:rgba(247,251,255,.08);border:1px solid rgba(247,251,255,.16);color:var(--ny-snow);font:inherit;
+  transition:transform .16s,border-color .16s,background .16s}
+.ny-card:hover{transform:translateY(-3px);border-color:rgba(227,179,76,.6);background:rgba(247,251,255,.13)}
+.ny-ic{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;font-size:17px;
+  background:rgba(11,29,51,.4);border:1px solid rgba(227,179,76,.4)}
+.ny-card b{font-size:15px;line-height:1.25}
+.ny-n{font-size:12px;font-weight:800;color:var(--ny-gold)}
+.ny-names{font-size:12px;color:rgba(247,251,255,.72);line-height:1.45}
+
+.ny-badge{position:absolute;top:10px;right:10px;z-index:3;display:inline-flex;align-items:center;gap:6px;
+  padding:5px 10px;border-radius:999px;background:rgba(11,29,51,.8);backdrop-filter:blur(4px);
+  color:var(--ny-gold);font-size:11px;font-weight:800;letter-spacing:.04em;border:1px solid rgba(227,179,76,.5)}
+.ny-on .card{border-color:rgba(127,182,212,.45)}
+.ny-on .card:hover{box-shadow:0 18px 42px -20px rgba(11,29,51,.4)}
+.ny-on .chip.on{border-color:var(--ny-gold-d);box-shadow:0 0 0 3px rgba(227,179,76,.18)}
+.ny-on dialog{border-top:3px solid var(--ny-gold)}
+.ny-foot{display:inline-flex;align-items:center;gap:8px;color:var(--ny-gold);font-weight:700}
+
+@media (max-width:640px){
+  .ny-garland{height:24px}
+  .ny-rail{padding:20px 14px 22px;border-radius:20px}
+  .ny-cd{text-align:left}
+  .ny-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+}
+@media (prefers-reduced-motion:reduce){
+  .ny-bulb,.ny-bulb .glow,.ny-card{animation:none;transition:none}
+}
