@@ -4,13 +4,27 @@ const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 /* Текст и ссылки с чужих серверов (Викисклад) вставляем только как текст и только https-ссылки */
 const escH=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isEditorialIllustration=p=>!!p&&typeof p.photo==='string'&&/\.svg(?:[?#]|$)/i.test(p.photo);
+const isIllustration=p=>isEditorialIllustration(p)||!!(p&&p.credit&&typeof p.credit==='object'&&/illustration|иллюстрац/i.test(String(p.credit.note||'')));
 const safeUrl=u=>{const s=String(u||'');if(/^(photos|img|brand)\/[A-Za-z0-9._\/-]+$/.test(s))return s;return /^https:\/\/([a-z0-9-]+\.)*(wikimedia\.org|wikipedia\.org)\//i.test(s)?s.replace(/"/g,'%22'):'#';};
+const safeSourceUrl=u=>{try{const x=new URL(String(u||''));return x.protocol==='https:'||x.protocol==='http:'?x.href:''}catch{return ''}};
+function renderSource(v){
+  const raw=String(v||''),re=/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
+  let out='',last=0,m;
+  while((m=re.exec(raw))){
+    out+=escH(raw.slice(last,m.index));
+    const href=safeSourceUrl(m[1]),label=String(m[2]).replace(/<[^>]*>/g,'').trim();
+    out+=href?'<a href="'+escH(href)+'" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">'+escH(label)+'</a>':escH(label);
+    last=re.lastIndex;
+  }
+  return out+escH(raw.slice(last));
+}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* Удаляем сломанные изображения без inline onerror: такие обработчики блокирует CSP. */
 document.addEventListener('error',e=>{const img=e.target;if(img instanceof HTMLImageElement&&(img.classList.contains('ph')||img.classList.contains('th')||img.closest('.sm-ph')))img.remove()},true);
 const CK=(typeof CITY!=='undefined'&&CITY.slug)?('m4.'+CITY.slug):'m4';
 const EDITOR=(typeof CITY!=='undefined'&&CITY.editor)||'Редакция Месте4ко';
-const ISSUE=(typeof CITY!=='undefined'&&CITY.date)||'19 ноября 2026';
+const ISSUE=(typeof CITY!=='undefined'&&CITY.date)?'Выпуск от '+CITY.date:'Выпуск от 19 ноября 2026';
 const S={q:'',tag:'all',company:'any',mood:'any',budget:'any',weather:'any',open:false,savedOnly:false,sort:'rec',col:null,
   saved:new Set(store.get(CK+'.saved',[])),reports:store.get(CK+'.reports',{})};
 let currentId=null,toastTimer=null,toastHide=null,lastRemoved=null;
@@ -46,8 +60,10 @@ function openNow(p){
   return !off.includes(day)&&h>=o&&h<c;
 }
 const isLate=p=>p.hours==='24'||(p.hours&&typeof p.hours==='object'&&(p.hours.c===24||p.hours.c<=p.hours.o||p.hours.c>22));
-const openBadge=p=>{const o=openNow(p);return o===true?'<span class="pill o">Открыто</span>':o===null?'<span class="pill o afisha">По афише</span>':'<span class="pill o closed">Закрыто</span>'};
 const recheck=p=>!!S.reports[p.id];
+const verified=p=>!!(p&&!p.draft&&p.checked&&!recheck(p));
+const verificationLabel=p=>p.draft?'Черновик':recheck(p)?'На проверке':!p.checked?'Не проверено':'';
+const openBadge=p=>{if(!verified(p))return '';const o=openNow(p);return o===true?'<span class="pill o">Открыто</span>':o===null?'<span class="pill o afisha">По афише</span>':'<span class="pill o closed">Закрыто</span>'};
 const stamp=p=>p.draft?'<span class="stamp recheck">Черновик</span>':!p.checked?'<span class="stamp recheck">Не проверено</span>':recheck(p)?'<span class="stamp recheck">На проверке</span>':`<span class="stamp">Проверено ${fmtShort(p.checked)}</span>`;
 const budgetLabel=p=>p.budget&&p.budget[1]===0?'Бесплатно':p.budgetText;
 const mapUrl=p=>`https://yandex.ru/maps/?pt=${p.lng},${p.lat}&z=17&l=map`;
@@ -89,14 +105,18 @@ async function resolvePhotos(){
 }
 function applyPhotos(d){
   if(!d)return;
-  PLACES.forEach(p=>{const pin=(typeof PHOTO_PIN!=='undefined')&&PHOTO_PIN[p.id];const h=pin||(d.places&&d.places[p.id]);if(h){p.photo=h.photo;p.credit=h.credit}else{delete p.photo;delete p.credit}});
+  PLACES.forEach(p=>{const pin=(typeof PHOTO_PIN!=='undefined')&&PHOTO_PIN[p.id];const h=pin||(d.places&&d.places[p.id]);if(h&&(!isEditorialIllustration(p)||pin)){p.photo=h.photo;p.credit=h.credit}else if(!p.photo){delete p.photo;delete p.credit}});
   if(d.hero){Photo.hero.photo=d.hero.photo;Photo.hero.credit=d.hero.credit}
   if(d.city){Photo.city.photo=d.city.photo;Photo.city.credit=d.city.credit}
 }
+const COVER_ART={'Погулять':'walk.svg','Парк':'walk.svg','Поесть':'food.svg','Кофе':'food.svg','Вдвоём':'date.svg','С детьми':'family.svg','Поработать':'work.svg','Необычное':'curiosity.svg','Активно':'active.svg','Музей':'culture.svg','Театр':'culture.svg','Кино':'culture.svg','Город':'city.svg','Бары':'night.svg','Клубы':'night.svg','Кальянные':'night.svg','Полезное':'city.svg'};
 function coverInner(p,eager){
-  const c=catOf(p);
-  const typo=`<span class="typo" style="--t1:${c.t};--t2:${c.t}"><span class="tk">${p.cat||''}</span><span class="tn">${p.name}</span><span class="tr" style="background:${c.c}"></span></span>`;
-  return typo+(p.photo?`<img class="ph" src="${safeUrl(p.photo)}" alt="" ${eager?'':'loading="lazy"'} decoding="async">`:'')+((!p.photo&&Photo.pending)?'<span class="skel"></span>':'')+'<span class="scrim"></span>';
+  const c=catOf(p),artBase=CITY.slug==='nsk'?'brand/illustrations/':'../brand/illustrations/';
+  const art=!p.photo?`<img class="cover-art" src="${artBase}${COVER_ART[p.cat]||'city.svg'}" alt="" aria-hidden="true">`:'';
+  const credit=!p.photo?'<span class="typo-credit">Иллюстрация Месте4ко</span>':(isIllustration(p)?'<span class="typo-credit">Иллюстрация · не фото</span>':'');
+  const typo=`<span class="typo" style="--t1:${c.t};--t2:${c.t}">${art}<span class="tk">${escH(p.cat||'')}</span><span class="tn">${escH(p.name)}</span><span class="tr" style="background:${c.c}"></span>${credit}</span>`;
+  const imageCredit=isEditorialIllustration(p)?'<span class="image-credit">Иллюстрация Месте4ко</span>':(isIllustration(p)?'<span class="image-credit">Иллюстрация Wikimedia</span>':'');
+  return typo+(p.photo?`<img class="ph" src="${safeUrl(p.photo)}" alt="" ${eager?'':'loading="lazy"'} decoding="async">`:'')+((!p.photo&&Photo.pending)?'<span class="skel"></span>':'')+'<span class="scrim"></span>'+imageCredit;
 }
 
 /* фильтры */
@@ -110,7 +130,7 @@ function filtered(){
     if(['500','1000','2000'].includes(S.budget)&&!(p.budget&&p.budget[1]<=+S.budget))return false;
     if(S.weather==='in'&&!p.indoor)return false;
     if(S.weather==='out'&&p.indoor)return false;
-    if(S.open&&openNow(p)!==true)return false;
+    if(S.open&&(!verified(p)||openNow(p)!==true))return false;
     if(S.savedOnly&&!S.saved.has(p.id))return false;
     if(S.col&&!colPred[S.col](p))return false;
     return true;
@@ -188,7 +208,7 @@ function renderCols(){
   const ic={duo:CHIPS[4].ic,kidsrain:CHIPS[3].ic,work:CHIPS[5].ic,free:CHIPS[6].ic,cheap:CHIPS[6].ic,unusual:CHIPS[1].ic,late:CHIPS[7].ic};
   $('#colGrid').innerHTML=COLS.slice(1).map(c=>{const n=PLACES.filter(colPred[c.k]).length;
     return `<button class="col rv" data-col="${c.k}" type="button"><span class="ic" style="background:${tint[c.k]}"><svg viewBox="0 0 20 20">${ic[c.k]}</svg></span>
-      <h3>${c.n}</h3><p>${c.d}</p><div class="meta"><span>19.11</span><b>${n} ${pw(n)}</b></div></button>`}).join('');
+      <h3>${c.n}</h3><p>${c.d}</p><div class="meta"><span>Подборка редакции</span><b>${n} ${pw(n)}</b></div></button>`}).join('');
 }
 function paintArt(){
   $('#routeArt').innerHTML=coverInner(Photo.hero,true);
@@ -196,11 +216,22 @@ function paintArt(){
   $('#rtCover').innerHTML=coverInner(Photo.hero,true);
 }
 function renderSources(){
-  const shot=PLACES.filter(p=>p.photo).length;
-  $('#srcLead').textContent='Снимки из Wikipedia и Wikimedia Commons, свободные лицензии. Найдено '+shot+' из '+PLACES.length+' мест. Остальные снимем сами.';
-  $('#srcList').innerHTML=PLACES.map((p,i)=>p.photo&&p.credit?
-    `<li><img class="th" src="${safeUrl(p.photo)}" alt="" loading="lazy"><div><b>${p.name}</b><span>${escH(typeof p.credit==='string'?p.credit:(p.credit.author||''))} · ${escH(typeof p.credit==='object'?(p.credit.license||''):'')}${p.credit.note?' · '+escH(p.credit.note):''}</span><a href="${(p.credit&&typeof p.credit==='object'&&p.credit.page)?safeUrl(p.credit.page):'#'}" target="_blank" rel="noopener">Источник</a></div></li>`:
-    `<li><span class="n">${i+1}</span><div><b>${p.name}</b><span>Фото ещё нет</span></div></li>`).join('');
+  const illustrations=PLACES.filter(isIllustration).length;
+  const localIllustrations=PLACES.filter(isEditorialIllustration).length;
+  const sourced=PLACES.filter(p=>p.photo&&!isIllustration(p)&&p.credit&&typeof p.credit==='object'&&p.credit.page&&safeUrl(p.credit.page)!=='#').length;
+  const noSource=PLACES.filter(p=>p.photo&&!isIllustration(p)&&!(p.credit&&typeof p.credit==='object'&&p.credit.page&&safeUrl(p.credit.page)!=='#')).length;
+  $('#srcTitle').textContent='Источники фото и иллюстраций';
+  $('#srcLead').textContent='Фото с указанным источником: '+sourced+' · иллюстрации: '+illustrations+' (из них авторских SVG: '+localIllustrations+') · изображения без ссылки на источник: '+noSource+'. Для каждого типа указан отдельный статус.';
+  $('#srcList').innerHTML=PLACES.map((p,i)=>{
+    if(!p.photo)return `<li><span class="n">${i+1}</span><div><b>${escH(p.name)}</b><span>Отдельного фото нет; используется иллюстрация категории</span></div></li>`;
+    const credit=p.credit,localArt=isEditorialIllustration(p),illustration=isIllustration(p);
+    const attribution=localArt?'Авторская SVG-иллюстрация · Месте4ко · не фотоснимок':credit&&typeof credit==='object'?
+      (illustration?'Иллюстрация Wikimedia · ':'')+[credit.author,credit.license,credit.note].filter(Boolean).map(escH).join(' · '):
+      (credit?escH(credit):'Фото; источник не указан');
+    const rawPage=credit&&typeof credit==='object'&&credit.page?safeUrl(credit.page):'';
+    const sourceLink=rawPage&&rawPage!=='#'?'<a href="'+escH(rawPage)+'" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Источник изображения</a>':'';
+    return `<li><img class="th" src="${safeUrl(p.photo)}" alt="" loading="lazy"><div><b>${escH(p.name)}</b><span>${attribution}</span>${sourceLink}</div></li>`;
+  }).join('');
 }
 function saveState(){store.set(CK+'.saved',[...S.saved]);store.set(CK+'.reports',S.reports);$('#savedCount').textContent=S.saved.size}
 
@@ -209,7 +240,7 @@ const M={map:null,layer:null,markers:{},me:null,ready:false};
 function initMap(){
   const box=$('#cityMap');if(!box)return;
   if(typeof L==='undefined'){
-    box.innerHTML=`<div class="map-fallback"><b>Карта не загрузилась</b><p style="font-size:14px;color:#3D4A70">Нет связи с сервером карт. Все места открываются по ссылкам ниже.</p><ul>${PLACES.map(p=>`<li><a href="${mapUrl(p)}" target="_blank" rel="noopener">${p.name} — на Яндекс Картах</a></li>`).join('')}</ul></div>`;
+    box.innerHTML=`<div class="map-fallback"><b>Карта не загрузилась</b><p style="font-size:14px;color:#3D4A70">Нет связи с сервером карт. Все места открываются по ссылкам ниже.</p><ul>${PLACES.map(p=>`<li><a href="${mapUrl(p)}" target="_blank" rel="noopener">${p.name}${verificationLabel(p)?' — '+verificationLabel(p):''} — на Яндекс Картах</a></li>`).join('')}</ul></div>`;
     $('#mapList').innerHTML='<div class="map-empty">Список мест доступен в разделе «Места».</div>';
     return;
   }
@@ -223,13 +254,14 @@ function syncMap(list){
   M.layer.clearLayers();M.markers={};
   list.forEach((p,i)=>{
     const c=catOf(p);
-    const icon=L.divIcon({className:'pin'+(c.dark?' dark':''),html:`<span style="--c:${c.c}"><i>${i+1}</i></span>`,iconSize:[28,28],iconAnchor:[14,26]});
-    const m=L.marker([p.lat,p.lng],{icon,title:p.name,riseOnHover:true}).addTo(M.layer);
+    const status=verificationLabel(p);
+    const icon=L.divIcon({className:'pin'+(c.dark?' dark':'')+(status?' unverified':''),html:`<span style="--c:${c.c}"><i>${i+1}</i></span>`,iconSize:[28,28],iconAnchor:[14,26]});
+    const m=L.marker([p.lat,p.lng],{icon,title:p.name+(status?' — '+status:''),alt:p.name+(status?' — '+status:''),riseOnHover:true}).addTo(M.layer);
     m.on('click',()=>openPlace(p.id));M.markers[p.id]=m;
   });
   $('#mapCount').textContent=list.length+' '+pw(list.length)+' на карте';
-  $('#mapList').innerHTML=list.length?list.map((p,i)=>{const c=catOf(p);
-    return `<button class="mrow" data-fly="${p.id}" type="button"><span class="dot${c.dark?' dark':''}" style="background:${c.c}">${i+1}</span><span><b>${p.name}</b><span>${p.cat} · ${budgetLabel(p)}</span></span></button>`}).join(''):'<div class="map-empty">Под эти условия мест нет.</div>';
+  $('#mapList').innerHTML=list.length?list.map((p,i)=>{const c=catOf(p),status=verificationLabel(p);
+    return `<button class="mrow" data-fly="${p.id}" type="button"><span class="dot${c.dark?' dark':''}" style="background:${c.c}">${i+1}</span><span><b>${p.name}</b><span>${p.cat} · ${budgetLabel(p)}</span>${status?`<small class="verify-tag">${status}</small>`:''}</span></button>`}).join(''):'<div class="map-empty">Под эти условия мест нет.</div>';
 }
 function fitMap(){
   if(!M.ready)return;
@@ -272,8 +304,8 @@ function openPlace(id){
   $('#pdTags').innerHTML=[...p.company.map(c=>`<span class="pill b">${COMPANY[c]||c}</span>`),...p.mood.map(m=>`<span class="pill t">${MOOD[m]}</span>`),`<span class="pill ${p.indoor?'o afisha':'o'}">${p.indoor?'Под крышей':'На улице'}</span>`,openBadge(p)].join('');
   $('#pdBudget').textContent=p.budgetText;$('#pdBest').textContent=p.best;$('#pdHours').textContent=p.hoursText;$('#pdFeat').textContent=p.feat.join(', ');
   const st=$('#pdStamp');
-  if(p.draft){st.className='stamp recheck';st.textContent='Черновик'}else if(recheck(p)){st.className='stamp recheck';st.textContent='На проверке'}else if(!p.checked){st.className='stamp recheck';st.textContent='Не проверено'}else if(!p.checked){st.className='stamp recheck';st.textContent='Не проверено'}else{st.className='stamp';st.textContent='Проверено '+fmtDate(p.checked)}
-  const cr=p.credit,crTxt=cr?(typeof cr==='string'?cr:[cr.author,cr.license].filter(Boolean).join(' · ')):'',crPage=(cr&&typeof cr==='object'&&cr.page)?safeUrl(cr.page):'';$('#pdSrc').innerHTML=escH(p.src||'')+(crTxt?' · '+escH(crTxt):'')+(crPage&&crPage!=='#'?' · <a href="'+crPage+'" target="_blank" rel="noopener">источник фото</a>':'');
+  if(p.draft){st.className='stamp recheck';st.textContent='Черновик'}else if(recheck(p)){st.className='stamp recheck';st.textContent='На проверке'}else if(!p.checked){st.className='stamp recheck';st.textContent='Не проверено'}else{st.className='stamp';st.textContent='Проверено '+fmtDate(p.checked)}
+  const cr=p.credit,crTxt=cr?(typeof cr==='string'?cr:[cr.author,cr.license].filter(Boolean).join(' · ')):'',crPage=(cr&&typeof cr==='object'&&cr.page)?safeUrl(cr.page):'';$('#pdSrc').innerHTML=renderSource(p.src||'')+(crTxt?' · '+escH(crTxt):'')+(crPage&&crPage!=='#'?' · <a href="'+crPage+'" target="_blank" rel="noopener">источник фото</a>':'');
   var _pr=document.getElementById('pdRoute');if(_pr)_pr.href=placeRoute(p);var _pm=document.getElementById('pdMap');if(_pm)_pm.href=mapUrl(p);pdSave();showDialog($('#placeDlg'));
 }
 function openReport(id){
@@ -305,7 +337,7 @@ $$('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('b
 (document.getElementById('resetBtn')||{addEventListener:function(){}}).addEventListener('click',()=>{resetAll();toast('Фильтры сброшены');fitMap()});
 (document.getElementById('bannerClear')||{addEventListener:function(){}}).addEventListener('click',()=>{S.col=null;S.savedOnly=false;render()});
 (document.getElementById('savedBtn')||{addEventListener:function(){}}).addEventListener('click',()=>{S.savedOnly=!S.savedOnly;S.col=null;render();goPlaces();if(S.savedOnly&&!S.saved.size)toast('Пока пусто — жми ♥ на карточке')});
-(document.getElementById('randomBtn')||{addEventListener:function(){}}).addEventListener('click',()=>{const l=filtered();if(!l.length){toast('Под эти условия ничего нет');return}const p=l[Math.floor(Math.random()*l.length)];openPlace(p.id);toast('Случайное: '+p.name)});
+(document.getElementById('randomBtn')||{addEventListener:function(){}}).addEventListener('click',()=>{const l=filtered().filter(verified);if(!l.length){toast('Под эти условия нет проверенных мест');return}const p=l[Math.floor(Math.random()*l.length)];openPlace(p.id);toast('Случайное: '+p.name)});
 (document.getElementById('mapFit')||{addEventListener:function(){}}).addEventListener('click',()=>{fitMap();toast('Показаны все метки')});
 (document.getElementById('mapGeo')||{addEventListener:function(){}}).addEventListener('click',()=>{
   if(!navigator.geolocation){toast('Браузер не отдаёт геолокацию');return}
@@ -372,7 +404,7 @@ setInterval(()=>{if(!$$('dialog').some(d=>d.open))render()},60000);
 /* старт */
 $('#rtStops').innerHTML=ROUTE_STOPS.map((s,i)=>`<li><span class="n">${i+1}</span><div style="flex:1"><b>${s.n}</b><span>${s.d}</span></div><a href="https://yandex.ru/maps/?pt=${s.lng},${s.lat}&z=16&l=map" target="_blank" rel="noopener">На карте</a></li>`).join('');
 $('#routeBuild').href=routeUrl;$('#rtBuild').href=routeUrl;
-$('#legend').innerHTML=Object.entries(CAT).filter(([k])=>!['Местный маршрут','Город'].includes(k)).map(([k,v])=>`<span><i style="background:${v.c}"></i>${k}</span>`).join('');
+$('#legend').innerHTML=Object.entries(CAT).filter(([k])=>!['Местный маршрут','Город'].includes(k)).map(([k,v])=>`<span><i style="background:${v.c}"></i>${k}</span>`).join('')+'<span class="verify-legend"><i aria-hidden="true"></i>Пунктир — требуется проверка</span>';
 const cached=store.get(CK+'.ph.v2',null);
 if(cached&&cached.at&&Date.now()-cached.at<6048e5){applyPhotos(cached.data);Photo.pending=false}
 renderChips();renderCols();paintArt();saveState();render();observeRv();initMap();
@@ -624,7 +656,7 @@ if(Photo.pending){
   window.__m4Fill=async function(d){
     if(window.__m4Lazy)return;
     if(!d||!d.places||typeof PLACES==='undefined')return;
-    var missing=PLACES.filter(function(p){return !d.places[p.id]});
+    var missing=PLACES.filter(function(p){return !p.photo&&!d.places[p.id]});
     if(!missing.length)return;
     for(var i=0;i<missing.length;i+=4){
       if(used>=BUDGET)break;
@@ -798,11 +830,12 @@ function pins(list){
  PL.forEach(function(p){var c=P(p.lat,p.lng);var on=!!ids[p.id];p.__off=!on;
   var col=(typeof CAT!=='undefined'&&CAT[p.cat]&&CAT[p.cat].c)||'#19B7A5';
   var idx=on?list.indexOf(p)+1:'';
-  var st=openNow(p);
-  s+='<g class="m4pin'+(on?'':' off')+(st===false?' shut':'')+'" data-id="'+p.id+'" data-x="'+c[0].toFixed(1)+'" data-y="'+c[1].toFixed(1)+'" tabindex="'+(on?'0':'-1')+'" role="button" aria-label="'+p.name.replace(/"/g,'')+'">'+
+  var status=verificationLabel(p),st=verified(p)?openNow(p):null;
+  var aria=(p.name+(status?' — '+status:'')).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+  s+='<g class="m4pin'+(on?'':' off')+(st===false?' shut':'')+(status?' unverified':'')+'" data-id="'+p.id+'" data-x="'+c[0].toFixed(1)+'" data-y="'+c[1].toFixed(1)+'" tabindex="'+(on?'0':'-1')+'" role="button" aria-label="'+aria+'">'+
    '<ellipse class="sh" cx="0" cy="1.5" rx="7" ry="2.6"/>'+
    '<path d="M0 0C-3 -6 -11 -13 -11 -21A11 11 0 1 1 11 -21C11 -13 3 -6 0 0Z" fill="'+col+'" stroke="#fff" stroke-width="2"/>'+
-   '<circle cx="0" cy="-21" r="7.4" fill="#FFFDF9"/>'+
+   '<circle cx="0" cy="-21" r="7.4" fill="'+(status?'#FFF3D9':'#FFFDF9')+'"/>'+
    (on?'<text x="0" y="-17.6" text-anchor="middle" font-size="9.4" font-weight="800" fill="#172B4D">'+idx+'</text>':'')+
    '</g>';});
  gPin.innerHTML=s;markers={};
@@ -853,7 +886,7 @@ svg.addEventListener('pointermove',function(e){
  if(drag){var k=vb.w/cw();vb.x=drag.vx-(e.clientX-drag.x)*k;vb.y=drag.vy-(e.clientY-drag.y)*k;apply();return}
  var p=e.target.closest&&e.target.closest('.m4pin');
  if(p&&!p.classList.contains('off')){var pl=PL.filter(function(q){return q.id===p.dataset.id})[0];
-  if(pl){var r=box.getBoundingClientRect();tip.textContent=pl.name+' · '+budgetLabel(pl);
+  if(pl){var r=box.getBoundingClientRect();tip.textContent=pl.name+' · '+budgetLabel(pl)+(verificationLabel(pl)?' · '+verificationLabel(pl):'');
    tip.style.left=Math.max(8,Math.min(r.width-160,e.clientX-r.left+12))+'px';
    tip.style.top=Math.max(8,e.clientY-r.top-38)+'px';tip.classList.add('on');}}
  else tip.classList.remove('on');
@@ -889,8 +922,8 @@ syncMap=function(list){
  pins(list);
  var mc=document.getElementById('mapCount');if(mc)mc.textContent=list.length+' '+pw(list.length)+' на схеме';
  var ml=document.getElementById('mapList');
- if(ml)ml.innerHTML=list.length?list.map(function(p,i){var c=(typeof CAT!=='undefined'&&CAT[p.cat])||{c:'#19B7A5',dark:true};
-  return '<button class="mrow" data-fly="'+p.id+'" type="button"><span class="dot'+(c.dark?' dark':'')+'" style="background:'+c.c+'">'+(i+1)+'</span><span><b>'+p.name+'</b><span>'+p.cat+' · '+budgetLabel(p)+'</span></span></button>'}).join(''):'<div class="map-empty">Под эти условия мест нет.</div>';
+ if(ml)ml.innerHTML=list.length?list.map(function(p,i){var c=(typeof CAT!=='undefined'&&CAT[p.cat])||{c:'#19B7A5',dark:true},status=verificationLabel(p);
+  return '<button class="mrow" data-fly="'+p.id+'" type="button"><span class="dot'+(c.dark?' dark':'')+'" style="background:'+c.c+'">'+(i+1)+'</span><span><b>'+p.name+'</b><span>'+p.cat+' · '+budgetLabel(p)+'</span>'+(status?'<small class="verify-tag">'+status+'</small>':'')+'</span></button>'}).join(''):'<div class="map-empty">Под эти условия мест нет.</div>';
 };
 fitMap=function(){fit(PL)};
 flyToPlace=function(id){
@@ -1022,7 +1055,7 @@ function rd(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){re
 function wr(){try{localStorage.setItem(KEY,JSON.stringify(cache))}catch(e){}}
 var cache=rd(),hitCache=0;
 if(typeof PHOTO_PIN!=='undefined')PLACES.forEach(function(p){var h=PHOTO_PIN[p.id];if(h){p.photo=h.photo;p.credit=h.credit;delete cache[p.id]}});
-PLACES.forEach(function(p){var h=cache[p.id];if(h&&h.photo){p.photo=h.photo;p.credit=h.credit;hitCache++}});
+PLACES.forEach(function(p){var h=cache[p.id];if(isEditorialIllustration(p)){if(h)delete cache[p.id];return}if(h&&h.photo){p.photo=h.photo;p.credit=h.credit;hitCache++}});
 if(slow){window.__m4Limit=12;window.__m4Sig=null}
 if((hitCache||slow)&&typeof render==='function')render();
 var q=[],active=0,seen={};

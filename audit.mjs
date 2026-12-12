@@ -52,8 +52,14 @@ Object.entries(byHash).filter(([, n]) => n.length > 1).forEach(([h, n]) => bad('
 let WIKI = {}, PIN = {};
 try { WIKI = vm.runInContext('typeof WIKI!=="undefined"?WIKI:{}', ctx) || {}; } catch {}
 try { PIN = vm.runInContext('typeof PHOTO_PIN!=="undefined"?PHOTO_PIN:{}', ctx) || {}; } catch {}
-const noPhoto = PLACES.filter(p => !p.photo && !WIKI[p.id] && !PIN[p.id]);
-if (noPhoto.length) warn('без фото', noPhoto.length + ' мест');
+const isEditorialIllustration = p => typeof p.photo === 'string' && /\.svg(?:[?#]|$)/i.test(p.photo);
+const isIllustration = p => isEditorialIllustration(p) || !!(p.credit && typeof p.credit === 'object' && /illustration|иллюстрац/i.test(String(p.credit.note || '')));
+const photoImages = PLACES.filter(p => p.photo && !isIllustration(p)).length;
+const illustrations = PLACES.filter(isIllustration).length;
+const localIllustrations = PLACES.filter(isEditorialIllustration).length;
+ok('типы изображений', photoImages + ' фото/других изображений; ' + illustrations + ' иллюстраций, включая ' + localIllustrations + ' локальных SVG');
+const noPhoto = PLACES.filter(p => (!p.photo || isIllustration(p)) && !WIKI[p.id] && !PIN[p.id]);
+if (noPhoto.length) warn('без отдельного фото', noPhoto.length + ' мест; иллюстрации учтены отдельно');
 else ok('фото', 'у всех мест есть изображение');
 
 /* совместимость с app.js */
@@ -89,7 +95,7 @@ if (dup.length) bad('дубли id', dup.join(', ')); else ok('id', 'уника�
 
 /* страницы мест и sitemap */
 const placeFiles = fs.existsSync('place') ? fs.readdirSync('place').filter(f => f.endsWith('.html') && f !== 'index.html') : [];
-const missingPages = PLACES.filter(p => !p.draft && p.cat !== 'Бары' && p.cat !== 'Клубы' && p.cat !== 'Кальянные' && !placeFiles.includes(p.id + '.html'));
+const missingPages = PLACES.filter(p => !p.draft && !placeFiles.includes(p.id + '.html'));
 if (missingPages.length) warn('нет страницы места', missingPages.length + ': ' + missingPages.slice(0, 6).map(p => p.id).join(', '));
 if (fs.existsSync('sitemap.xml')) {
   const sm = fs.readFileSync('sitemap.xml', 'utf8');

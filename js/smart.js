@@ -20,6 +20,7 @@
   var POP=(typeof PLACE_POP!=='undefined')?PLACE_POP:{};
   var PRM=(typeof PROMO!=='undefined')?PROMO:[];
   function isOpen(p){try{return typeof openNow==='function'?openNow(p):null}catch(e){return null}}
+  function isVerified(p){return typeof verified==='function'?verified(p):!!(p&&!p.draft&&p.checked&&!(typeof S!=='undefined'&&S.reports&&S.reports[p.id]))}
   function fmtN(n){return n>=1000?(Math.round(n/100)/10+'').replace('.',',')+' тыс.':String(n)}
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
@@ -29,7 +30,7 @@
     var slot=h>=6&&h<11?'morning':h<16&&h>=11?'day':h>=16&&h<22?'evening':'night';
     var tot=0,k;for(k in prof.cat)tot+=prof.cat[k];
     var saved=(typeof S!=='undefined'&&S.saved)?S.saved:new Set();
-    var scored=PLACES.map(function(p){
+    var scored=PLACES.filter(isVerified).map(function(p){
       var s=0,why=[],t=p.tags||[],txt=(p.name+' '+p.lead+' '+(p.feat||[]).join(' ')).toLowerCase();
       var o=isOpen(p);
       if(o===true){s+=3;why.push('Открыто сейчас')} else if(o===false){s-=6}
@@ -70,9 +71,9 @@
   }
   function renderPopular(){
     var host=document.getElementById('popular');if(!host)return;
-    var ads=PRM.filter(function(a){return byId(a.id)&&(!a.until||a.until>=new Date().toISOString().slice(0,10))});
+    var ads=PRM.filter(function(a){var p=byId(a.id);return isVerified(p)&&(!a.until||a.until>=new Date().toISOString().slice(0,10))});
     var adIds={};ads.forEach(function(a){adIds[a.id]=1});
-    var top=PLACES.filter(function(p){return POP[p.id]&&!adIds[p.id]&&p.cat!=='Полезное'}).sort(function(a,b){return POP[b.id][0]-POP[a.id][0]}).slice(0,12);
+    var top=PLACES.filter(function(p){return isVerified(p)&&POP[p.id]&&!adIds[p.id]&&p.cat!=='Полезное'}).sort(function(a,b){return POP[b.id][0]-POP[a.id][0]}).slice(0,12);
     if(!ads.length&&!top.length){host.hidden=true;return}
     var html=ads.map(function(a){var p=byId(a.id);return tile(p,'Реклама · '+esc(a.advertiser||'')+(a.erid?' · erid: '+esc(a.erid):''),true)}).join('')+
       top.map(function(p){var pp=POP[p.id];return tile(p,'★ '+String(pp[1]).replace('.',',')+' · '+fmtN(pp[0])+' отзывов в 2ГИС')}).join('');

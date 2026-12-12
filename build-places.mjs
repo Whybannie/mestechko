@@ -9,6 +9,7 @@ const CITIES=[
   {dir:'krasnoyarsk',city:'Красноярск',data:'./krasnoyarsk/data.js',url:'/krasnoyarsk'}
 ];
 const CAT_COLOR={'Погулять':'#0E8577','Поесть':'#9A5F0E','Вдвоём':'#A3366B','С детьми':'#2F5BC4','Поработать':'#5A4AA6','Необычное':'#56751F','Полезное':'#B23A30','Активно':'#172B4D','Музей':'#5A4AA6','Театр':'#A3366B','Кино':'#2F5BC4','Парк':'#0E8577','Кофе':'#9A5F0E'};
+const COVER_ART={'Погулять':'walk.svg','Парк':'walk.svg','Поесть':'food.svg','Кофе':'food.svg','Вдвоём':'date.svg','С детьми':'family.svg','Поработать':'work.svg','Необычное':'curiosity.svg','Активно':'active.svg','Музей':'culture.svg','Театр':'culture.svg','Кино':'culture.svg','Город':'city.svg','Бары':'night.svg','Клубы':'night.svg','Кальянные':'night.svg','Полезное':'city.svg'};
 const CAT_TYPE={'Поесть':'FoodEstablishment','Кофе':'FoodEstablishment','Музей':'Museum','Театр':'PerformingArtsTheater','Кино':'MovieTheater'};
 const COMPANY={two:'вдвоём',friends:'с друзьями',kids:'с детьми',solo:'одному'};
 const MOOD={quiet:'без суеты',unusual:'необычное',active:'активно'};
@@ -21,7 +22,10 @@ function loadPlaces(file){
     localStorage:{getItem:()=>null,setItem:()=>{},removeItem:()=>{}},matchMedia:()=>({matches:false}),
     CITY:{name:''},CAT:{},PHOTO_NAME:{}};
   vm.createContext(ctx);
-  vm.runInContext(src+EPI,ctx,{filename:file});
+  vm.runInContext(src,ctx,{filename:file});
+  if(path.resolve(file)===path.resolve('./js/data.js')&&fs.existsSync('./js/data-night.js'))
+    vm.runInContext(fs.readFileSync('./js/data-night.js','utf8'),ctx,{filename:'js/data-night.js'});
+  vm.runInContext(EPI,ctx,{filename:file+':export'});
   const d=ctx.window.__dump;
   return (d&&Array.isArray(d.PLACES))?d.PLACES:[];
 }
@@ -35,11 +39,39 @@ function fmtDate(c){
 function statusOf(p){
   if(p.draft) return {cls:'draft',txt:'Черновик'};
   if(p.checked) return {cls:'ok',txt:'Проверено '+fmtDate(p.checked)};
-  return {cls:'na',txt:'График уточняйте'};
+  return {cls:'na',txt:'Не проверено'};
+}
+function safeSource(value){
+  try{
+    const u=new URL(String(value));
+    return u.protocol==='https:'||u.protocol==='http:'?u:null;
+  }catch{return null}
+}
+function sourceLinks(value){
+  const links=[];
+  const re=/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
+  for(const m of String(value||'').matchAll(re)){
+    const url=safeSource(m[1]);
+    const label=String(m[2]).replace(/<[^>]*>/g,'').trim();
+    if(url&&label&&!links.some(x=>x.href===url.href)) links.push({href:url.href,label});
+  }
+  return links;
+}
+function sourceText(value){
+  return String(value||'').replace(/<a\b[^>]*href="[^"]+"[^>]*>[\s\S]*?<\/a>/gi,'')
+    .replace(/<[^>]*>/g,'').replace(/^[\s·:]+|[\s·:]+$/g,'').trim();
+}
+function ruPlaces(n){
+  const n100=n%100,n10=n%10;
+  if(n10===1&&n100!==11) return n+' место';
+  if(n10>=2&&n10<=4&&(n100<12||n100>14)) return n+' места';
+  return n+' мест';
 }
 /* P1-END */
 function placePage(p,cfg){
   const st=statusOf(p);
+  const sources=sourceLinks(p.src);
+  const sourceNote=sourceText(p.src);
   const catColor=CAT_COLOR[p.cat]||'#0E8577';
   const rel=cfg.url?cfg.url+'/':'/';
   const asset=cfg.url?'../../':'../';
@@ -59,7 +91,7 @@ function placePage(p,cfg){
   if(hasGeo) ld.geo={'@type':'GeoCoordinates',latitude:p.lat,longitude:p.lng};
   const cover=p.photo
     ? '<div class="ph"><img src="'+esc(p.photo)+'" alt="'+esc(p.name)+'" loading="lazy"></div>'
-    : '<div class="cover" style="--c:'+catColor+'"><span class="c-cat">'+esc(p.cat||'Место')+'</span><span class="c-name">'+esc(p.name)+'</span><span class="c-area">'+esc((p.area?p.area+' район · ':'')+cfg.city)+'</span></div>';
+    : '<div class="cover" style="--c:'+catColor+'"><img class="cover-art" src="'+asset+'brand/illustrations/'+(COVER_ART[p.cat]||'city.svg')+'" alt="" aria-hidden="true"><span class="c-credit">Иллюстрация Месте4ко</span><span class="c-cat">'+esc(p.cat||'Место')+'</span><span class="c-name">'+esc(p.name)+'</span><span class="c-area">'+esc((p.area?p.area+' район · ':'')+cfg.city)+'</span></div>';
   const H=[];
   H.push('<!doctype html>');
   H.push('<html lang="ru">');
@@ -100,9 +132,12 @@ function placePage(p,cfg){
   H.push('.b.ok{background:#E4F5EC;color:#1D7A4F;border-color:transparent}');
   H.push('.b.na{background:#FFF3D9;color:#8A6110;border-color:transparent}');
   H.push('.b.draft{background:#f0f0f0;color:#666;border-color:transparent}');
-  H.push('.cover{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:220px;border-radius:18px;padding:26px;color:#fff;background:linear-gradient(150deg,var(--c,#0E8577),#193F3A)}');
+  H.push('.cover{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:220px;border-radius:18px;padding:26px;color:#fff;background:linear-gradient(150deg,var(--c,#0E8577),#193F3A)}');
+  H.push('.cover-art{position:absolute;right:10px;top:16px;width:min(38%,180px);height:65%;object-fit:contain;opacity:.94;pointer-events:none}');
+  H.push('.c-credit{position:absolute;right:12px;bottom:12px;z-index:1;font-size:10px;font-weight:700;letter-spacing:.02em;color:rgba(255,255,255,.78)}');
+  H.push('.c-cat,.c-name,.c-area{position:relative;z-index:1}');
   H.push('.c-cat{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.85}');
-  H.push('.c-name{font-family:Lora,serif;font-size:30px;font-weight:700}');
+  H.push('.c-name{max-width:76%;font-family:Lora,serif;font-size:30px;font-weight:700}');
   H.push('.c-area{font-size:14px;opacity:.9}');
   H.push('.ph{border-radius:18px;overflow:hidden}');
   H.push('.ph img{display:block;width:100%;height:auto}');
@@ -118,6 +153,7 @@ function placePage(p,cfg){
   H.push('.btn.ghost{background:#fff;color:var(--teal)}');
   H.push('.btn:hover{filter:brightness(1.06)}');
   H.push('.credit{font-size:12.5px;color:var(--mut);margin:14px 0}');
+  H.push('.source{font-size:13px;color:var(--mut);margin:14px 0}.source a{font-weight:700}');
   H.push('.ft{border-top:1px solid rgba(25,63,58,.16);margin-top:36px;padding:20px 0 30px;font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:12px}');
   H.push('.ft a{color:var(--mut)}');
   H.push('</style>');
@@ -147,8 +183,13 @@ function placePage(p,cfg){
     cells.forEach(c=>H.push('<div class="cell"><div class="l">'+esc(c[0])+'</div><div class="v">'+esc(c[1])+'</div></div>'));
     H.push('</div>');
   }
+  if(sources.length) H.push('<p class="source"><b>Источники:</b> '+sources.map(s=>'<a href="'+esc(s.href)+'" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">'+esc(s.label)+'</a>').join(' · ')+'</p>');
+  else if(sourceNote) H.push('<p class="source">'+esc(sourceNote)+'</p>');
   H.push('<div class="actions"><a class="btn" href="'+guide+'">Открыть в гиде</a>'+(route?'<a class="btn ghost" href="'+route+'" target="_blank" rel="noopener">Маршрут</a>':'')+'<button class="btn ghost" id="shareBtn" type="button">Поделиться</button></div>');
-  if(p.credit&&p.credit.author) H.push('<div class="credit">Фото: '+esc(p.credit.author)+(p.credit.license?' · '+esc(p.credit.license):'')+'</div>');
+  if(p.credit){
+    const creditText=typeof p.credit==='string'?p.credit:[p.credit.author,p.credit.license].filter(Boolean).join(' · ');
+    if(creditText) H.push('<div class="credit">'+(typeof p.credit==='string'?'':'Фото: ')+esc(creditText)+'</div>');
+  }
   H.push('<div class="ft"><span>© Месте4ко · '+cfg.city+'</span><a href="'+SITE+'/policy.html">Политика</a><a href="'+SITE+rel+'place/">Каталог мест</a><a href="'+SITE+rel+'">На главную</a></div>');
   H.push('</div>');
   H.push('<script>');
@@ -194,7 +235,7 @@ function indexPage(list,cfg){
   H.push('</style><link rel="stylesheet" href="'+asset+'css/m4-ny.css?v=202612112218z"></head><body><div class="wrap">');
   H.push('<div class="hd"><a class="logo" href="'+SITE+rel+'">Месте<b>4</b>ко</a><span class="city">'+cfg.city+'</span></div>');
   H.push('<h1>Каталог мест — '+cfg.city+'</h1>');
-  H.push('<p class="sub">'+live.length+' мест с адресами, графиком и условиями посещения. Стоимость уточняйте перед визитом.</p>');
+  H.push('<p class="sub">'+ruPlaces(live.length)+' с адресами, графиком и условиями посещения. Стоимость уточняйте перед визитом.</p>');
   Object.keys(byCat).forEach(c=>{
     H.push('<h2>'+esc(c)+'</h2><div class="list">');
     byCat[c].forEach(p=>H.push('<a class="row" href="'+p.id+'.html"><b>'+esc(p.name)+'</b><span>'+(p.area?esc(p.area)+' район':'')+(p.budgetText?' · '+esc(p.budgetText):'')+'</span></a>'));

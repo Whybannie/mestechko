@@ -36,9 +36,12 @@ h1{font-family:Lora,serif;font-size:clamp(28px,6vw,42px);margin:6px 0 10px;line-
 .b.ok{background:#E4F5EC;color:#1D7A4F;border-color:transparent}
 .b.na{background:#FFF3D9;color:#8A6110;border-color:transparent}
 .b.draft{background:#f0f0f0;color:#666;border-color:transparent}
-.cover{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:220px;border-radius:18px;padding:26px;color:#fff;background:linear-gradient(150deg,var(--c,#0E8577),#193F3A)}
+.cover{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:220px;border-radius:18px;padding:26px;color:#fff;background:linear-gradient(150deg,var(--c,#0E8577),#193F3A)}
+.cover-art{position:absolute;right:10px;top:16px;width:min(38%,180px);height:65%;object-fit:contain;opacity:.94;pointer-events:none}
+.c-credit{position:absolute;right:12px;bottom:12px;z-index:1;font-size:10px;font-weight:700;letter-spacing:.02em;color:rgba(255,255,255,.78)}
+.c-cat,.c-name,.c-area{position:relative;z-index:1}
 .c-cat{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
-.c-name{font-family:Lora,serif;font-size:30px;font-weight:700}
+.c-name{max-width:76%;font-family:Lora,serif;font-size:30px;font-weight:700}
 .c-area{font-size:14px;opacity:.9}
 .ph{border-radius:18px;overflow:hidden}
 .ph img{display:block;width:100%;height:auto}
@@ -54,6 +57,7 @@ h1{font-family:Lora,serif;font-size:clamp(28px,6vw,42px);margin:6px 0 10px;line-
 .btn.ghost{background:#fff;color:var(--teal)}
 .btn:hover{filter:brightness(1.06)}
 .credit{font-size:12.5px;color:var(--mut);margin:14px 0}
+.source{font-size:13px;color:var(--mut);margin:14px 0}.source a{font-weight:700}
 .ft{border-top:1px solid rgba(25,63,58,.16);margin-top:36px;padding:20px 0 30px;font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:12px}
 .ft a{color:var(--mut)}
 </style>
@@ -65,7 +69,7 @@ h1{font-family:Lora,serif;font-size:clamp(28px,6vw,42px);margin:6px 0 10px;line-
 <div class="crumb"><a href="https://xn--4-itbavgqri.xn--p1ai/">Главная</a> · <a href="https://xn--4-itbavgqri.xn--p1ai/place/">Каталог мест</a> · Leps Bar</div>
 <h1>Leps Bar</h1>
 <div class="badges"><span class="b cat">Поесть</span><span class="b">Центральный район</span><span class="b ok">Проверено 11 декабря 2026 г.</span></div>
-<div class="cover" style="--c:#9A5F0E"><span class="c-cat">Поесть</span><span class="c-name">Leps Bar</span><span class="c-area">Центральный район · Новосибирск</span></div>
+<div class="cover" style="--c:#9A5F0E"><img class="cover-art" src="../brand/illustrations/food.svg" alt="" aria-hidden="true"><span class="c-credit">Иллюстрация Месте4ко</span><span class="c-cat">Поесть</span><span class="c-name">Leps Bar</span><span class="c-area">Центральный район · Новосибирск</span></div>
 <p class="lead">Бар в центре с вечерней атмосферой и музыкой; подходит для поздней встречи.</p>
 <p class="desc">Бар в центре с вечерней атмосферой и музыкой; подходит для поздней встречи. Актуальные часы работы, доступность и условия посещения уточняйте перед визитом.</p>
 <div class="minus"><b>Честный минус:</b> Посадка и время ожидания зависят от загрузки.</div>
@@ -78,6 +82,7 @@ h1{font-family:Lora,serif;font-size:clamp(28px,6vw,42px);margin:6px 0 10px;line-
 <div class="cell"><div class="l">Особенности</div><div class="v">кухня, посадка</div></div>
 <div class="cell"><div class="l">Адрес</div><div class="v">ул. Ленина, 25</div></div>
 </div>
+<p class="source"><b>Источники:</b> <a href="https://2gis.ru/novosibirsk/search/Leps%20Bar%2C%20%D1%83%D0%BB.%20%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D0%B0%2C%2025" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">карточка 2ГИС</a> · <a href="https://sibir041.info/2026/07/04/barak-leps-i-gruzinchiki-novosibirtsy-opredelili-luchshie-zavedeniya-obshchepita/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Победители 2ГИС 2026</a></p>
 <div class="actions"><a class="btn" href="https://xn--4-itbavgqri.xn--p1ai/?place=leps-bar">Открыть в гиде</a><a class="btn ghost" href="https://yandex.ru/maps/?rtext=~55.0302913,82.9046014&rtt=auto" target="_blank" rel="noopener">Маршрут</a><button class="btn ghost" id="shareBtn" type="button">Поделиться</button></div>
 <div class="ft"><span>© Месте4ко · Новосибирск</span><a href="https://xn--4-itbavgqri.xn--p1ai/policy.html">Политика</a><a href="https://xn--4-itbavgqri.xn--p1ai/place/">Каталог мест</a><a href="https://xn--4-itbavgqri.xn--p1ai/">На главную</a></div>
 </div>
