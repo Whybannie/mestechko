@@ -64,7 +64,7 @@ const recheck=p=>!!S.reports[p.id];
 const verified=p=>!!(p&&!p.draft&&p.checked&&!recheck(p));
 const verificationLabel=p=>p.draft?'Черновик':recheck(p)?'На проверке':!p.checked?'Не проверено':'';
 const openBadge=p=>{if(!verified(p))return '';const o=openNow(p);return o===true?'<span class="pill o">Открыто</span>':o===null?'<span class="pill o afisha">По афише</span>':'<span class="pill o closed">Закрыто</span>'};
-const stamp=p=>p.draft?'<span class="stamp recheck">Черновик</span>':!p.checked?'<span class="stamp recheck">Не проверено</span>':recheck(p)?'<span class="stamp recheck">На проверке</span>':`<span class="stamp">Проверено ${fmtShort(p.checked)}</span>`;
+const stamp=p=>p.draft?'<span class="stamp recheck">Черновик</span>':!p.checked?'<span class="stamp recheck">Не проверено</span>':recheck(p)?'<span class="stamp recheck">На проверке</span>':`<span class="stamp">Сверено ${fmtShort(p.checked)}</span>`;
 const budgetLabel=p=>p.budget&&p.budget[1]===0?'Бесплатно':p.budgetText;
 const mapUrl=p=>`https://yandex.ru/maps/?pt=${p.lng},${p.lat}&z=17&l=map`;
 const placeRoute=p=>`https://yandex.ru/maps/?rtext=~${p.lat},${p.lng}`;
@@ -304,7 +304,7 @@ function openPlace(id){
   $('#pdTags').innerHTML=[...p.company.map(c=>`<span class="pill b">${COMPANY[c]||c}</span>`),...p.mood.map(m=>`<span class="pill t">${MOOD[m]}</span>`),`<span class="pill ${p.indoor?'o afisha':'o'}">${p.indoor?'Под крышей':'На улице'}</span>`,openBadge(p)].join('');
   $('#pdBudget').textContent=p.budgetText;$('#pdBest').textContent=p.best;$('#pdHours').textContent=p.hoursText;$('#pdFeat').textContent=p.feat.join(', ');
   const st=$('#pdStamp');
-  if(p.draft){st.className='stamp recheck';st.textContent='Черновик'}else if(recheck(p)){st.className='stamp recheck';st.textContent='На проверке'}else if(!p.checked){st.className='stamp recheck';st.textContent='Не проверено'}else{st.className='stamp';st.textContent='Проверено '+fmtDate(p.checked)}
+  if(p.draft){st.className='stamp recheck';st.textContent='Черновик'}else if(recheck(p)){st.className='stamp recheck';st.textContent='На проверке'}else if(!p.checked){st.className='stamp recheck';st.textContent='Не проверено'}else{st.className='stamp';st.textContent='Источники сверены '+fmtDate(p.checked)}
   const cr=p.credit,crTxt=cr?(typeof cr==='string'?cr:[cr.author,cr.license].filter(Boolean).join(' · ')):'',crPage=(cr&&typeof cr==='object'&&cr.page)?safeUrl(cr.page):'';$('#pdSrc').innerHTML=renderSource(p.src||'')+(crTxt?' · '+escH(crTxt):'')+(crPage&&crPage!=='#'?' · <a href="'+crPage+'" target="_blank" rel="noopener">источник фото</a>':'');
   var _pr=document.getElementById('pdRoute');if(_pr)_pr.href=placeRoute(p);var _pm=document.getElementById('pdMap');if(_pm)_pm.href=mapUrl(p);pdSave();showDialog($('#placeDlg'));
 }

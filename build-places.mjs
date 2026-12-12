@@ -38,7 +38,7 @@ function fmtDate(c){
 }
 function statusOf(p){
   if(p.draft) return {cls:'draft',txt:'Черновик'};
-  if(p.checked) return {cls:'ok',txt:'Проверено '+fmtDate(p.checked)};
+  if(p.checked) return {cls:'ok',txt:'Источники сверены '+fmtDate(p.checked)};
   return {cls:'na',txt:'Не проверено'};
 }
 function safeSource(value){
