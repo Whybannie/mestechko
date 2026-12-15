@@ -1,0 +1,189 @@
+/* Месте4ко · универсальная адаптация. Подключается последним. Меняет только геометрию и поведение. */
+:root{
+  --ad-pad:clamp(14px,3.2vw,30px);
+  --ad-gap:clamp(12px,1.8vw,22px);
+  --ad-wrap:1180px;
+  --ad-tap:44px;
+  --ad-nav:0px;
+  --kb:0px;
+}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:84px}
+body{overflow-x:clip}
+img,svg,video,canvas,iframe{max-width:100%}
+img{height:auto}
+table{max-width:100%}
+:where(.wrap,.hd-in,.ft-inner){max-width:var(--ad-wrap)}
+:where(.card,.sm-card,.ny-card,.col,.mrow,.dlg-b,.filters,.map-side){min-width:0}
+:where(.card h3,.sm-card b,.ny-card b,.mrow b,.dlg-b h3,.ny-sub,.lead,.deck){overflow-wrap:anywhere;word-break:break-word}
+:where(pre,code){white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* вырезы, Dynamic Island, домашний индикатор */
+.hd{padding-top:env(safe-area-inset-top,0px)}
+.hd-in,.wrap,.ft-inner{padding-left:max(var(--ad-pad),env(safe-area-inset-left,0px));padding-right:max(var(--ad-pad),env(safe-area-inset-right,0px))}
+.ft{padding-bottom:env(safe-area-inset-bottom,0px)}
+#mobileNav{padding-bottom:max(env(safe-area-inset-bottom,0px),8px)}
+body:has(#mobileNav){padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.ny-toggle,.toast{bottom:max(16px,calc(env(safe-area-inset-bottom,0px) + 12px))}
+body:has(#mobileNav) .toast{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+
+/* реальная высота экрана вместо 100vh */
+dialog{max-height:min(92dvh,calc(var(--vh,1vh)*92));width:min(760px,calc(100vw - 2*var(--ad-pad)));
+  margin:auto;padding:0;overscroll-behavior:contain}
+dialog .dlg-b,dialog .dlg-form{max-height:min(78dvh,calc(var(--vh,1vh)*78));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+dialog .dlg-cover{max-height:34dvh}
+body.kb-open dialog{max-height:calc(var(--svh,1vh)*88)}
+body.kb-open dialog .dlg-b,body.kb-open dialog .dlg-form{max-height:calc(var(--svh,1vh)*70)}
+
+/* карта и лента не вылезают */
+#cityMap{height:clamp(280px,52dvh,620px)}
+.map-grid{gap:var(--ad-gap)}
+.grid,.cols,.ny-grid,.sm-rail{gap:var(--ad-gap)}
+.cover{aspect-ratio:16/10}
+.cover img{width:100%;height:100%;object-fit:cover}
+
+/* сенсорные устройства: крупные цели, без залипающего hover */
+@media (pointer:coarse){
+  input,select,textarea{font-size:16px}
+  button,.chip,.seg button,.mnav-i,.ny-btn,.ny-card,.btn{min-height:var(--ad-tap)}
+  .ibtn,.dlg-x{min-width:40px;min-height:40px}
+  .seg{flex-wrap:wrap}
+  .chip,.seg button{padding-block:10px}
+  .card:hover,.sm-card:hover,.ny-card:hover,.col:hover{transform:none}
+  .m4a-composer input{font-size:16px}
+}
+@media (hover:none){
+  .card:hover,.col:hover,.sm-card:hover,.ny-card:hover,.btn:hover,.ny-btn:hover{transform:none;box-shadow:inherit}
+}
+@media (hover:hover) and (pointer:fine){
+  .card:focus-visible,.chip:focus-visible,.btn:focus-visible,.ny-card:focus-visible{outline:2px solid #0E8577;outline-offset:3px}
+}
+
+/* телефоны */
+@media (max-width:600px){
+  :root{--ad-pad:14px;--ad-gap:12px}
+  .hero-grid,.places-grid,.map-grid,.suggest,.ft-inner{grid-template-columns:1fr;display:grid}
+  .hero{padding-top:calc(18px + env(safe-area-inset-top,0px))}
+  .hero h1{font-size:clamp(28px,8.6vw,40px);line-height:1.08}
+  .deck,.ny-sub{font-size:14.5px}
+  .search{display:flex;gap:8px}
+  .search input{flex:1;min-width:0}
+  .chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;scroll-snap-align:start}
+  .filters{position:static;order:2}
+  .results-head{flex-wrap:wrap;gap:8px}
+  .dlg-grid{grid-template-columns:1fr 1fr}
+  .dlg-actions{flex-direction:column;align-items:stretch}
+  .dlg-actions .btn{width:100%;justify-content:center}
+  .route-meta,.pills{flex-wrap:wrap}
+  .ft-nav{grid-template-columns:1fr 1fr}
+  .map-tools{flex-wrap:wrap;gap:8px}
+  .ny-head{flex-direction:column;align-items:flex-start}
+  .ny-cd{width:100%;text-align:left}
+}
+@media (max-width:374px){
+  :root{--ad-pad:11px}
+  .hero h1{font-size:26px}
+  .dlg-grid{grid-template-columns:1fr}
+  .ft-nav{grid-template-columns:1fr}
+  .ny-grid{grid-template-columns:1fr}
+}
+
+/* телефон горизонтально: низкий экран */
+@media (max-height:520px) and (orientation:landscape){
+  .hero{padding-block:14px}
+  .hero-river,.hero-sun{display:none}
+  #cityMap{height:min(64dvh,340px)}
+  dialog{max-height:94dvh}
+  dialog .dlg-cover{max-height:22dvh}
+  dialog .dlg-b,dialog .dlg-form{max-height:70dvh}
+  .ny-rail{padding-block:18px}
+}
+
+/* планшеты портрет */
+@media (min-width:601px) and (max-width:1024px){
+  :root{--ad-wrap:960px;--ad-pad:22px}
+  .hero-grid{grid-template-columns:1fr;display:grid}
+  .places-grid{grid-template-columns:1fr;display:grid}
+  .filters{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:start}
+  .filters .btn-block,.filters .fnote,.filters .fsort{grid-column:1/-1}
+  .map-grid{grid-template-columns:1fr;display:grid}
+  #cityMap{height:min(56dvh,520px)}
+  .ft-inner{grid-template-columns:1fr 1fr}
+}
+
+/* планшет горизонтально и iPad Pro */
+@media (min-width:1025px) and (max-width:1366px) and (pointer:coarse){
+  :root{--ad-wrap:1120px;--ad-tap:46px}
+  .places-grid{grid-template-columns:280px minmax(0,1fr)}
+  #cityMap{height:min(60dvh,560px)}
+}
+
+/* ноутбуки 13–16" */
+@media (min-width:1280px) and (max-width:1599px){
+  :root{--ad-wrap:1240px}
+}
+@media (min-width:1600px) and (max-width:1919px){
+  :root{--ad-wrap:1360px;--ad-gap:20px}
+}
+
+/* большие мониторы 2K/4K */
+@media (min-width:1920px){
+  :root{--ad-wrap:1560px;--ad-gap:22px;--ad-pad:32px}
+  html{font-size:17px}
+  #cityMap{height:min(62dvh,720px)}
+}
+@media (min-width:2560px){
+  :root{--ad-wrap:1840px;--ad-gap:26px}
+  html{font-size:18px}
+  .hero h1{font-size:clamp(44px,3.4vw,64px)}
+}
+@media (min-width:3400px){
+  :root{--ad-wrap:2200px}
+  html{font-size:19px}
+}
+
+/* сверхширокие 21:9 и 32:9 — контент по центру, поля дышат */
+@media (min-aspect-ratio:21/9) and (min-width:2000px){
+  :root{--ad-wrap:1720px}
+  .hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+}
+
+/* телевизоры и очень крупные экраны */
+@media (min-width:3000px) and (pointer:coarse){
+  :root{--ad-tap:56px}
+  html{font-size:20px}
+  .btn,button{min-height:56px}
+}
+
+/* складные и двойные экраны */
+@media (horizontal-viewport-segments:2){
+  .hero-grid,.places-grid{grid-template-columns:env(viewport-segment-width 0 0) minmax(0,1fr)}
+}
+
+/* курсор-мышь: аккуратные скроллбары под каждую ОС */
+@media (pointer:fine){
+  *{scrollbar-width:thin;scrollbar-color:rgba(14,133,119,.5) transparent}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:rgba(14,133,119,.42);border-radius:9px;border:2px solid transparent;background-clip:content-box}
+  ::-webkit-scrollbar-thumb:hover{background:rgba(14,133,119,.7);background-clip:content-box}
+}
+
+/* системные настройки доступности */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+@media (prefers-contrast:more){
+  .card,.chip,.btn,.ny-card{border-width:2px}
+  .deck,.ny-sub,.fnote{color:#2A3A34}
+}
+@media (forced-colors:active){
+  .card,.chip,.btn,.ny-card,.ny-rail{border:1px solid CanvasText}
+  .ny-badge,.stamp{forced-color-adjust:none}
+}
+@media print{
+  .hd,#mobileNav,.ny-canvas,.ny-garland,.toast,.filters,.map-tools,.dlg-x{display:none!important}
+  body{background:#fff;color:#000}
+  .card{break-inside:avoid;border:1px solid #999}
+}
