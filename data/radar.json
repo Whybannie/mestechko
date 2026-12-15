@@ -1,0 +1,66 @@
+{
+  "updated": "2026-12-15T17:55:26.628Z",
+  "mode": "probe",
+  "status": "источники доступны, парсер в настройке",
+  "sources_total": 6,
+  "sources_alive": 5,
+  "total": 0,
+  "upcoming": 0,
+  "events": [],
+  "sources": [
+    {
+      "name": "НОВАТ",
+      "url": "https://novat.ru/afisha/",
+      "code": 200,
+      "ms": 1204,
+      "bytes": 220113,
+      "markers": 33,
+      "note": "разметка похожа на афишу, парсер не настроен"
+    },
+    {
+      "name": "Красный факел",
+      "url": "https://red-torch.ru/afisha/",
+      "code": 404,
+      "ms": 183,
+      "bytes": 41446,
+      "markers": 13,
+      "note": "источник не отдал страницу"
+    },
+    {
+      "name": "Глобус",
+      "url": "https://globus-nsk.ru/afisha/",
+      "code": 200,
+      "ms": 252,
+      "bytes": 102195,
+      "markers": 66,
+      "note": "разметка похожа на афишу, парсер не настроен"
+    },
+    {
+      "name": "Яндекс Афиша",
+      "url": "https://afisha.yandex.ru/novosibirsk",
+      "code": 200,
+      "ms": 391,
+      "bytes": 209143,
+      "markers": 34,
+      "note": "разметка похожа на афишу, парсер не настроен"
+    },
+    {
+      "name": "Афиша.ру",
+      "url": "https://www.afisha.ru/novosibirsk/",
+      "code": 200,
+      "ms": 799,
+      "bytes": 671085,
+      "markers": 184,
+      "note": "разметка похожа на афишу, парсер не настроен"
+    },
+    {
+      "name": "Кассир",
+      "url": "https://novosibirsk.kassir.ru/",
+      "code": 200,
+      "ms": 1075,
+      "bytes": 1020036,
+      "markers": 124,
+      "note": "разметка похожа на афишу, парсер не настроен"
+    }
+  ]
+}

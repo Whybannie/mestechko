@@ -52,6 +52,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="css/m4-adapt.css?v=202612160038a">
+<link rel="stylesheet" href="css/m4-radar.css">
 </head>
 <body>
 <a class="skip" href="#main">К основному содержанию</a>
@@ -110,7 +111,36 @@
     </div>
   </section>
 
-  <section class="sec band-amber" id="collections">
+<section class="sec radar-section" id="radar" hidden>
+  <div class="wrap">
+    <div class="radar-header">
+      <span class="radar-icon">📡</span>
+      <div>
+        <h2 class="radar-title-main">РАДАР событий</h2>
+        <p class="radar-subtitle">Что идёт прямо сейчас и начнётся в ближайшие 3 часа</p>
+      </div>
+    </div>
+    <div id="radar-content">
+      <p class="radar-empty">Загрузка событий...</p>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const content = document.getElementById('radar-content');
+  if (content && window.M4Radar && !content.closest("[hidden]")) {
+    content.innerHTML = await M4Radar.render();
+    
+    // Обновляем каждые 5 минут
+    setInterval(async () => {
+      content.innerHTML = await M4Radar.render();
+    }, 5 * 60 * 1000);
+  }
+});
+</script>
+
+<section class="sec band-amber" id="collections">
     <div class="wrap">
       <div class="sec-head rv">
         <span class="sec-num">Подборки</span>
@@ -363,5 +393,6 @@
 <script src="js/m4-skills.js?v=20261211c1" defer></script>
 <script src="js/m4-ny.js?v=202612112218z" defer></script>
 <script src="js/m4-adapt.js?v=202612160038a" defer></script>
+<script src="js/m4-radar.js"></script>
 </body>
 </html>
